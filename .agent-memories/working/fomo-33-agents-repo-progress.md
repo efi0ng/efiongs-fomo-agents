@@ -93,3 +93,11 @@
   * `[agents] harnesses` added to `fomo-agents` (with its own change file).
   * The real download is shown only by the stand-in tests.
 * For later steps: PR #61 is stacked on PR #60. The anonymous GitHub API allows 60 calls an hour from this pod: read checks with `gh` through the PM or sparingly.
+
+### Step 6 (FOMO-45): done in efiongs-fomo, PR #62 at `674032f`
+
+* Done: `origin/main` merged in (the FOMO-39 fix was already there); the hook and denylist tests moved from `test/` to `.github/scripts/hooks-test.sh` and `denylist-scan-test.sh`, with `check.yml` and `AGENTS.md` following; a root `.gitignore`; the README has a layout table naming every root entry and points to efiongs-fomo-agents for the workflow package. One private issue key in `AGENTS.md` replaced. Root now: `.gitattributes .githooks .github .gitignore AGENTS.md CONTRIBUTING.md LICENSE README.md changes cmd factory.toml go.mod go.sum images internal`.
+* Verified: `check` passed on `674032f` (read with `gh` by the PM); PR #62 marked ready with auto-merge, stacked on PR #61. Locally `check.yml` calls the two new paths; the denylist test passes; the hooks test passes 15 of 15 with no global git config (2 checks fail when the machine's global config sets a denylist: filed FOMO-59). `git ls-files -i -c --exclude-standard` and the old-path grep print nothing.
+* Tests: +0 -0 = net 0 (budget 0).
+* Deviations: the hooks test is in `.github/scripts/`, not `.githooks/`, which it copies whole; the work is in two commits (`db16c46`, `674032f`), both with the closing trailer, after a stash split the staging.
+* Filed: FOMO-58 (issue keys of the private project left in 9 efiongs-fomo files; a source change with change files), FOMO-59.
