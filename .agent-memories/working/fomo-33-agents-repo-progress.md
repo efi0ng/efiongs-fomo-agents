@@ -27,3 +27,24 @@
 * For later steps:
   * The change-file rule already counts `.claude-plugin/` and `package.json` as manifests (Step 2).
   * Step 2 confirms whether Claude Code takes `disallowedTools`.
+
+### Step 2 (FOMO-41): partial, waits on the owner, head `e118118`
+
+* Done:
+  * `0c3d36a`: the `fomo` Claude Code plugin is `.claude-plugin/marketplace.json` alone (`strict: false`, 9 skills and 8 agents listed in the entry); the `fomo` PI package is `package.json` (`pi` key: 9 skills, `subagents.agents: ["./agents"]`, the `deny-paths.ts` extension).
+  * `e118118`: `docs/joining.md` install section, harness by harness, and the read-only agents paragraph.
+* Verified:
+  * `tests/test_manifests.py`: green; red with an agent or a skill removed, the PM added, or the extension removed. Package pytest 277 passed in 12 s. `check` passed at `e118118`.
+  * Clean installs, empty git project, throwaway HOME, no GitHub credential, `GIT_TERMINAL_PROMPT=0`, at the plan branch:
+    * Claude Code 2.1.337: `claude plugin validate .` passed; `claude plugin marketplace add efi0ng/efiongs-fomo-agents#wip/fomo-33-agents-repo`, `claude plugin install fomo@fomo`; `plugin details` and the init event list 9 skills and 8 agents as `fomo:efiongs-fomo-*`; no warning on `disallowedTools` at load.
+    * PI 1.9.0 with pi-subagents 0.90.0: `pi install git:github.com/efi0ng/efiongs-fomo-agents@wip/fomo-33-agents-repo -l`; `get_commands` lists 9 `skill:efiongs-fomo-*`; `/subagents-doctor`: package agents 8. Extension load not confirmed (no error).
+    * OpenCode 2.4.5 by copy (10 skills into `.opencode/skills/`, 8 agents into `.opencode/agent/`): `opencode debug agents` lists 8 subagents.
+    * Skillshare 0.38.2, plain folders: 10 skills synced, named `skills__*`; `agents/` refused ("reserved name"). Not documented; the owner's own layout question.
+  * Live check: OpenCode only (free model `opencode/deepseek-v4.1-flash-free`, $0): the report writer loaded `efiongs-fomo-map`, folder `<project>/.opencode/skills/efiongs-fomo-map`, and printed `v0.20261212.0`.
+* Not done: the Claude Code and PI live checks. Neither has a model login on this pod: a nested `claude` says `loggedIn: false` (this session's login is not on disk); PI's provider needs `OPENAI_API_KEY`, unset. Claim 5 (`disallowedTools` taken at run time) is shown only at load.
+* Spend: $0.00 of the $2 cap; no paid run made or failed.
+* Tests: +1 -0 = net 1 (budget about 1).
+* Deviations:
+  * No `plugin.json`: with one, Claude Code loads all of `skills/` (the PM included); with both and component lists it refuses "conflicting manifests". The marketplace entry carries the lists.
+  * The step's last commit does not yet carry `Completes FOMO-41`.
+* Run halted here for the owner (orchestration stops for an owner setup job).
