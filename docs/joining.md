@@ -32,9 +32,36 @@ python <efiongs-fomo-linear folder>/scripts/linear.py check-setup --team KEY [--
 
 ## Install the workflow
 
-Draft: the plugin and package install is written with the packaging change. Until then, copy the folders of this repository at a tag (`vX.Y.Z`; the [tags](https://github.com/efi0ng/efiongs-fomo-agents/tags) list them) into the harness's own folders:
+Install at a release tag (`vX.Y.Z`; the [tags](https://github.com/efi0ng/efiongs-fomo-agents/tags) list them) so a project upgrades when it chooses. The package has ten skills and eight agents; the project-manager skill (`efiongs-fomo-pm`, which needs `herdr-desktop`) is optional and in neither the plugin nor the PI package: copy its folder from `skills/` if you want it.
 
-* `skills/*` into the harness's skills folder (`.claude/skills/`, `.opencode/skills/` or `.pi/skills/`), side by side: a skill names a sibling skill's files by the sibling's name.
-* `agents/*.md` into its agents folder (`.claude/agents/`, `.opencode/agent/` or `.pi/agents/`). Each file is one agent, loaded by all three harnesses.
+A skill names its own files relative to its folder, and an agent loads a skill by name, never by path: the harness gives the skill's folder when the skill loads.
 
-PI needs the `pi-subagents` extension and the project trusted (`/trust`). The Linear skill's optional PI extension, `efiongs-fomo-linear/pi-extension/deny-paths.ts`, is loaded by PI only if you register it.
+### Claude Code: the `fomo` plugin
+
+```
+claude plugin marketplace add efi0ng/efiongs-fomo-agents#vX.Y.Z
+claude plugin install fomo@fomo
+```
+
+The `#vX.Y.Z` pins the marketplace to the tag; without it the default branch is followed. Add `--scope project` to the install to share it through the project's settings. The plugin loads nine skills and eight agents, all named `fomo:<name>` (a skill's text that starts a subagent names it plainly; the plugin prefixes it).
+
+### PI: the `fomo` package
+
+```
+pi install npm:pi-subagents
+pi install git:github.com/efi0ng/efiongs-fomo-agents@vX.Y.Z -l
+```
+
+The first line is the subagent extension the agents need; `-l` installs the package for the project only. Trust the project (`/trust`) so PI loads project packages. The package loads nine skills, eight agents and the Linear skill's `deny-paths.ts` extension, which refuses reads of secret paths (PI has no deny setting of its own).
+
+### OpenCode, or any harness: copy
+
+```
+git clone --depth 1 --branch vX.Y.Z https://github.com/efi0ng/efiongs-fomo-agents.git
+```
+
+Copy the folders of `skills/` side by side into the harness's skills folder (`.opencode/skills/`, `.claude/skills/` or `.pi/skills/`), and the files of `agents/` into its agents folder (`.opencode/agent/`, `.claude/agents/` or `.pi/agents/`). A skill names a sibling skill's files by the sibling's name, so keep them together. Each agent file is one agent that all three harnesses load. A copy has all ten skills and eight agents.
+
+### Read-only agents
+
+The impact scanner, the plan challenger, the quality checker and the quality engineer change nothing. Outside a pod, their own text, `edit: deny` and, in Claude Code, `disallowedTools` hold them. On a pod, Claude Code and OpenCode also forbid their edits by the pod's settings, and only OpenCode limits their shell commands: Claude Code cannot limit an agent's shell commands, and PI has no shell limit.
