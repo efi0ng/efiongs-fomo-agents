@@ -71,3 +71,13 @@
 * Tests: +5 -0 = net 5 (budget 4): the existing-tag refusal cannot be reached through `plan`, so it has its own test.
 * Deviations: the existing-tag refusal is its own function (`ensure_unpublished`); the live guard is the workflow's `ls-remote` step, not run.
 * For later steps: the tag `vX.Y.Z` is the only version; no manifest has a version field.
+
+### Step 4 (FOMO-43): done in efiongs-fomo, PR #60 at `a7d29f9`
+
+* Done: the Go tool `fomo-agents` (`install`, `check`) on `wip/fomo-43-agent-placer` (`323070e`, `a7d29f9`). It reads `[agents]` of `factory.toml`, clones the package anonymously at a `vX.Y.Z` tag (latest when none is named; `--ref` warns), places the 9 skills and 8 rendered agents for Claude Code, OpenCode and PI in the user's harness folders, sets each harness's default model, registers PI's deny-paths extension, and records what it placed in `~/.fomo-agents/placed.json` so a second install removes what the new package lacks. Layout comes from the package's `package.json`.
+* Verified: `go vet` clean; `go test` of the new packages ok (no `-race` here: no C compiler); `check` green on PR #60, which is ready with auto-merge. Red by mutation for the tag check, the broken-settings refusal, a project write and a missing extension entry.
+* Done-when run (throwaway HOME, `--ref wip/fomo-33-agents-repo`): the ref warning; 9 skills and 8 agents in each harness; the wrong Claude model warned; exit 0; the project's `git status --porcelain` empty before and after. On a stand-in bare repo: latest `v1.10.0` over `v1.9.0`; `v9.9.9`, `main` and a branch refused (exit 3). The clone's curl trace held no authorization line.
+* Tests: +13 -0 = net 13 (budget about 8): each must-catch claim and each harness's rendering has its own test.
+* Deviations: a settings file that does not parse makes `install` exit 3 after placing the rest (counted as a write failure). A PI `extensions` entry is not removed if a later package drops the extension.
+* Not shown: OpenCode's user skills folder loading live (no OpenCode command lists skills); OpenCode and PI model lists in a home with no login.
+* For later steps: harness paths: Claude `~/.claude/{skills,agents,settings.json}`; OpenCode `$XDG_CONFIG_HOME` or `~/.config`, then `opencode/{skills,agents,opencode.json}`; PI `~/.pi/agent/{skills,agents,settings.json}`, the extension at `~/.pi/agent/efiongs-fomo/deny-paths.ts`. Exit 3 is the tool's failure code.
