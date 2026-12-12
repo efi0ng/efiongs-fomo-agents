@@ -4,6 +4,14 @@ The workflow of the Efiong Factory Operating Model ([efiongs-fomo](https://githu
 
 It is one person's working setup, published to learn from. [docs/joining.md](docs/joining.md) says what a project supplies and how to install it.
 
+## Install
+
+Install a tagged release `vX.Y.Z` (or the latest tag), never `main`: [docs/joining.md](docs/joining.md) has the steps for Claude Code, PI and a plain copy.
+
+## Releases
+
+A merge to `main` with files in `changes/` makes a release. The `release` workflow raises the version by the largest bump among them (`0.0.0` before the first tag), writes `CHANGELOG.md` (newest first), deletes the change files and pushes an annotated tag `vX.Y.Z`. The tag is the release; there is no GitHub Release. A published version is never replaced: a bad one is retracted and fixed in the next. A release scans its commit and tag for secrets and denylist terms before one atomic push.
+
 ## What is here
 
 | Folder | Holds |
@@ -12,7 +20,7 @@ It is one person's working setup, published to learn from. [docs/joining.md](doc
 | `agents/` | Eight `efiongs-fomo-*` subagents, one file each, in the keys Claude Code, OpenCode and PI (with `pi-subagents`) all load. |
 | `docs/` | `joining.md` and `templates/`: a sample `AGENTS.md` and `factory.toml`. |
 | `tests/` | The package's tests, run by `check`. |
-| `changes/` | One file per pull request that changes the package, as `CONTRIBUTING.md` says. |
+| `changes/` | One file per pull request that changes the package, as `CONTRIBUTING.md` says; the release consumes them. |
 
 A skill names its own files relative to its folder and a sibling skill's files by the sibling's name, so every install keeps the skills side by side. An agent loads the skills it needs by name and never names a path.
 
