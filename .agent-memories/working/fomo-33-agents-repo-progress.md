@@ -107,3 +107,8 @@
 * Done: the private repository's frozen `linear-factory-*` copies (the PM included) now name this repository as their only source; its header test passes (53). The tidiness read of this repository changed nothing; three judgement calls went to the owner's check comment on the plan.
 * Tests: +0 -0 = net 0 (budget 0). Deviations: none.
 * All 7 steps done. Next: Shipping (branch challenger, closing commit, PR #1 ready).
+
+## Closing
+
+* Branch review: the plan challenger in branch mode, 7 points and 4 without evidence. Points 1, 5 and 7 (`fomo-agents`: read-only Claude agents could not load skills, a model once set stayed, the tag cache ignored the repository) went back as one fix in efiongs-fomo; the others go to the PR description.
+* Lasting facts are kept in the plan's Linear issue. This log is deleted in the closing commit; git history keeps it.
