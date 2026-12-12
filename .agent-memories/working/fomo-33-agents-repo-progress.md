@@ -56,3 +56,10 @@
 * `disallowedTools: Edit, Write` held: both tools absent from the subagent ("No such tool available"); no warning in stdout or stderr. The key stays.
 * Usage: plan use (haiku, about 2,200 output tokens); $0 in dollars.
 * Still open: the PI live check (no PI login on this pod); asked the owner where it runs.
+
+### Step 2 (FOMO-41): done without the PI live check, head `88c8083`
+
+* PI live check: not done. With the ChatGPT login on the pod, the package installed and a plain prompt and a shell call answered in seconds. Every run that loaded `efiongs-fomo-map` (by subagent, by name, by `/skill:`) hung with no output until its timeout and wrote no session file. Two earlier runs failed on the model instead: `gpt-5.4-mini` is not in a ChatGPT account's catalog, and `gpt-6.2-sol` refuses `--thinking minimal`.
+* Owner, 12 December 2026: skip PI and file it as an issue to fix before the switch-over goes live. Filed FOMO-57.
+* Spend for the step: $0 in dollars; plan use only.
+* The executor made three remediation attempts (the Claude Code check, then PI twice); the orchestrator ran the PI diagnosis itself.
