@@ -63,3 +63,11 @@
 * Owner, 12 December 2026: skip PI and file it as an issue to fix before the switch-over goes live. Filed FOMO-57.
 * Spend for the step: $0 in dollars; plan use only.
 * The executor made three remediation attempts (the Claude Code check, then PI twice); the orchestrator ran the PI diagnosis itself.
+
+### Step 3 (FOMO-42): done, commit `80471ab`
+
+* Done: `release.yml` and `.github/scripts/release.py`: a merge to `main` with `changes/*.md` raises the version by the largest bump, writes `CHANGELOG.md`, deletes the change files and pushes an annotated `vX.Y.Z` as the release App after the secret and denylist scans, in one atomic push. No GitHub Release. README has Install and Releases.
+* Verified: `tests/test_release.py` 8 passed in 0.11 s; red by mutation for no change file (`if False:`) and for a string sort of tags. `release.yml` read against efiongs-fomo's: same App token, tag guard, scans and atomic push; no Go, publish job or dispatch. `check` green at `80471ab`.
+* Tests: +5 -0 = net 5 (budget 4): the existing-tag refusal cannot be reached through `plan`, so it has its own test.
+* Deviations: the existing-tag refusal is its own function (`ensure_unpublished`); the live guard is the workflow's `ls-remote` step, not run.
+* For later steps: the tag `vX.Y.Z` is the only version; no manifest has a version field.
