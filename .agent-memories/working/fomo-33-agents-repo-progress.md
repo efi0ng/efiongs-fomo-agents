@@ -101,3 +101,9 @@
 * Tests: +0 -0 = net 0 (budget 0).
 * Deviations: the hooks test is in `.github/scripts/`, not `.githooks/`, which it copies whole; the work is in two commits (`db16c46`, `674032f`), both with the closing trailer, after a stash split the staging.
 * Filed: FOMO-58 (issue keys of the private project left in 9 efiongs-fomo files; a source change with change files), FOMO-59.
+
+### Step 7 (FOMO-46): done
+
+* Done: the private repository's frozen `linear-factory-*` copies (the PM included) now name this repository as their only source; its header test passes (53). The tidiness read of this repository changed nothing; three judgement calls went to the owner's check comment on the plan.
+* Tests: +0 -0 = net 0 (budget 0). Deviations: none.
+* All 7 steps done. Next: Shipping (branch challenger, closing commit, PR #1 ready).
