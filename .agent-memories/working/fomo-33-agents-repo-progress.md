@@ -48,3 +48,11 @@
   * No `plugin.json`: with one, Claude Code loads all of `skills/` (the PM included); with both and component lists it refuses "conflicting manifests". The marketplace entry carries the lists.
   * The step's last commit does not yet carry `Completes FOMO-41`.
 * Run halted here for the owner (orchestration stops for an owner setup job).
+
+### Step 2 (FOMO-41): Claude Code live check, remediation 1
+
+* One nested `claude -p --model haiku --max-turns 4` with a throwaway config, the pod's subscription login and a clean plugin install at `fd0d7f0`, no GitHub credential. It ran with `--permission-mode bypassPermissions`, so `disallowedTools` was the only thing that could refuse an edit.
+* `fomo:efiongs-fomo-quality-checker` loaded `efiongs-fomo-map` by name; folder `<config>/plugins/cache/fomo/fomo/<version>/skills/efiongs-fomo-map`; `scripts/tools.py --version` printed `v0.20261212.0`.
+* `disallowedTools: Edit, Write` held: both tools absent from the subagent ("No such tool available"); no warning in stdout or stderr. The key stays.
+* Usage: plan use (haiku, about 2,200 output tokens); $0 in dollars.
+* Still open: the PI live check (no PI login on this pod); asked the owner where it runs.
