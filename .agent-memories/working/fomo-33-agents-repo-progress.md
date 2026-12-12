@@ -81,3 +81,15 @@
 * Deviations: a settings file that does not parse makes `install` exit 3 after placing the rest (counted as a write failure). A PI `extensions` entry is not removed if a later package drops the extension.
 * Not shown: OpenCode's user skills folder loading live (no OpenCode command lists skills); OpenCode and PI model lists in a home with no login.
 * For later steps: harness paths: Claude `~/.claude/{skills,agents,settings.json}`; OpenCode `$XDG_CONFIG_HOME` or `~/.config`, then `opencode/{skills,agents,opencode.json}`; PI `~/.pi/agent/{skills,agents,settings.json}`, the extension at `~/.pi/agent/efiongs-fomo/deny-paths.ts`. Exit 3 is the tool's failure code.
+
+### Step 5 (FOMO-44): done in efiongs-fomo, PR #61 at `b678a6e`
+
+* Done: `30fae74` adds `harnesses = [...]` to `[agents]` (a harness outside it gets the package defaults, with a note); `b678a6e`: after set-up (and the harness update with `--latest`), `dev-pod up` reads `factory.toml` at the root of the first repo, and when it holds a real `[agents]` table (TOML-parsed) it fetches `fomo-agents` from its own suite release, checks its sha256 against the manifest, puts it on the pod and runs `fomo-agents install` as the work user. Its tag, warnings and notes reach `up`'s output; a non-zero exit fails `up` at set-up, scrubbed; a refused download or a `(devel)` suite warns and `up` goes on.
+* Verified: `go vet` clean; `go test` of `internal/devpod`, `internal/agentconf`, `cmd/fomo-agents` ok; `check` passed at `b678a6e` (read with `gh` by the PM: the pod's anonymous API calls were used up). Red by mutation: a substring match for `[agents]` fails 4 cases (comment, string, multi-line string, similar table).
+* Scratch-project run (throwaway HOME, `--ref` over a local clone: no suite release carries `fomo-agents` yet): 9 skills and 8 agents per harness, Claude model set, the PI extension placed; same as Step 4's run except an unlisted harness's models are dropped by design.
+* Tests: +6 -0 = net 6 (budget about 5).
+* Deviations:
+  * `dev-pod` downloads and checks the binary itself, then uploads it over SSH, instead of the pod fetching it: same check, no pod tools needed; the caller needs GitHub access, not the pod.
+  * `[agents] harnesses` added to `fomo-agents` (with its own change file).
+  * The real download is shown only by the stand-in tests.
+* For later steps: PR #61 is stacked on PR #60. The anonymous GitHub API allows 60 calls an hour from this pod: read checks with `gh` through the PM or sparingly.
