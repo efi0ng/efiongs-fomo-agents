@@ -1,0 +1,24 @@
+# Contributing
+
+Turn the commit hooks on in every checkout before the first commit (see the README, "Commit checks"):
+
+```
+git config core.hooksPath .githooks
+git config aft.denylist /path/to/denylist.txt
+```
+
+Do not bypass them with `--no-verify`.
+
+Changes go in through a pull request. It needs the `check` workflow green and one approval from the repository owner; it is then merged with a merge commit.
+
+## Change files
+
+A pull request that changes `skills/`, `agents/`, `docs/templates/` or a plugin or package manifest adds a file `changes/<name>.md`: the first line is `MAJOR`, `MINOR` or `PATCH`, then the notes for whoever installs the package. `check` runs `.github/scripts/changecheck.py` and refuses the pull request without one. Do not edit a version number or a changelog by hand: the release does.
+
+## Tests
+
+`python -m pytest -q tests` runs the package's tests. `sh tests/hooks/hooks_test.sh` and `sh tests/hooks/denylist_scan_test.sh` try the hooks and the denylist scan with made-up terms.
+
+## Agents
+
+One file per agent in `agents/`, named `<name>.md`. Its header holds only the keys every harness loads: `name` (equal to the file name), `description`, `mode: subagent`, a flat `permission` map without bash rules, and `disallowedTools` for the read-only agents. No `tools`, no `model`. The body is the agent's full text. It loads a skill by name and names no skill folder.

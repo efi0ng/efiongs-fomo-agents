@@ -1,0 +1,51 @@
+name: Check
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    env:
+      GITLEAKS_VERSION: 8.30.1
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0 # the secret scan reads the full history
+
+      - name: Install gitleaks
+        run: sh .github/scripts/install-gitleaks.sh
+
+      - name: Package tests
+        run: |
+          python3 -m venv "$RUNNER_TEMP/venv"
+          "$RUNNER_TEMP/venv/bin/pip" install pytest
+          "$RUNNER_TEMP/venv/bin/python" -m pytest -q tests
+
+      # A pull request that changes the package needs a new changes/<name>.md.
+      - name: Change file
+        if: github.event_name == 'pull_request'
+        run: python3 .github/scripts/changecheck.py --base "origin/${{ github.base_ref }}"
+
+      - name: Hook and scan tests
+        run: |
+          sh tests/hooks/hooks_test.sh
+          sh tests/hooks/denylist_scan_test.sh
+
+      # Finds what the local hooks should have refused; it cannot prevent anything.
+      - name: Secret scan of the full history
+        run: gitleaks git --redact --no-banner --verbose .
+
+      # The terms are secret, so a match is reported without naming the term or the line.
+      - name: Denylist scan of the full history
+        env:
+          DENYLIST: ${{ secrets.DENYLIST }}
+        run: |
+          git log --all -p --format='%an <%ae>%n%cn <%ce>%n%B' > "$RUNNER_TEMP/history"
+          git ls-files > "$RUNNER_TEMP/names"
+          sh .github/scripts/denylist-scan.sh "$RUNNER_TEMP/history" "$RUNNER_TEMP/names"
