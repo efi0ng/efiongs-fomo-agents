@@ -1,0 +1,29 @@
+{
+  "name": "fomo",
+  "description": "The Factory workflow: skills and agents that refine, orchestrate, build, review and land plans tracked in Linear.",
+  "license": "MIT",
+  "keywords": [
+    "pi-package"
+  ],
+  "pi": {
+    "skills": [
+      "./skills/efiongs-fomo-brief-to-issue",
+      "./skills/efiongs-fomo-linear",
+      "./skills/efiongs-fomo-map",
+      "./skills/efiongs-fomo-orchestration",
+      "./skills/efiongs-fomo-pages",
+      "./skills/efiongs-fomo-prose",
+      "./skills/efiongs-fomo-quality",
+      "./skills/efiongs-fomo-quick-fix",
+      "./skills/efiongs-fomo-refinement"
+    ],
+    "extensions": [
+      "./skills/efiongs-fomo-linear/pi-extension/deny-paths.ts"
+    ],
+    "subagents": {
+      "agents": [
+        "./agents"
+      ]
+    }
+  }
+}
