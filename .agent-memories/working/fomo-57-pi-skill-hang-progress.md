@@ -34,3 +34,8 @@ Worktree: `../efiongs-fomo-agents-worktrees/fomo-57-pi-skill-hang` (beside the c
 * Isolated Linux PI 1.9.0 on the subscription route read the package skill and printed `v0.20261212.0` (exit 0, 15.477 s). Through `pi-subagents`, the child ran the lookup and version commands. The parent repeated both outputs and exited 0 in 36.013 s, although the child timed out after returning its tool outputs (30.009 s). Step 1 separately showed a clean child exit.
 * Windows PowerShell and cmd launcher checks remain for owner review. No extra pod was rented ($0.00 extra rental cost); subscription billing was not reported. The replacement pod removes itself after submission.
 * Tests: +0 -0 = net 0 (budget 0).
+
+### Branch review and closing
+
+* The challenger raised four points. `16cbf07` documents project approval for scripted PI, limits compatibility claims to observed checks, and records Step 1 completion. The PR separates the successful lookups from the timeouts.
+* Local check: 285 package tests passed. Hook trials, change-file check, histories and names passed their scans. No catching tests or rented review for this plan. No map to fold.
