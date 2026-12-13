@@ -1,6 +1,6 @@
 # Orchestration started (a comment on the plan)
 
-Orchestration started: branch `wip/abc-764-held-import-retries`, worktree `worktrees/abc-764-held-import-retries`, log `.agent-memories/working/abc-764-held-import-retries-progress.md`.
+Orchestration started: branch `wip/abc-764-held-import-retries`, worktree `worktrees/abc-764-held-import-retries`, log: `show abc-764-held-import-retries` with the project's progress command.
 Mode: continue-and-record. 1 step, light path, no spend, no owner check.
 
 # Step done (a comment on the step's issue)
@@ -34,7 +34,7 @@ Shipping record for [ABC-764](https://linear.app/sample-team/issue/ABC-764) Impo
 * Steps:
   * [ABC-818](https://linear.app/sample-team/issue/ABC-818) Step 1: `7342dde9`. A held import starts again once its blocker clears; a failed one does not.
 * Review: pod review at `e8c37da`: 1 confirmed bug, 2 unconfirmed findings, 2 push-back points. Fixed in `4c278623` and `a9701808`. The fixes were not reviewed again.
-* Map: `docs/map/import-queue.md` and `docs/map/importer.md` (steward commits `da6f2ab9`, `7969f91f`). Log deleted.
+* Map: `docs/map/import-queue.md` and `docs/map/importer.md` (steward commits `da6f2ab9`, `7969f91f`).
 * Not run: none.
 * Follow-ups: none.
 

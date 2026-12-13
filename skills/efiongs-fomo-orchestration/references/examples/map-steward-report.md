@@ -1,6 +1,6 @@
 ## Result
 
-Closing commit `6490c5fe` on `wip/abc-805-bank-test-fixtures`, on top of `bffc96b6`. It deletes the progress log. Nothing was pushed. Linear and the main checkout were not touched. `.agent-memories/` stays: it holds `README.md`.
+Closing commit `6490c5fe` on `wip/abc-805-bank-test-fixtures`, on top of `bffc96b6`. It changes only cards. Nothing was pushed. Linear and the main checkout were not touched.
 
 ## Not settled
 

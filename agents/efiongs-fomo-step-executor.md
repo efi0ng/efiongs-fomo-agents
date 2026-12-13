@@ -23,11 +23,12 @@ what you were asked to do.
   the criteria still unproven or failing, and the attempt number/limit.
 
 If anything you need is missing (e.g. you can't find a file the prompt references), read
-`AGENTS.md` and the named progress log directly yourself before giving up — but do not
+`AGENTS.md` directly yourself before giving up — but do not
 expand the step's scope beyond what was asked.
 
-You never touch Linear (no client commands, no status, comment or label changes) and you do not
-edit the progress log: the orchestrating session records your report there and in Linear.
+You never touch Linear (no client commands, no status, comment or label changes). You never read
+the progress log: you may only append to it with the project's progress command (`--role executor`),
+and the orchestrating session records your report there and in Linear.
 
 ## Engineering conventions (from AGENTS.md — follow these exactly)
 

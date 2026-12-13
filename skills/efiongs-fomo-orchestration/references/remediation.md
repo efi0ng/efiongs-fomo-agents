@@ -74,7 +74,7 @@ Do not replay the full conversation, previous prompts, or unrelated plan section
    repeat. Reclassify each time; use the same session only for an evidence-only omission.
 5. If the result is non-remediable, record the step as incomplete and halt. If the normal limit is
    exhausted, evaluate the high-capability gate below. If ineligible, unavailable, or already
-   used, record the step as incomplete (a progress log entry; the step's sub-issue stays In
+   used, record the step as incomplete (a progress log entry, appended; the step's sub-issue stays In
    Progress, with a default comment saying why (`efiongs-fomo-prose/references/issue-writing.md`),
    or, when the owner must act, the `needs owner` comment, label and owner as assignee), and
    halt. The end summary must identify each unaccepted partial commit and the unresolved criteria.
@@ -99,8 +99,7 @@ these conditions hold:
   configured agent or claim a model override the delegation tool does not support. If unavailable,
   hand off for restart; do not consume the pass merely by preparing its packet.
 
-Before delegation, append the eligibility decision and attempt ledger to the progress log (and
-commit it), and add a comment on the step's sub-issue saying the high pass is starting (a default comment, `efiongs-fomo-prose/references/issue-writing.md`). Record the
+Before delegation, append the eligibility decision and attempt ledger to the progress log, and add a comment on the step's sub-issue saying the high pass is starting (a default comment, `efiongs-fomo-prose/references/issue-writing.md`). Record the
 high pass as started when actually invoked so an interrupted session cannot silently retry it.
 Supply the normal remediation packet plus, for each of the three normal attempts, its Task ID or
 durable evidence reference, approach, commands/results, rejection reason, and resulting worktree

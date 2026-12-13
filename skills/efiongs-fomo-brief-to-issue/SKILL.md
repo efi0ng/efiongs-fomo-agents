@@ -121,7 +121,7 @@ Create the plan as an issue in Backlog with the client:
 as in `efiongs-fomo-linear/references/conventions.md`; `KEY` and `LABEL` are the team key and project label `AGENTS.md` names). The description
 is the plan (its shape: `efiongs-fomo-refinement`, "Plan and step descriptions"; the sending and the writing rules: `efiongs-fomo-prose/references/issue-writing.md`), and it stays the plan for its whole life; the owner edits it in Linear. Once it is
 created, give it its slug with `linear slug <issue> <team key>-<issue number>-<short-title>`, in
-lowercase (it names the branch and the progress log; choose it yourself, without asking). It carries a "Decisions already made (don't re-litigate these)" section with the
+lowercase (it names the branch and the plan's log; choose it yourself, without asking). It carries a "Decisions already made (don't re-litigate these)" section with the
 §3 rulings and the §1 discards, a "Known traps" section with §2 and §5, the path of the §6
 reference document, and a rough step outline. The
 sub-issues for the steps are created later, in refinement.

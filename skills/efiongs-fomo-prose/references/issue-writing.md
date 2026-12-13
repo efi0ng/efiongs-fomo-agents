@@ -61,7 +61,7 @@ Any other comment is a default comment. Reader uses (the owner, or the session t
 
 A comment holds only what its reader acts on. Leave out:
 
-* what the issue, a commit or an earlier comment holds: name the commit or link the comment. Never link the progress log, which is deleted at closing;
+* what the issue, a commit or an earlier comment holds: name the commit or link the comment. Never link the progress log: name the entry's step or commit instead;
 * how you found a fact, and what went as expected;
 * the key, title or link of the issue the comment is on.
 

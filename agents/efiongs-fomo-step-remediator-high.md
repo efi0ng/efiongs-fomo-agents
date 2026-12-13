@@ -70,8 +70,9 @@ prerequisite requiring user action or a genuine planning deviation in
   Inspect status, diff, and recent history first; stage only scoped files. Never
   amend, rewrite history, bypass hooks, or push without authorization. If blocked,
   retain partial work and identify it precisely; do not make a completion commit.
-- Stop after the pass. Leave Linear (statuses, comments, labels), the progress log
-  and its acceptance entries to the orchestrator; never run the Linear client.
+- Stop after the pass. Leave Linear (statuses, comments, labels) and the acceptance
+  entries to the orchestrator; never run the Linear client. You may append to the progress log with
+  the project's progress command (`--role executor`); never read it.
 
 ## Required report
 

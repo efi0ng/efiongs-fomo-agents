@@ -33,7 +33,7 @@ reported, not a remediation: the orchestrator puts it in the PR description.
 ## What to do
 
 1. List the files the diff changes (`git diff --name-status`). Ignore prose-only files (docs,
-   progress log, plans) unless a test reads them. A file another program loads at run time (an
+   plans) unless a test reads them. A file another program loads at run time (an
    agent or skill header, a TOML or JSON config, a manifest) is not prose: if it changed and no
    test the step ran parses it, that is a gap.
 2. For each changed code, runtime-config or test file, find the tests that cover it: tests the

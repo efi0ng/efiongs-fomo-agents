@@ -35,18 +35,23 @@ worktree, and the verification rules.
   all work on steps. The
   **next step is the first sub-issue, in the order `show` lists them, that is not Done or
   Canceled.** There is no "Next" line and no "Planned steps" section anywhere else.
-- **The progress log**, `.agent-memories/working/<slug>-progress.md`, on the plan's branch. It is
-  the dated record only. Its header names the plan issue, the branch and the worktree. It holds no
-  plan text and no step pointer. Its reader (a later session, the steward) uses: the commit of each
-  step; what was done, by its effect; how it was verified (command, result); the net tests; each
-  deviation; each decision made for the owner; each constraint a later step must meet. One entry for
-  each step, under the date, in the form of `references/examples/progress-log-entry.md`. Name the
-  commit; do not copy the executor's report or its file list. Refinement does not create it; orchestration does. It lives on the
-  branch while the plan runs and is deleted at closing, in the closing commit, once what is durable is
-  folded into the project's system map (`efiongs-fomo-map-steward`) or, in a project with no
-  map, kept in the plan's Linear issue. There are no digests: it never reaches the default
-  branch, and git history keeps it.
-- **`.agent-memories/plans/`, `.agent-memories/backlog/` and `NEXT-SESSION.md` are not used.** To
+- **The progress log** is the plan's dated record, kept in the project's CI log store and written
+  only through the project's progress command (`AGENTS.md` names it, as it names the interpreter):
+  `append` adds one entry (text on stdin; `--step KEY --role ROLE`, and `--plan SLUG` or
+  `--checkout WORKTREE` to name the plan) and `show <plan>` prints the whole log in time order
+  (`--session X` for one session's thread). The tool stamps each entry's header and assigns every
+  id, scans for secrets before uploading and caps an entry at 16 KB. Roles: orchestrator, executor,
+  reviewer, steward. Only the orchestrator, the reviewers and the steward read it; an executor only
+  appends. Linear stays short: the step-done comment is the summary, and the log is not copied into
+  it. The log holds no plan text and no step pointer. Its reader (a later session, the steward)
+  uses: the commit of each step; what was done, by its effect; how it was verified (command,
+  result); the net tests; each deviation; each decision made for the owner; each constraint a later
+  step must meet. One entry for each step, in the form of `references/examples/progress-log-entry.md`.
+  Name the commit; do not copy the executor's report or its file list. Refinement does not start
+  it; orchestration does. No log is ever a file on a branch, so there is nothing to delete at
+  closing: what is durable is folded into the project's system map (`efiongs-fomo-map-steward`) or,
+  in a project with no map, kept in the plan's Linear issue.
+- **Plan, backlog and `NEXT-SESSION.md` files are not used.** To
   find plans in flight, list the In Progress issues; the plan issue says its branch.
 - **The owner's checks** (acceptance criteria only the owner can do, such as a phone check) are
   never issues of their own: they are one comment on the plan issue. Where the project lands
@@ -61,7 +66,7 @@ worktree, and the verification rules.
   version, newest first: what shipped (the plans in it), and what someone deploying or rolling it
   back needs. `AGENTS.md` says who writes a release's section and how it is tagged (a session, or the
   project's landing daemon from change files the plans add).
-  Release notes never go in Linear comments, the progress log.
+  Release notes never go in Linear comments or the progress log.
 
 ## Owner jobs
 
@@ -145,7 +150,7 @@ no next step, and nothing is worked from memory.
 
 Once orchestration starts, the plan's branch and its worktree (named by `AGENTS.md`) are created
 before anything about the plan is committed. Every commit for the plan goes on that branch: the
-progress log, the code. If its commits run only a light check, run the tests the step touches
+code. If its commits run only a light check, run the tests the step touches
 yourself. The plan's last step lands it, as `AGENTS.md` describes, before any push. If the
 project sets no plan branch, everything happens on the branch `AGENTS.md` says to commit to.
 
@@ -175,7 +180,7 @@ filed, and why it was not fixed.
 
 ## Verification stays proportionate
 
-Follow the project's rules (`AGENTS.md`, or the quality profile it points to). Prose-only commits (plans, instructions, progress log)
+Follow the project's rules (`AGENTS.md`, or the quality profile it points to). Prose-only commits (plans, instructions)
 need a diff, whitespace and consistency review, not a fresh test suite or installation. Reuse
 green evidence for an unchanged tested tree; run focused checks while implementing and the
 branch's required gate after the final code change. A step runs the tests of the modules it
