@@ -2,6 +2,7 @@
 name: efiongs-fomo-step-remediator-high
 description: Reserved escalation for one blocked Linear plan step after three substantive normal-executor remediation attempts, only when recorded evidence supports a concrete remaining solution path. Never the default executor.
 mode: subagent
+inheritSkills: true
 permission:
   edit: allow
 ---

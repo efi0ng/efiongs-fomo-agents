@@ -21,4 +21,4 @@ A pull request that changes `skills/`, `agents/`, `docs/templates/` or a plugin 
 
 ## Agents
 
-One file per agent in `agents/`, named `<name>.md`. Its header holds only the keys every harness loads: `name` (equal to the file name), `description`, `mode: subagent`, a flat `permission` map without bash rules, and `disallowedTools` for the read-only agents. No `tools`, no `model`. The body is the agent's full text. It loads a skill by name and names no skill folder.
+One file per agent in `agents/`, named `<name>.md`. Its header holds only keys the harnesses accept: `name` (equal to the file name), `description`, `mode: subagent`, `inheritSkills: true`, a flat `permission` map without bash rules, and `disallowedTools` (Claude Code only) for the read-only agents. No `tools`, no `model`. `pi-subagents` reads `inheritSkills` to give children PI's skills. OpenCode loopback requests exclude the key. Claude Code plugin validation passes with it; a live Claude Code turn is still an owner PR check. The body is the agent's full text. It loads a skill by name and names no skill folder.
