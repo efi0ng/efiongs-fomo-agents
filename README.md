@@ -6,7 +6,7 @@ It is one person's working setup, published to learn from. [docs/joining.md](doc
 
 ## Install
 
-Install a tagged release `vX.Y.Z` (or the latest tag), never `main`: [docs/joining.md](docs/joining.md) has the steps for Claude Code, PI and a plain copy.
+One route: `fomo-agents` places the package in the project's git-ignored `.fomo/` and `fomo-agents run <harness>` starts a session with it loaded, in Claude Code, OpenCode or PI. [docs/joining.md](docs/joining.md) has the steps; the package is not installed by any other route.
 
 ## Releases
 

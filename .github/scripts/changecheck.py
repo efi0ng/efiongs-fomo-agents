@@ -1,6 +1,6 @@
 """Fails a pull request that changes the package without adding a change file.
 
-The package is `skills/`, `agents/`, `docs/templates/` and the plugin and package manifests. Such a pull
+The package is `skills/`, `agents/`, `docs/templates/` and `package.json`. Such a pull
 request must add `changes/<name>.md` whose first line is MAJOR, MINOR or PATCH.
 
     python .github/scripts/changecheck.py --base origin/main
@@ -11,7 +11,7 @@ import subprocess
 import sys
 from pathlib import Path
 
-PACKAGE_PREFIXES = ("skills/", "agents/", "docs/templates/", ".claude-plugin/")
+PACKAGE_PREFIXES = ("skills/", "agents/", "docs/templates/")
 PACKAGE_FILES = ("package.json",)
 BUMPS = ("MAJOR", "MINOR", "PATCH")
 

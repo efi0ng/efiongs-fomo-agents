@@ -5,7 +5,7 @@ description: "Project manager for the owner: use when the owner runs /efiongs-fo
 
 # efiongs-fomo PM
 
-**Optional skill.** It needs `herdr-desktop` and `herdr-core`, which this package does not carry, and is in no plugin manifest.
+**Optional skill.** It needs `herdr-desktop` and `herdr-core`, which this package does not carry, and is not in `package.json`'s list, so it is placed only when `[agents] optional = ["efiongs-fomo-pm"]` names it.
 
 <!-- Shared skill from efi0ng/efiongs-fomo-agents (skills/), installed into each project with the other efiongs-fomo skills. Edit it there, not in an installed copy. Project rules come from the working folder's AGENTS.md / CLAUDE.md, never from here. -->
 
@@ -95,7 +95,7 @@ Read the page first. Linear and the live sessions win over it.
    * settle what the rules let a session decide; leave the rest for the owner;
    * steer only sessions that are yours by their `pm` label (section 2); ask the owner about one they have clearly started a conversation in;
    * nudge a stalled session of yours with `hc send` (confirm with `hc get` that it is stalled, not running a background shell);
-   * close each finished tab of your space, after reading it, one you did not start included. Finished: a refinement tab's plan has been started in another session, or a build tab's PR has landed and its tidying up is done; nothing is running in it and its last message leaves nothing for the owner; and it is not labelled `pm=owner` (no label is no bar). Where the owner has been talking in it and you cannot tell whether they are done, ask them once, at that check. A closed Claude Code tab comes back with `claude --resume <session id>`;
+   * close each finished tab of your space, after reading it, one you did not start included. Finished: a refinement tab's plan has been started in another session, or a build tab's PR has landed and its tidying up is done; nothing is running in it and its last message leaves nothing for the owner; and it is not labelled `pm=owner` (no label is no bar). Where the owner has been talking in it and you cannot tell whether they are done, ask them once, at that check. A closed Claude Code tab comes back with `fomo-agents run claude -- --resume <session id>`;
    * keep Linear tidy for the remit (statuses, links), through the project's client;
    * suggest a quick fix (`efiongs-fomo-quick-fix`) when an issue fits, and offer a Refined plan; say with each offer where it would run (the place the project's card prefers), and start either only on the owner's word (section 3);
    * record each owner decision a session raised as a Linear comment on its issue, with the project's owner label or assignee if it has one;
