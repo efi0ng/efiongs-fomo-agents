@@ -54,6 +54,10 @@ pi install git:github.com/efi0ng/efiongs-fomo-agents@vX.Y.Z -l
 
 The first line is the subagent extension the agents need; `-l` installs the package for the project only. Trust the project (`/trust`) so PI loads project packages. The package loads nine skills, eight agents and the Linear skill's `deny-paths.ts` extension, which refuses reads of secret paths (PI has no deny setting of its own).
 
+**Scripted runs (PI 1.9.0).** With non-terminal stdin, `pi -p` reads to EOF before its first request. If stdin stays open, PI waits without printing a result. When there is no input to send, use `pi -p ... </dev/null` in sh, `$null | pi -p ...` in PowerShell, or `pi -p ... < NUL` in cmd. Terminal stdin needs no redirection.
+
+**ChatGPT logins (PI 1.9.0).** The Codex option in `/login` uses `openai-codex` on the ChatGPT backend. Sign in with ChatGPT token sharing uses the built-in `openai` provider with the access token as its API key. Keep the base URL exactly `https://api.openai.com/v1`, with no trailing slash. Only with that provider, URL and token does PI automatically omit the fields this route rejects: `max_output_tokens`, `temperature`, `prompt_cache_retention` and `prompt_cache_options`. PI still sends `service_tier` and any `samplingParams` (such as `top_p`) if configured. Set neither, and do not point a differently named provider at that URL in `models.json`.
+
 ### OpenCode, or any harness: copy
 
 ```
