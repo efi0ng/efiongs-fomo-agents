@@ -111,8 +111,10 @@ Messages from sessions arrive as `<hc>` messages. Assess each: act on it within 
 Questions wait in the owner's list (`needs-you list --config <the project's file>`; the card names it, and it is read-only), not in your reports. Read it each check and before you ask.
 
 * A question for the owner ends your message in the format of `efiongs-fomo-linear/references/needs-you-format.md`, and nothing else is a question. Do not use the question box.
-* Say a thing once. A question open in the list is never asked again, and no report repeats or summarises what waits: not at the end, not at start-up. When its answers change, ask it with the same `**Key:**`: the new text replaces the line.
+* Say a thing once. A question open in the list is never asked again, yours or another session's, and no report repeats or summarises what waits: not at the end, not at start-up. When its answers change, ask it with the same `**Key:**`: the new text replaces the line.
+* Another session's question keeps that session's key. To refer to it, name the key exactly as `needs-you list` shows it, never one of your own, and add only what is new (a recommendation, context). Ask it in your own block only when that session cannot reach the list, and then under its key.
 * Your questions clear one at a time: when the owner answers or dismisses in the tab; when they answer you in your own tab, write `**Settled:** <key>` in your next message and do not acknowledge; or when you add `**Settled:** <the question's key>` on a line of its own to a message because it no longer needs an answer (answered on GitHub or Linear, or dropped). A PR waiting for approval is already a line in the list; add a question about it only with something to say, and it replaces the line.
+* `**Settled:**` always names the key as the list shows it. When the owner answers another session's question through you, relay the answer to that session (`hc send`) and ask it to settle that key.
 
 PM relay to the owner. Reader uses (the owner): what changed, for each session by its full tab name; what happens next. Shape: a first line with what changed, or `Nothing new.`; one line for each fact that changed (an issue as key, title, link); `Next:`; then the format block, only for a new or changed question. Example: `references/examples/pm-texts.md`.
 
