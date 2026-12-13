@@ -41,7 +41,7 @@ There is one route, the project's own `.fomo/` folder. `fomo-agents` places the 
 [agents]
 package = "^1.0.0"                 # a release or a range; absent: the latest release
 optional = ["efiongs-fomo-pm"]     # the PM skill, which the package's own list leaves out
-harnesses = ["claude", "pi"]       # the harnesses the project supports
+harnesses = ["claude", "opencode"] # the harnesses the project supports
 
 [agents.claude]
 model = "opus"                     # the orchestrator's model
@@ -49,7 +49,7 @@ model = "opus"                     # the orchestrator's model
 efiongs-fomo-step-executor = "sonnet"   # agent name -> model
 ```
 
-   This route (`install`, `run` and a `.fomo/` that Claude Code loads with `--plugin-dir`) needs `fomo-agents` 1.0.0 or later; ranges and `optional` need no more. The PM skill (`efiongs-fomo-pm`, which needs `herdr-desktop`) is in no install unless `optional` names it.
+   This route (`install`, `run` and a `.fomo/` that Claude Code loads with `--plugin-dir`) needs `fomo-agents` 1.1.0 or later; ranges and `optional` need no more. The PM skill (`efiongs-fomo-pm`, which needs `herdr-desktop`) is in no install unless `optional` names it.
 3. **Place it.** `fomo-agents install` puts the package in `.fomo/` at the project's git top level and keeps `.fomo/` out of git. Besides `.fomo/` it writes only the empty lock file `.fomo.lock` and the exclude lines that keep both out of git (the README's "Project mode" has the details), and nothing in your own harness settings.
 4. **Track the pointer settings for OpenCode and PI.** Both find `.fomo/` through files the project tracks itself, which `install` never writes:
 
@@ -60,7 +60,7 @@ opencode.json           {"skills": ["./.fomo/skills"], "plugins": ["./.fomo/open
 ```
 
    PI reads a project's settings only once the folder is trusted. Claude Code needs no tracked setting.
-5. **Start sessions with `run`.** From the project, `fomo-agents run claude`, `fomo-agents run opencode` or `fomo-agents run pi` places `.fomo/` when it is missing, damaged, out of range, from an older layout or rendered from other `[agents]` choices (so an edited `factory.toml` makes the next `run` place it again), loads it and passes the orchestrator model from `[agents.<harness>] model`. Everything after `--` goes to the harness unchanged and wins over the model: `fomo-agents run claude -- --permission-mode plan`. OpenCode 2 takes a model only after its `run` or `mini` command, so `run` gives it the model only when the arguments after `--` start with one of them. Claude Code is started as `claude --plugin-dir .fomo` (skills and agents are named `fomo:<name>`); `run` passes that for you and registers nothing in your Claude Code home.
+5. **Start sessions with `run`.** From the project, `fomo-agents run claude`, `fomo-agents run opencode` or `fomo-agents run pi` places `.fomo/` when it is missing, damaged, out of range, from an older layout or rendered from other `[agents]` choices (so an edited `factory.toml` makes the next `run` place it again), loads it and passes the orchestrator model from `[agents.<harness>] model`. Everything after `--` goes to the harness unchanged and wins over the model: `fomo-agents run claude -- --permission-mode plan`. OpenCode gets no `--model` from `run`: the placed plugin sets `[agents.opencode] model` on OpenCode's `build` and `plan` agents, so the interactive app has it too, and OpenCode's own default model is never set (a project whose own config sets `model`, or defines `build` or `plan`, keeps its own). OpenCode's built-in subagents `explore` and `general` run on OpenCode's default model unless `[agents.opencode.models]` names them. Claude Code is started as `claude --plugin-dir .fomo` (skills and agents are named `fomo:<name>`); `run` passes that for you and registers nothing in your Claude Code home.
 6. **Check.** `fomo-agents check` names each missing pointer setting, any project skill or agent that shadows one in `.fomo/`, and a Claude Code plugin source left tracked by the old route (the README names the settings), which you should remove.
 
 `install` moves to a newer release in range when you run it; `run` leaves a `.fomo/` that meets `package` and was rendered from the current `[agents]` choices as it is, so a new release never changes the tree under sessions already running. Run `install` where you choose to take a newer release.

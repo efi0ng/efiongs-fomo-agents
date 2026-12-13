@@ -6,13 +6,18 @@ linear_team = "SMP"
 
 # Places the workflow package into the project's git-ignored .fomo/ (`fomo-agents install`) and loads it with `fomo-agents run <harness>`.
 # A caret range takes every release except a breaking one, so a new release needs no edit here and a breaking one only when you choose.
-# The route needs fomo-agents 1.0.0 or later; docs/joining.md has the steps.
+# The route needs fomo-agents 1.1.0 or later; docs/joining.md has the steps.
 # [agents]
 # package = "^1.0.0"
 # optional = ["efiongs-fomo-pm"]
-# harnesses = ["claude", "pi"]
+# harnesses = ["claude", "opencode"]
 #
 # [agents.claude]
 # model = "opus"                                  # the orchestrator's model; `run` passes it
 # [agents.claude.models]
 # efiongs-fomo-step-executor = "sonnet"           # agent name -> model
+#
+# [agents.opencode]                               # OpenCode models are provider/model
+# model = "sample-provider/big-model"
+# [agents.opencode.models]
+# explore = "sample-provider/small-model"         # a harness's built-in subagents can be named too; unnamed ones run on its default or the session's model
