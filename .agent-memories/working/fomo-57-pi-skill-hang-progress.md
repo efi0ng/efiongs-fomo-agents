@@ -26,3 +26,11 @@ Worktree: `../efiongs-fomo-agents-worktrees/fomo-57-pi-skill-hang` (beside the c
 * Resumed on a replacement Linux pod under the owner-approved `openai` subscription route. The impact scanner read the map skill and returned `src/widget.py: widget.md` via `map-check lookup`. The child exited 0 in 16.654 s; the parent returned the answer but reached the 49 s deadline after settling the child. Clean parent exit was not shown in this run.
 * OpenCode completed an impact-scanner turn against a loopback Responses stub in 1.468 s. Neither front-matter key appeared in either model request. The live Claude Code turn remains an owner PR check because the CLI has no login.
 * Step 1 accepted at `3263c97`; the Windows Codex route was replaced by the Linux subscription route for this check, as agreed.
+
+### Step 2 (FOMO-61): `f6115d1`
+
+* The joining guide distinguishes the two ChatGPT logins and shows how to close stdin for scripted PI 1.9.0 invocations.
+* Compared both notes to the installed PI source. `git diff --check` passed.
+* Isolated Linux PI 1.9.0 on the subscription route read the package skill and printed `v0.20261212.0` (exit 0, 15.477 s). Through `pi-subagents`, the child ran the lookup and version commands. The parent repeated both outputs and exited 0 in 36.013 s, although the child timed out after returning its tool outputs (30.009 s). Step 1 separately showed a clean child exit.
+* Windows PowerShell and cmd launcher checks remain for owner review. No extra pod was rented ($0.00 extra rental cost); subscription billing was not reported. The replacement pod removes itself after submission.
+* Tests: +0 -0 = net 0 (budget 0).
