@@ -36,7 +36,7 @@ push-back point, any behaviour change that list leaves out.
    card coupling. With no draft (see Path), step 2 starts the local review.
 2. **Start the review in the background** (`hc run --bg`, so the owner can watch it in a child
    terminal) with a prompt from the project's template: the plan, each step with its evidence
-   plan, the progress log's path. Go on with steps 3 and 4 meanwhile. If the review cannot be
+   plan. The project's review service adds the progress log to the prompt. Go on with steps 3 and 4 meanwhile. If the review cannot be
    reached (the rented-machine service or its box is down), stop and say you cannot continue;
    never start that box yourself. If no machine is granted within 20 minutes, none fits the
    price cap or the run fails, the PR says "review: not run (<reason>)" and the local review runs (the challenger now). Wait at most 60 minutes for a running review. A
@@ -56,22 +56,21 @@ push-back point, any behaviour change that list leaves out.
    one more short steward pass over its Map handoff (the lookup over that fix's paths), before the
    final merge and the map re-check.
 3. **Close the bookkeeping on the plan's branch, before landing.** There are no digests: the
-   progress log lives on the branch and is deleted at closing. Where the project has a system map, run the
+   progress log is no file on the branch, so the closing commit carries no log. Where the project has a system map, run the
    `efiongs-fomo-map-steward` subagent (its definition says what it folds and checks) with the
-   plan text, slug, progress log path, the map facts from `AGENTS.md` (where the map is, any
+   plan text, slug, the map facts from `AGENTS.md` (where the map is, any
    checks of the project's own), every **Map handoff** (steps, remediations, small fixes) and the
    executor reports' `Proposed invariants:` lines and, when in, the review's outcomes. The
    steward alone updates the cards. A card never points at an undecided issue (`efiongs-fomo-map/references/card-format.md`,
    "What a card may say"). Put the log's closing entry in your own summary and the plan's
    comment, the shipping record, not a file.
    Shipping record (a comment on the plan). Reader uses (the owner; a later session that needs
-   what the deleted log held): each step's commit and what it changed; the review's outcome and
+   what the progress log held): each step's commit and what it changed; the review's outcome and
    the fixes; what the steward folded; what was not run; the follow-ups.
    Shape: one list for each of Steps (key, title, link, commit, one line), Review, Map, Not run,
    Follow-ups; an empty one says "None". Example: `references/examples/linear-comments.md`.
-   With no map, write the closing entry in the log, keep what is durable in the plan's
-   Linear issue and delete the log in the closing commit (git history keeps it). Nothing is
-   written in the worktree after the merge.
+   With no map, append the closing entry to the log and keep what is durable in the plan's
+   Linear issue. Nothing is written in the worktree after the merge.
 4. **Merge the default branch into the plan branch** (merge, never rebase a pushed branch), then
    run the map check again (shared, then the project's own); if the merge brought in progress
    logs or digests of other plans (older plans still write them), have the steward fold them too,
@@ -160,7 +159,7 @@ since the last head. Shape: a first line with the new head, then one line for ea
 order of the commits: the commit, what it changes by its effect. Example:
 `references/examples/linear-comments.md`.
 The review goes through the re-run judge after a round of fixes, before the re-submit. A diff since
-the reviewed commit touching only prose (progress log, cards, report, docs) reuses the earlier
+the reviewed commit touching only prose (cards, report, docs) reuses the earlier
 review, with no model. Otherwise one fresh read-only judge on a small, fast model gets the diff
 from the reviewed commit to the new head (bookkeeping left out), the earlier review's points and
 the plan's one-paragraph summary, and answers `rerun` or `reuse` with a one-line reason: rerun

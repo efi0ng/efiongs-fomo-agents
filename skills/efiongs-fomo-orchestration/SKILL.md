@@ -47,15 +47,15 @@ no further; a failed paid run needs the owner's go-ahead before the next (conven
 A plan In Progress whose remaining step is its `This PC` step (a comment on the plan says it waits) is carried on
 on the owner's machine: make its worktree from the pushed branch and resume at that step.
 
-First move: make the plan's branch and worktree from the default branch, write the progress log
-(`.agent-memories/working/<slug>-progress.md`, on the branch only) with its header (issue, slug,
-branch, worktree) and a first dated entry, commit it, and push. Where the project's Git
+First move: make the plan's branch and worktree from the default branch, append the progress
+log's first entry (issue, slug, branch, worktree) with the project's progress command (the log is
+never a file on the branch), and push the branch. Where the project's Git
 automation moves the plan to In Progress on that push, leave it; otherwise set it. Comment on
 the plan that orchestration started. Give the owner a short progress
 note as each step starts and ends, with an estimate for a long one.
 
 Orchestration started (a comment on the plan). Reader uses (the owner; a session that
-resumes): the branch, the worktree path and the progress log path; the mode; the path (light or
+resumes): the branch, the worktree path and the command that shows the log (`show <plan>`); the mode; the path (light or
 full), the spend and the owner's checks the plan expects. Shape: the three paths in one line,
 then one line with the mode, the number of steps and those facts. Example:
 `references/examples/linear-comments.md`.
@@ -99,7 +99,7 @@ Repeat for each remaining step:
 
 1. **Read state**, in the plan's worktree: `linear show` the plan; the step is the first
    sub-issue not Done or Canceled; `linear show` it for its text and criteria; search the
-   progress log. Set the step In Progress.
+   progress log (`show`). Set the step In Progress.
 2. **Delegate** to `efiongs-fomo-step-executor` (see "Starting a subagent"). Its prompt is
    self-contained (fresh context; it does not read Linear). Copy in:
    - the exact step description and criteria, the plan's `Purpose:` line (none: say so), the
@@ -126,7 +126,7 @@ Repeat for each remaining step:
 
    Its definition already carries the rest; do not copy it: no full suite or static checks, the
    probe rule, screenshots under `tmp/review/`,
-   no Linear and no progress log, background runs, light-check commits, the report-back contract.
+   no Linear, appending to the log without reading it, background runs, light-check commits, the report-back contract.
 3. **Check the report.** Keep each report's **Map handoff** for the steward. A new constraint in it
    goes in the progress log and, before the next step, into the later steps it affects; one that
    needs the owner stops the run. No quality checker runs after a step; Shipping's review covers the
@@ -151,8 +151,8 @@ Repeat for each remaining step:
    and the one reserved `efiongs-fomo-step-remediator-high` pass; an ineligible, exhausted or
    non-remediable result halts the run). Done, with evidence that checks out: step 5.
 5. **Bookkeeping yourself**, after the report and not before: append the step's progress-log
-   entry (`efiongs-fomo-linear/references/conventions.md`, "The progress log") and commit it
-   (prose-only: no test run); in Linear set the step Done with the step-done comment. A step that
+   entry (`efiongs-fomo-linear/references/conventions.md`, "The progress log") with the project's
+   progress command; in Linear set the step Done with the step-done comment. A step that
    needs the owner stays In Progress
    with the `needs owner` label, a comment in its shape (conventions, "Labels") and the owner as
    assignee (`linear assign`); the run halts.

@@ -17,7 +17,7 @@ ask the project for.
   Never switch branches in the main folder.
 * Commit identity: `pebble-agent <pebble-agent@users.noreply.example.com>`. Trailers: `Part of SMP-<step>`; a step's last
   commit ends `Completes SMP-<step>`; a plan is never named with a closing word.
-* The progress log is `.agent-memories/working/<slug>-progress.md` on the plan's branch; the closing commit deletes it.
+* Progress log: `python -m tools.progress` (made-up; name your own command, run from the checkout root as the interpreter is). It is never a file on a branch.
 
 ## Verification
 

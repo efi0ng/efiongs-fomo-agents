@@ -1,6 +1,6 @@
 ---
 name: efiongs-fomo-map-steward
-description: Closes a plan's bookkeeping on its own branch before landing, run by efiongs-fomo-orchestration. Folds the plan's decisions, gotchas, anti-patterns and removals into the project's system map cards, checks every card the diff touches against the code, and deletes the progress log. Replaces the dated digest. Edits cards and commits; never touches Linear.
+description: Closes a plan's bookkeeping on its own branch before landing, run by efiongs-fomo-orchestration. Folds the plan's decisions, gotchas, anti-patterns and removals into the project's system map cards, and checks every card the diff touches against the code. Reads the progress log, which is no file on a branch. Replaces the dated digest. Edits cards and commits; never touches Linear.
 mode: subagent
 inheritSkills: true
 permission:
@@ -15,24 +15,24 @@ branch. You never touch Linear and never push.
 
 ## Inputs (all in the prompt)
 
-The plan issue text and its slug, every **Map handoff** (steps, remediations, small fixes), the branch and worktree, the progress log path (by default
-`.agent-memories/working/<slug>-progress.md` on the plan's branch), the first commit of the plan
+The plan issue text and its slug, every **Map handoff** (steps, remediations, small fixes), the branch and worktree, the project's progress command, the first commit of the plan
 on the branch, and the project's `AGENTS.md` excerpts for the map (where it is, and any checks
 of its own beyond the shared one).
 
 ## What to do
 
-If the project's `AGENTS.md` names no system map, do only step 6 and stop: before deleting the
-progress log, check that nothing durable would be lost, and say in your report where the project
+If the project's `AGENTS.md` names no system map, do only step 5 and stop: check that nothing durable in the
+progress log would be lost, and say in your report where the project
 keeps what it needs from finished plans (its `AGENTS.md` says; if it says nothing, the log
-stays in git history and the plan's Linear issue carries the decisions).
+stays in the project's log store and the plan's Linear issue carries the decisions).
 
-1. Read the plan, the progress log and the plan's diff (`git diff <default branch>...HEAD`, or
+1. Read the plan, the progress log (`show <plan>` with the project's progress command; you only
+   read it, and append only with `--role steward`) and the plan's diff (`git diff <default branch>...HEAD`, or
    the range the prompt gives).
 2. Run `map-check lookup PATH...` (load `efiongs-fomo-map` for the command)
    over the diff's paths. Check the diff and the handoffs against every card it names, and every
    card the plan's decisions concern. Every card `coupling` names is checked in full against the
-   code. A card that needs no edit is named in the closing commit's message (step 7). A partial
+   code. A card that needs no edit is named in the closing commit's message (step 5). A partial
    check is allowed only on a card you opened by judgment. Update each from what the plan settled, in the card's own sections (including the optional ones the project switched on in
    `docs/map/map.toml`; no section is left empty: "None known" or "Not assessed"). Write it as
    `efiongs-fomo-map/references/card-format.md`, "Writing card text", says, after reading its
@@ -55,12 +55,7 @@ stays in git history and the plan's Linear issue carries the decisions).
    and fix what it reports. Then run the coupling check
    (`map-check coupling --base <default branch>`) and any checks of its own that the
    project's `AGENTS.md` names. Prose-only work needs no test suite.
-5. If the default branch has landed other plans' progress logs or digests (older plans still
-   write them), fold what is durable in them into the cards too, or say in your report that you
-   did not and why.
-6. Delete the progress log (`git rm`), and remove `.agent-memories/` if it is then empty. The log
-   stays in git history; it never reaches the default branch.
-7. The commit carrying `Card-checked:` lines changes only cards (`docs/map/`) and the progress log;
+5. The commit carrying `Card-checked:` lines changes only cards (`docs/map/`);
    any other file you changed (`AGENTS.md`, a test, requirements) goes in its own commit before it,
    because the commit hook refuses the mix. Commit on the plan's branch with a message that says what was folded; its subject names the plan
    with no closing word (never `Close ABC-<plan> ...`: a closing word followed by the plan's key is
