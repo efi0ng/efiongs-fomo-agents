@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.0
+
+The plan progress log is no longer a file on the plan branch. It is kept through the project's progress command (named in the project's `AGENTS.md`, as the interpreter is): `append` adds an entry, `show` reads the log. Executors and remediators only append and never read it; the orchestrator, reviewers and the map steward read it with `show`. The steward's closing commit no longer deletes a log file. A project adds a "Progress log:" line naming its command (see `docs/templates/AGENTS.md`).
+
 ## 0.1.3
 
 The map skill's tools pin moves to suite v0.20261213.0 (`tools.py pin latest`): `dev-pod` 0.7.0, `needs-you` 0.3.4 and the new `fomo-agents` 0.2.1; the other tools unchanged. A project that takes its pin from this package no longer moves back to an older suite.

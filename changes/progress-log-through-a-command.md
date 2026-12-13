@@ -1,2 +1,0 @@
-MINOR
-The plan progress log is no longer a file on the plan branch. It is kept through the project's progress command (named in the project's `AGENTS.md`, as the interpreter is): `append` adds an entry, `show` reads the log. Executors and remediators only append and never read it; the orchestrator, reviewers and the map steward read it with `show`. The steward's closing commit no longer deletes a log file. A project adds a "Progress log:" line naming its command (see `docs/templates/AGENTS.md`).
