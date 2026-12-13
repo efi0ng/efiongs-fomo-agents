@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.3
+
+The map skill's tools pin moves to suite v0.20261213.0 (`tools.py pin latest`): `dev-pod` 0.7.0, `needs-you` 0.3.4 and the new `fomo-agents` 0.2.1; the other tools unchanged. A project that takes its pin from this package no longer moves back to an older suite.
+
 ## 0.1.2
 
 The PM skill: another session's question in the Needs you list is referred to, and settled, by the key the list shows; the PM asks it only when that session cannot reach the list, and relays the owner's answer to that session to settle.
