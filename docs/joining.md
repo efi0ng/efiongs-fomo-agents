@@ -60,7 +60,7 @@ The first line is the subagent extension the agents need; `-l` installs the pack
 git clone --depth 1 --branch vX.Y.Z https://github.com/efi0ng/efiongs-fomo-agents.git
 ```
 
-Copy the folders of `skills/` side by side into the harness's skills folder (`.opencode/skills/`, `.claude/skills/` or `.pi/skills/`), and the files of `agents/` into its agents folder (`.opencode/agent/`, `.claude/agents/` or `.pi/agents/`). A skill names a sibling skill's files by the sibling's name, so keep them together. Each agent file is one agent that all three harnesses load. A copy has all ten skills and eight agents.
+Copy the folders of `skills/` side by side into the harness's skills folder (`.opencode/skills/`, `.claude/skills/` or `.pi/skills/`), and the files of `agents/` into its agents folder (`.opencode/agent/`, `.claude/agents/` or `.pi/agents/`). A skill names a sibling skill's files by the sibling's name, so keep them together. Each agent file is one agent that all three harnesses load; its `inheritSkills: true` is read by `pi-subagents` only (it gives a child PI's skills), and Claude Code and OpenCode leave it out of their requests. A copy has all ten skills and eight agents.
 
 ### Read-only agents
 

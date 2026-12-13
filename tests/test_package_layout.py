@@ -14,8 +14,9 @@ ROOT = Path(__file__).resolve().parents[1]
 SKILLS = ROOT / "skills"
 AGENTS = sorted((ROOT / "agents").glob("*.md"))
 
-# Claude Code, OpenCode and PI (pi-subagents) all load these; `disallowedTools` is read by Claude Code only.
-AGENT_KEYS = {"name", "description", "mode", "permission", "disallowedTools"}
+# Claude Code, OpenCode and PI (pi-subagents) all load `name`, `description`, `mode` and `permission`;
+# `disallowedTools` is read by Claude Code only and `inheritSkills` by pi-subagents only.
+AGENT_KEYS = {"name", "description", "mode", "permission", "disallowedTools", "inheritSkills"}
 
 
 def header(path):
@@ -29,6 +30,7 @@ def test_agent_keys_are_the_shared_set(path):
     keys = {m.group(1): (m.group(2) or "") for m in (re.match(r"^([A-Za-z_][\w-]*):(?: (.*))?$", line) for line in lines) if m}
     assert set(keys) <= AGENT_KEYS, f"keys outside the shared set: {sorted(set(keys) - AGENT_KEYS)}"
     assert keys["name"] == path.stem and keys["mode"] == "subagent"
+    assert keys.get("inheritSkills") == "true", "without inheritSkills: true a pi-subagents child sees no skills"
     assert not any(line.strip().startswith("bash") for line in lines), "a bash rule is not shared by all harnesses"
 
 

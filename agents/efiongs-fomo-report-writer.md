@@ -2,6 +2,7 @@
 name: efiongs-fomo-report-writer
 description: Builds one owner report (the plan report or the PR report) from a template and a data file the session wrote, and returns only the file's path. Run by efiongs-fomo-orchestration (Shipping) and efiongs-fomo-refinement (the report step). Never touches Linear.
 mode: subagent
+inheritSkills: true
 permission:
   edit: allow
 ---

@@ -17,7 +17,7 @@ A merge to `main` with files in `changes/` makes a release. The `release` workfl
 | Folder | Holds |
 | --- | --- |
 | `skills/` | Ten `efiongs-fomo-*` skills: refinement, orchestration, quick fix, the Linear and pages clients, the system map launcher, quality, prose, brief to issue, and the optional project manager (it needs `herdr-desktop`, which is not here). |
-| `agents/` | Eight `efiongs-fomo-*` subagents, one file each, in the keys Claude Code, OpenCode and PI (with `pi-subagents`) all load. |
+| `agents/` | Eight `efiongs-fomo-*` subagents, one file each, in the keys Claude Code, OpenCode and PI (with `pi-subagents`) load. `inheritSkills` is read by `pi-subagents` only (it gives a child PI's skills); Claude Code and OpenCode leave it out of their requests. |
 | `docs/` | `joining.md` and `templates/`: a sample `AGENTS.md` and `factory.toml`. |
 | `tests/` | The package's tests, run by `check`. |
 | `changes/` | One file per pull request that changes the package, as `CONTRIBUTING.md` says; the release consumes them. |
