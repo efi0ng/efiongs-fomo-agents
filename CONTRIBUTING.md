@@ -13,7 +13,7 @@ Changes go in through a pull request. It needs the `check` workflow green and on
 
 ## Change files
 
-A pull request that changes `skills/`, `agents/`, `docs/templates/` or a plugin or package manifest adds a file `changes/<name>.md`: the first line is `MAJOR`, `MINOR` or `PATCH`, then the notes for whoever installs the package. `check` runs `.github/scripts/changecheck.py` and refuses the pull request without one. Do not edit a version number or a changelog by hand: the release does.
+A pull request that changes `skills/`, `agents/`, `docs/templates/` or `package.json` adds a file `changes/<name>.md`: the first line is `MAJOR`, `MINOR` or `PATCH`, then the notes for whoever installs the package. `check` runs `.github/scripts/changecheck.py` and refuses the pull request without one. Do not edit a version number or a changelog by hand: the release does.
 
 ## Tests
 

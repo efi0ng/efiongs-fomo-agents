@@ -20,7 +20,7 @@ An agent named here is a subagent of the same name. Start it with the harness's 
 Claude Code the Agent tool, `subagent_type` set to the agent's name; in PI the `subagent` tool of
 `pi-subagents` (the project must be trusted), `agent` set to the agent's name; in OpenCode the task tool,
 `subagent_type` set to the agent's name.
-A Claude Code plugin install prefixes agent and skill names with `fomo:` (`fomo:efiongs-fomo-step-executor`): use the name as installed.
+A Claude Code plugin load prefixes agent and skill names with `fomo:` (`fomo:efiongs-fomo-step-executor`): use the name as installed.
 
 ## Start
 
