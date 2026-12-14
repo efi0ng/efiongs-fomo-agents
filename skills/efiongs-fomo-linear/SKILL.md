@@ -49,6 +49,7 @@ as `ABC-12`. Status and label names match case-insensitively against the issue's
 | `edit ISSUE [--title T] [--description T \| --description-file PATH]` | Change the title and/or description in place (at least one; the file is UTF-8, for long markdown); prints the identifier and title |
 | `attach ISSUE PATH [--title T]` | Upload a file and add it to the issue's attachments (not a comment); the title defaults to the file name, the type comes from the extension; a missing file uploads nothing |
 | `link ISSUE URL --title T` | Add a link to the issue's attachments; run again with the same address it leaves one link (the title is updated) |
+| `unlink ISSUE URL` | Remove the issue's attachment at that address (a link or an uploaded file); no attachment there is an error |
 | `project ISSUE NAME` | Put the issue and all its sub-issues in the project (name in any case; an unknown name lists the known ones); prints each issue it set, and says when an issue's milestone was dropped by the move (Linear drops it when the project changes) |
 | `milestone ISSUE NAME` / `milestone ISSUE --clear` | Put the issue and all its sub-issues in the milestone (name in any case, matched in the issue's project; an unknown name lists the known ones), or remove it from all of them; an issue in no project is an error; prints each issue it set |
 | `milestones --project NAME` | List the project's milestones in its order, each with its progress in percent (read-only) |

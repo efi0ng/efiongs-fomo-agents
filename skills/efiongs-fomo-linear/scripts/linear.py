@@ -105,6 +105,10 @@ FILE_UPLOAD_Q = """mutation($contentType: String!, $filename: String!, $size: In
 ATTACH_Q = """mutation($input: AttachmentCreateInput!) { attachmentCreate(input: $input) {
   success attachment { id title url } } }"""
 
+ATTACHMENTS_Q = """query($id: String!) { issue(id: $id) { attachments { nodes { id title url } } } }"""
+
+UNLINK_Q = """mutation($id: String!) { attachmentDelete(id: $id) { success } }"""
+
 RELATE_Q = """mutation($input: IssueRelationCreateInput!) { issueRelationCreate(input: $input) {
   success issueRelation { id type } } }"""
 
@@ -771,6 +775,19 @@ def cmd_link(transport, args):
     return attachment, lambda a: f"Linked '{a['title']}' to {args.issue}\n{a['url']}"
 
 
+def cmd_unlink(transport, args):
+    issue = query(transport, ATTACHMENTS_Q, {"id": args.issue})["issue"]
+    if issue is None:
+        raise LinearError(f"unknown issue: {args.issue}")
+    found = [a for a in issue["attachments"]["nodes"] if a["url"] == args.url]
+    if not found:
+        raise LinearError(f"{args.issue} has no attachment at {args.url}")
+    done = query(transport, UNLINK_Q, {"id": found[0]["id"]})["attachmentDelete"]
+    if not done or not done.get("success"):
+        raise LinearError(f"Linear refused to remove '{found[0]['title']}' from {args.issue}")
+    return found[0], lambda a: f"Removed '{a['title']}' from {args.issue}\n{a['url']}"
+
+
 def issue_family(transport, issue):
     """The issue and its sub-issues, each with its project and milestone."""
     family = query(transport, ISSUE_FAMILY_Q, {"id": issue})["issue"]
@@ -933,6 +950,8 @@ def build_parser():
     s = add("link", cmd_link, "add a link to an issue's attachments (again with the same address: one link, new title)", issue=True)
     s.add_argument("url")
     s.add_argument("--title", required=True, help="link title")
+    s = add("unlink", cmd_unlink, "remove the attachment at an address from an issue", issue=True)
+    s.add_argument("url")
     s = add("project", cmd_project, "put an issue and its sub-issues in a project", issue=True)
     s.add_argument("name", help="project name (any case)")
     s = add("milestone", cmd_milestone, "put an issue and its sub-issues in a milestone of their project, or --clear it", issue=True)

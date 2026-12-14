@@ -362,6 +362,12 @@ def op_fileUpload(db, v):
                                             "headers": []}}
 
 
+def _attachment_id(record):
+    """Unique across issues and after a removal: the issue's id and one past its highest number."""
+    numbers = [int(a["id"].rsplit("-", 1)[1]) for a in record["attachments"]]
+    return f"attachment-{record['id']}-{max(numbers, default=0) + 1}"
+
+
 def op_attachmentCreate(db, v):
     data = v["input"]
     record = db.need(data["issueId"])
@@ -369,10 +375,20 @@ def op_attachmentCreate(db, v):
     if attachment:
         attachment["title"] = data["title"]
     else:
-        attachment = {"id": f"attachment-{len(record['attachments']) + 1}", "title": data["title"], "url": data["url"]}
+        attachment = {"id": _attachment_id(record), "title": data["title"], "url": data["url"]}
         record["attachments"].append(attachment)
     db.touch(record)
     return {"success": True, "attachment": attachment}
+
+
+def op_attachmentDelete(db, v):
+    for record in db.data["issues"]:
+        found = [a for a in record["attachments"] if a["id"] == v["id"]]
+        if found:
+            record["attachments"].remove(found[0])
+            db.touch(record)
+            return {"success": True}
+    raise StandInError(f"unknown attachment: {v['id']}")
 
 
 OPERATIONS = {name[3:]: func for name, func in list(globals().items()) if name.startswith("op_")}
@@ -408,7 +424,7 @@ def _record(export, stamp, order):
             "priority": export.get("priority") or 0, "prioritySortOrder": export.get("prioritySortOrder", order),
             "state": export["state"]["name"], "labels": _names(export.get("labels")),
             "parent": (export.get("parent") or {}).get("identifier"), "assignee": None, "delegate": None,
-            "attachments": [{"id": f"attachment-{i}", "title": a["title"], "url": a["url"]}
+            "attachments": [{"id": f"attachment-{export.get('id') or 'issue-' + ident.lower()}-{i}", "title": a["title"], "url": a["url"]}
                             for i, a in enumerate((export.get("attachments") or {}).get("nodes", []), 1)],
             "comments": [{"id": f"comment-{i}", "body": c["body"], "createdAt": c["createdAt"],
                           "user": (c.get("user") or {}).get("name", "unknown")}

@@ -199,3 +199,22 @@ def test_a_link_in_the_store_is_not_followed_and_the_page_it_points_at_is_unchan
         assert code == 3 and out == "" and "link" in err and err.splitlines()[-1] == str(Path(path).resolve())
     assert trial.commits() == before
     assert git("show", "main:TST/TST-1/a.html", cwd=trial.bare) == "<p>original</p>"
+
+
+def test_an_issue_keys_pages_go_under_its_own_team_from_any_checkout(trial):
+    report = trial.page("report.html")
+    code, out, _ = trial.run("publish", report, "--to", "OTH-3/plan-report.html")
+    assert code == 0 and out.splitlines()[-1] == f"{BASE}/OTH/OTH-3/plan-report.html"
+    trial.run("publish", report, "--to", "TST-1/plan-report.html")
+    trial.run("publish", report, "--to", "tst-1-slug/notes.html")  # no issue key: the settings file's team
+    assert trial.stored() == ["OTH/OTH-3/plan-report.html", "TST/TST-1/plan-report.html", "TST/tst-1-slug/notes.html"]
+    assert trial.run("list", "OTH-3")[1].splitlines() == [f"{BASE}/OTH/OTH-3/plan-report.html"]
+    assert trial.run("list")[1].splitlines() == [f"{BASE}/TST/TST-1/plan-report.html", f"{BASE}/TST/tst-1-slug/notes.html"]
+    code, out, _ = trial.run("remove", "OTH-3/plan-report.html")
+    assert code == 0 and out.strip() == f"Removed {BASE}/OTH/OTH-3/plan-report.html"
+    assert trial.stored() == ["TST/TST-1/plan-report.html", "TST/tst-1-slug/notes.html"]
+
+
+def test_an_issue_key_whose_team_is_a_windows_device_name_is_refused(trial):
+    code, _, err = trial.run("publish", trial.page("r.html"), "--to", "COM1-2/r.html")
+    assert code == 1 and "device name" in err and trial.stored() == []
