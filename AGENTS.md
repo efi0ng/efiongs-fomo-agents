@@ -1,10 +1,10 @@
 # Agent rules for FOMO plans
 
-For a FOMO plan, each rule here replaces the starting checkout's rule on the same topic; that checkout's own submit, checks, map, release and landing rules do not apply here.
+For a FOMO plan, each rule here replaces the starting checkout's rule on the same topic; that checkout's own quality profile, principles, submit, checks, map, release and landing rules do not apply here. The Factory's ranking and principles are `efiongs-fomo`'s ([quality profile](https://github.com/efi0ng/efiongs-fomo/blob/main/docs/map/quality-profile.md), [principles](https://github.com/efi0ng/efiongs-fomo/blob/main/docs/map/principles.md)); this repository's checks are on its own [quality profile](docs/map/quality-profile.md). To read `efiongs-fomo`'s two cards in any harness, run `git clone --depth 1 https://github.com/efi0ng/efiongs-fomo` into a temporary folder, then read its `docs/map/principles.md` and `docs/map/quality-profile.md`.
 
 ## Start
 
-A session starts in a checkout of the private project that carries the synced `linear-factory-*` skills, the Linear client and `tools.github_app`, with this repository's clone beside it. This lasts until the Factory is an installable package. `tools.github_app` and the Linear client run from the starting checkout's root with that checkout's interpreter (its App and Linear login come from that checkout's settings); `--checkout` takes the worktree's absolute path.
+A session starts in a checkout of the private project that carries the synced `linear-factory-*` skills, the Linear client and `tools.github_app`, with this repository's clone beside it. The package is installable, but a session still starts there for the GitHub App, the Linear login and the progress command. `tools.github_app` and the Linear client run from the starting checkout's root with that checkout's interpreter (its App and Linear login come from that checkout's settings); `--checkout` takes the worktree's absolute path.
 
 ## Team and slugs
 
@@ -28,11 +28,11 @@ The log goes where the skills say, never on the branch. Where they name the proj
 
 ## Verification
 
-The `check` workflow runs `python -m pytest -q tests`, `sh tests/hooks/hooks_test.sh`, `sh tests/hooks/denylist_scan_test.sh`, the change-file check, a secret scan of the full history and a denylist scan of the full history; the last two are the ones a prose commit can fail. A change to `skills/`, `agents/`, `docs/templates/` or a manifest carries a change file, as `CONTRIBUTING.md` says. Commit `.gitignore` entries for `__pycache__` and build output before the first test run.
+The checks, the test level and what only the owner checks are on the [quality profile](docs/map/quality-profile.md). A change to `skills/`, `agents/`, `docs/templates/` or a manifest carries a change file, as `CONTRIBUTING.md` says. Commit `.gitignore` entries for `__pycache__` and build output before the first test run.
 
 ## Closing
 
-There is no map here: lasting facts go in the plan's Linear issue. The closing commit goes on the branch before the pull request is opened and readied. After the merge, the worktree and the branch are removed from the clone, by whoever next works in the clone if the session has ended.
+Lasting facts go on the cards in `docs/map/`. The map steward closes the plan on its branch; then `python3 skills/efiongs-fomo-map/scripts/tools.py run map-check check` and `... coupling --base origin/main` pass, and a card a change leaves unedited is named in a `Card-checked: docs/map/<card>.md` line. No commit carries `Card-reviewed:`. The closing commit goes on the branch before the pull request is opened and readied. After the merge, the worktree and the branch are removed from the clone, by whoever next works in the clone if the session has ended.
 
 ## Landing
 
