@@ -34,7 +34,10 @@ The `efiongs-fomo` releases on GitHub; a per-user cache (`AFT_CACHE` replaces it
 * A cached binary is used only when its sha256 is the pin's, checked on every use; otherwise it is downloaded again and replaced.
 * A download whose sha256 differs from the pin is refused, never run.
 * A `pin` run changes a file under this card's paths, so its commit edits this card or names it in a `Card-checked:` line.
-* The merge workflow never checks out or runs the PR's code; the release App's bypass skips the whole ruleset, so it checks what the ruleset would.
+* The merge workflow never checks out or runs the PR's code (it runs `main`'s `pincheck.py` on the PR as data) and merges only the sha `pincheck.py` judged; the release App's bypass skips the whole ruleset, so it checks what the ruleset would.
+* The change file is the bump, a blank line, then `tools.py pin`'s version lines: `MAJOR` when a tool moves a MAJOR version, else `PATCH`. A pin commit carries no Linear trailer: pure means the fixed subject and at most one `Card-checked:` line.
+* A MAJOR tool move gives a MAJOR package release, which a consumer's `^1.0.0` range does not take until a reviewed PR changes the range.
+* The merge workflow stops quietly on a PR it does not own (a hand-made pin, a fork); only a pin PR it owns gets a comment and a stop issue.
 * A pin merge pushes a change file to `main`, so [release](release.md) releases the package once; the release commit's own push finds no change files.
 * The launcher exits 2 with a message on any refusal; the tool's own exit code otherwise.
 
@@ -46,4 +49,5 @@ None known.
 
 ## Quality
 * **Invariants:**
-  * A pin PR merges without the owner only when it changes just the pin and its change file, the pin byte-equal to a published release.
+  * A pin PR merges without the owner only when it changes just the pin and its change file, the pin byte-equal to a published release (FOMO-100).
+  * The merge workflow never checks out or runs the PR's code and merges only the sha `pincheck.py` judged (FOMO-100).
