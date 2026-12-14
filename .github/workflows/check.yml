@@ -32,6 +32,14 @@ jobs:
         if: github.event_name == 'pull_request'
         run: python3 .github/scripts/changecheck.py --base "origin/${{ github.base_ref }}"
 
+      - name: Map check
+        run: python3 skills/efiongs-fomo-map/scripts/tools.py run map-check check
+
+      # A change under a card's paths comes with its card or a Card-checked: line; needs the full history.
+      - name: Map coupling
+        if: github.event_name == 'pull_request'
+        run: python3 skills/efiongs-fomo-map/scripts/tools.py run map-check coupling --base "origin/${{ github.base_ref }}"
+
       - name: Hook and scan tests
         run: |
           sh tests/hooks/hooks_test.sh
