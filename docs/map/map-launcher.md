@@ -23,6 +23,7 @@ The `efiongs-fomo` releases on GitHub; a per-user cache (`AFT_CACHE` replaces it
 ## Gotchas
 * A cached binary is used only when its sha256 is the pin's, checked on every use; otherwise it is downloaded again and replaced.
 * A download whose sha256 differs from the pin is refused, never run.
+* A `pin` run changes a file under this card's paths, so its commit edits this card or names it in a `Card-checked:` line.
 * The launcher exits 2 with a message on any refusal; the tool's own exit code otherwise.
 
 ## Avoid
