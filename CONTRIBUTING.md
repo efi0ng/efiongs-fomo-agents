@@ -9,7 +9,7 @@ git config aft.denylist /path/to/denylist.txt
 
 Do not bypass them with `--no-verify`.
 
-Changes go in through a pull request. It needs the `check` workflow green and one approval from the repository owner; it is then merged with a merge commit. The one exception is a pure pin PR opened by the release App, which merges itself (see the [map launcher card](docs/map/map-launcher.md)).
+Changes go in through a pull request. It needs the `check` workflow green and one approval from the repository owner; it is then merged with a merge commit. The changes that merge without the owner are listed on `efiongs-fomo`'s [quality profile](https://github.com/efi0ng/efiongs-fomo/blob/main/docs/map/quality-profile.md); a pure pin PR opened by the release App is one (see the [map launcher card](docs/map/map-launcher.md)).
 
 ## Change files
 

@@ -62,7 +62,7 @@ jobs:
           permission-issues: write
 
       - name: Merge it if pure, otherwise say why it waits
-        if: steps.find.outputs.number != ''
+        if: always() && steps.find.outputs.number != ''
         env:
           GH_TOKEN: ${{ steps.app.outputs.token || github.token }}
           READ_TOKEN: ${{ github.token }}
@@ -70,14 +70,18 @@ jobs:
           OWNER: ${{ github.repository_owner }}
           PR: ${{ steps.find.outputs.number }}
           CONCLUSION: ${{ github.event.workflow_run.conclusion }}
+          APP_TOKEN: ${{ steps.app.outputs.token }}
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
         run: |
           set -u
           export TAG="${BRANCH#pin/suite-}"
           stop() {
-            STEP="$1" REASON="$2" sh .github/scripts/pin-stop.sh
-            exit 0
+            # exit 0 only once the report was made: a stop nobody can read must fail the run
+            if STEP="$1" REASON="$2" sh .github/scripts/pin-stop.sh; then exit 0; fi
+            echo "::error::could not report the stop: $2"
+            exit 1
           }
+          [ -n "$APP_TOKEN" ] || stop "the release App token" "The release App token could not be made, so #$PR is not merged."
           [ "$CONCLUSION" = success ] || stop "Check on the pull request" "Check ended $CONCLUSION on $SHA."
           why=$(GITHUB_TOKEN="$READ_TOKEN" python3 .github/scripts/pincheck.py --repo "$GH_REPO" --pr "$PR" --sha "$SHA") \
             || stop "the purity check" "$why"

@@ -25,17 +25,22 @@ def raw(parsed):
 OLD = manifest("v0.20261214.3", cistore="0.6.0", fomo="1.1.0")
 
 
+def files(*names, **status):
+    return [(name, status.get(name, "modified" if name == pincheck.MANIFEST_PATH else "added"), None) for name in names]
+
+
 def case(new=None, **over):
     new = new or manifest(SUITE, cistore="0.7.0", fomo="1.2.0")
     new_bytes = raw(new)
     args = {
-        "changed": [pincheck.MANIFEST_PATH, pincheck.change_file_path(new["suite"])],
+        "changed": files(pincheck.MANIFEST_PATH, pincheck.change_file_path(new["suite"])),
         "old_bytes": raw(OLD),
         "new_bytes": new_bytes,
         "change_text": pincheck.change_file_text(OLD, new),
         "messages": [pincheck.commit_message(new["suite"])],
         "published_bytes": new_bytes,
         "release_author": pincheck.RELEASE_BOT,
+        "asset_uploader": pincheck.RELEASE_BOT,
     }
     args.update(over)
     return args
@@ -67,12 +72,14 @@ def test_major_move_written_as_patch_is_refused():
 @pytest.mark.parametrize(
     ("over", "word"),
     [
-        ({"changed": [pincheck.MANIFEST_PATH, f"changes/pin-suite-{SUITE}.md", "README.md"]}, "changed files"),
-        ({"changed": [pincheck.MANIFEST_PATH]}, "changed files"),
-        ({"changed": [pincheck.MANIFEST_PATH, "changes/pin-suite-v0.20261215.2.md"]}, "changed files"),
+        ({"changed": files(pincheck.MANIFEST_PATH, f"changes/pin-suite-{SUITE}.md", "README.md")}, "changed files"),
+        ({"changed": files(pincheck.MANIFEST_PATH)}, "changed files"),
+        ({"changed": files(pincheck.MANIFEST_PATH, "changes/pin-suite-v0.20261215.2.md")}, "changed files"),
         ({"published_bytes": None}, "no published"),
         ({"release_author": "someone"}, "someone"),
         ({"release_author": None}, "None"),
+        ({"asset_uploader": "someone"}, "uploaded by 'someone'"),
+        ({"asset_uploader": None}, "uploaded by None"),
         ({"change_text": "PATCH\n\nsomething else\n"}, "change file"),
         ({"change_text": None}, "change file"),
         ({"messages": [pincheck.commit_message(SUITE) + "\nPart of FOMO-99\n"]}, "commit message"),
@@ -96,9 +103,17 @@ def test_manifest_one_byte_off_the_published_one_is_refused():
     assert "byte for byte" in why
 
 
+def test_change_file_renamed_in_or_manifest_not_modified_is_refused():
+    path = pincheck.change_file_path(SUITE)
+    renamed = [(pincheck.MANIFEST_PATH, "modified", None), (path, "renamed", "docs/other.md")]
+    assert "renamed" in refused(changed=renamed)
+    assert "not added" in refused(changed=[(pincheck.MANIFEST_PATH, "modified", None), (path, "modified", None)])
+    assert "not modified" in refused(changed=[(pincheck.MANIFEST_PATH, "added", None), (path, "added", None)])
+
+
 def test_suite_named_differently_in_change_file_name_is_refused():
     other = manifest("v0.20261215.2", cistore="0.7.0", fomo="1.2.0")
-    why = refused(new=other, changed=[pincheck.MANIFEST_PATH, pincheck.change_file_path(SUITE)])
+    why = refused(new=other, changed=files(pincheck.MANIFEST_PATH, pincheck.change_file_path(SUITE)))
     assert "changed files" in why
 
 

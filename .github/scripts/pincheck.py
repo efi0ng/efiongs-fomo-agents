@@ -2,8 +2,8 @@
 
 A pure pin changes exactly `skills/efiongs-fomo-map/scripts/tools-manifest.json` and one
 `changes/pin-suite-<suite>.md`; the manifest is byte for byte the `manifest.json` of the published
-release its suite names, made by the release App's bot user; the change file and every commit are
-the text this module builds. Anything unreadable or unexpected is not pure.
+release its suite names, made by the release App's bot user; the manifest asset was uploaded by that same bot; the change file is added (not renamed in) and the manifest
+modified; the change file and every commit are the text this module builds. Anything unreadable or unexpected is not pure.
 
     python .github/scripts/pincheck.py --repo efi0ng/efiongs-fomo-agents --pr 12 --sha <head sha>
 
@@ -61,27 +61,37 @@ def _manifest(data, what):
     return parsed
 
 
-def reason(changed, old_bytes, new_bytes, change_text, messages, published_bytes, release_author):
-    """The reason the pull request is not a pure pin, or None. Any error is a reason."""
+def reason(changed, old_bytes, new_bytes, change_text, messages, published_bytes, release_author, asset_uploader):
+    """The reason the pull request is not a pure pin, or None. Any error is a reason.
+
+    changed: one (filename, status, previous_filename) per file of the pull request.
+    """
     try:
-        return _reason(changed, old_bytes, new_bytes, change_text, messages, published_bytes, release_author)
+        return _reason(changed, old_bytes, new_bytes, change_text, messages, published_bytes, release_author, asset_uploader)
     except Exception as error:  # fail closed: whatever cannot be read or compared is not pure
         return f"could not read or compare the pin: {type(error).__name__}: {error}"
 
 
-def _reason(changed, old_bytes, new_bytes, change_text, messages, published_bytes, release_author):
+def _reason(changed, old_bytes, new_bytes, change_text, messages, published_bytes, release_author, asset_uploader):
     new = _manifest(new_bytes, "the new manifest")
     old = _manifest(old_bytes, "the old manifest")
     suite = new["suite"]
     expected_files = {MANIFEST_PATH, change_file_path(suite)}
-    if len(changed) != len(set(changed)) or set(changed) != expected_files:
+    names = [name for name, _, _ in changed]
+    if len(names) != len(set(names)) or set(names) != expected_files:
         return f"the changed files are not exactly the manifest and {change_file_path(suite)}"
+    for name, status, previous in changed:
+        wanted = "modified" if name == MANIFEST_PATH else "added"
+        if status != wanted or previous:
+            return f"{name} is {status!r}{f' (renamed from {previous})' if previous else ''}, not {wanted}"
     if published_bytes is None:
         return f"suite {suite} has no published manifest.json"
     if new_bytes != published_bytes:
         return f"the manifest is not byte for byte the manifest.json published for suite {suite}"
     if release_author != RELEASE_BOT:
         return f"the release {suite} was made by {release_author!r}, not {RELEASE_BOT}"
+    if asset_uploader != RELEASE_BOT:
+        return f"the manifest.json of release {suite} was uploaded by {asset_uploader!r}, not {RELEASE_BOT}"
     if change_text != change_file_text(old, new):
         return f"{change_file_path(suite)} is not the change file built from the old and new manifests"
     allowed = {commit_message(suite), commit_message(suite, card_checked=True)}
@@ -93,9 +103,10 @@ def _reason(changed, old_bytes, new_bytes, change_text, messages, published_byte
     return None
 
 
-def _get(url, accept="application/vnd.github+json"):
+def _get(url, accept="application/vnd.github+json", auth=True):
     headers = {"Accept": accept, "User-Agent": "pincheck"}
-    if os.environ.get("GITHUB_TOKEN"):
+    # auth=False for the release asset: its download redirects to signed storage, which may refuse an Authorization header
+    if auth and os.environ.get("GITHUB_TOKEN"):
         headers["Authorization"] = f"Bearer {os.environ['GITHUB_TOKEN']}"
     with urllib.request.urlopen(urllib.request.Request(url, headers=headers), timeout=60) as response:
         return response.read()
@@ -120,22 +131,23 @@ def fetch_and_check(repo, number, sha):
     pull = json.loads(_get(f"{API}/repos/{repo}/pulls/{number}"))
     if pull["head"]["sha"] != sha:
         return f"the pull request head is {pull['head']['sha']}, not the checked {sha}"
-    changed = [item["filename"] for item in _pages(f"{API}/repos/{repo}/pulls/{number}/files")]
+    changed = [(item["filename"], item["status"], item.get("previous_filename")) for item in _pages(f"{API}/repos/{repo}/pulls/{number}/files")]
     messages = [item["commit"]["message"] for item in _pages(f"{API}/repos/{repo}/pulls/{number}/commits")]
     old_bytes = _raw(repo, MANIFEST_PATH, pull["base"]["sha"])
     new_bytes = _raw(repo, MANIFEST_PATH, sha)
-    others = [path for path in changed if path != MANIFEST_PATH]
+    others = [name for name, _, _ in changed if name != MANIFEST_PATH]
     change_text = _raw(repo, others[0], sha).decode("utf-8") if len(others) == 1 else None
-    published, author = None, None
+    published, author, uploader = None, None, None
     try:
         suite = _manifest(new_bytes, "the new manifest")["suite"]
         release = json.loads(_get(f"{API}/repos/{SUITE_REPO}/releases/tags/{suite}"))
         author = release["author"]["login"]
         asset = next(a for a in release["assets"] if a["name"] == "manifest.json")
-        published = _get(asset["url"], accept="application/octet-stream")
+        uploader = asset["uploader"]["login"]
+        published = _get(asset["url"], accept="application/octet-stream", auth=False)
     except Exception:  # no release, no asset or an unreadable manifest: `reason` words it
         pass
-    return reason(changed, old_bytes, new_bytes, change_text, messages, published, author)
+    return reason(changed, old_bytes, new_bytes, change_text, messages, published, author, uploader)
 
 
 def main(argv=None):
