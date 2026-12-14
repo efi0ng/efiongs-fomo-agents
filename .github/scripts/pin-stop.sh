@@ -18,22 +18,25 @@ Pull request: #${PR}"
 
 Run: ${RUN_URL}"
 
-if [ -n "${PR:-}" ]; then
-  if gh api --paginate "repos/${GH_REPO}/issues/${PR}/comments" --jq '.[].body' | grep -qF -- "$marker"; then
-    echo "Already reported for this commit and step: nothing more to say."
-    exit 0
-  fi
-  gh api -X POST "repos/${GH_REPO}/issues/${PR}/comments" -f body="${body}
-
-@${OWNER}: please review this pull request." >/dev/null
-  gh api -X POST "repos/${GH_REPO}/pulls/${PR}/requested_reviewers" -f "reviewers[]=${OWNER}" >/dev/null \
-    || echo "::warning::could not request a review from ${OWNER}"
+# Already reported for this commit and step: say nothing twice.
+if [ -n "${PR:-}" ] && gh api --paginate "repos/${GH_REPO}/issues/${PR}/comments" --jq '.[].body' | grep -qF -- "$marker"; then
+  echo "Already reported for this commit and step: nothing more to say."
+  exit 0
 fi
 
+# The issue first: it is the signal the owner sees, so a failed pull request comment cannot lose it.
 existing=$(gh issue list --state open --search "\"${title}\" in:title" --json number,title \
   | jq -r --arg t "$title" '[.[] | select(.title == $t)][0].number // empty')
 if [ -n "$existing" ]; then
   gh issue comment "$existing" --body "$body"
 else
   gh issue create --title "$title" --assignee "$OWNER" --body "$body"
+fi
+
+if [ -n "${PR:-}" ]; then
+  gh api -X POST "repos/${GH_REPO}/issues/${PR}/comments" -f body="${body}
+
+@${OWNER}: please review this pull request." >/dev/null
+  gh api -X POST "repos/${GH_REPO}/pulls/${PR}/requested_reviewers" -f "reviewers[]=${OWNER}" >/dev/null \
+    || echo "::warning::could not request a review from ${OWNER}"
 fi
