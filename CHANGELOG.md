@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.1
+
+The PM skill starts every orchestration tab (Claude Code, PI, OpenCode) through `fomo-agents run <harness> -- <flags>`, so the session loads the project's `.fomo/`; a project whose card names its own wrapper for `fomo-agents` uses that command instead.
+
 ## 1.0.0
 
 One install route: project mode. `fomo-agents` places this package in the project's git-ignored `.fomo/` folder, and `fomo-agents run claude|opencode|pi [-- args]` starts a session with `.fomo/` loaded and the orchestrator model `factory.toml` names. `docs/joining.md` documents that route and nothing else; start there. `docs/templates/factory.toml` has a commented `[agents]` sample with `package = "^1.0.0"`: a caret range takes every release except a breaking one (it matches from this release, 1.0.0, on, so until then a project with that range gets an error naming the releases). The route needs `fomo-agents` 1.1.0 or later (`run`, and a `.fomo/` that `--plugin-dir` loads, exist from 1.0.0; the OpenCode model behaviour below from 1.1.0). The optional PM skill comes with `optional = ["efiongs-fomo-pm"]`.
