@@ -35,6 +35,5 @@ None known.
 * **What matters most:** the ranking is `efiongs-fomo`'s (linked above), unchanged; this card is where this repository's checks are listed once.
 * **Invariants:**
   * This repository's ranking, principles and owner checks are efiongs-fomo's; this card links to them and never copies them.
-  * A failing check is fixed, never silenced; skipping, silencing or loosening any check needs the owner first.
 * **Evidence a change needs:** a diff review, `map-check check` and `coupling` with 0 problems; a change to `check.yml` is proved by its own pull request run.
 * **Only the owner checks:** see `efiongs-fomo`'s quality profile.
