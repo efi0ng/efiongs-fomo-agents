@@ -801,6 +801,32 @@ def test_attach_and_link_refused_after_the_upload_say_so_in_one_error(tmp_path, 
             run(fake, *argv)
 
 
+def unlink_fake(success=True):
+    attachments = [{"id": "a1", "title": "Old", "url": "https://pages.example/OLD/ABC-1/a.html"},
+                   {"id": "a2", "title": "Other", "url": "https://pages.example/OLD/ABC-1/b.html"}]
+    return Fake(attachmentDelete={"attachmentDelete": {"success": success}},
+                attachments={"issue": {"attachments": {"nodes": attachments}}})
+
+
+def test_unlink_removes_only_the_attachment_at_that_address():
+    fake = unlink_fake()
+    out = run(fake, "unlink", "ABC-1", "https://pages.example/OLD/ABC-1/a.html")
+    assert fake.calls[0]["variables"] == {"id": "ABC-1"}
+    assert fake.calls[1]["variables"] == {"id": "a1"} and "attachmentDelete" in fake.calls[1]["query"]
+    assert out == "Removed 'Old' from ABC-1\nhttps://pages.example/OLD/ABC-1/a.html"
+
+
+def test_unlink_with_no_attachment_there_or_refused_is_one_error_and_removes_nothing():
+    fake = unlink_fake()
+    with pytest.raises(linear.LinearError, match="ABC-1 has no attachment at https://pages.example/none"):
+        run(fake, "unlink", "ABC-1", "https://pages.example/none")
+    assert len(fake.calls) == 1
+    with pytest.raises(linear.LinearError, match="Linear refused to remove 'Old' from ABC-1"):
+        run(unlink_fake(success=False), "unlink", "ABC-1", "https://pages.example/OLD/ABC-1/a.html")
+    with pytest.raises(linear.LinearError, match="unknown issue: ABC-9"):
+        run(Fake(attachments={"issue": None}), "unlink", "ABC-9", "https://pages.example/x")
+
+
 def test_a_refused_upload_is_one_line_without_the_signed_url(monkeypatch):
     def refuse(request, timeout):
         raise urllib.error.HTTPError(request.full_url, 403, "no", {}, io.BytesIO(b""))

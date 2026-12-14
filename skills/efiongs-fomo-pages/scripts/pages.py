@@ -20,6 +20,8 @@ PART = re.compile(r"[A-Za-z0-9](?:[A-Za-z0-9._-]*[A-Za-z0-9_-])?")
 # Windows device names are refused on every system, so a page made here opens there.
 RESERVED = re.compile(r"(con|prn|aux|nul|com[1-9]|lpt[1-9])(\..*)?", re.IGNORECASE)
 REFUSED = ("rejected", "non-fast-forward", "fetch first")
+# An issue key (`ABC-12`) names its team: its pages go under that team's folder from any checkout.
+ISSUE_KEY = re.compile(r"([A-Z][A-Z0-9]*)-[0-9]+")
 
 
 class PagesError(Exception):
@@ -82,8 +84,16 @@ def parse_name(text, whole=True):
     return parts
 
 
+def team_of(settings, issue):
+    """The team folder: the issue key's team, else the settings file's `team`."""
+    key = ISSUE_KEY.fullmatch(issue)
+    if key and RESERVED.fullmatch(key.group(1)):
+        raise PagesError(f"bad name {issue!r}: its team {key.group(1)!r} is a Windows device name")
+    return key.group(1) if key else settings.team
+
+
 def link(settings, issue, name):
-    return f"{settings.base}/{settings.team}/{issue}/{name}"
+    return f"{settings.base}/{team_of(settings, issue)}/{issue}/{name}"
 
 
 def scrub(settings, text):
@@ -165,7 +175,7 @@ def cmd_publish(args):
         raise PagesError(f"no such file: {source}")
     try:
         settings = load_settings()
-        dest = Path(settings.team, issue, name)
+        dest = Path(team_of(settings, issue), issue, name)
 
         def edit(work):
             refuse_links(work, dest)
@@ -185,7 +195,7 @@ def cmd_publish(args):
 def cmd_remove(args):
     issue, name = parse_name(args.name)
     settings = load_settings()
-    dest = Path(settings.team, issue, name)
+    dest = Path(team_of(settings, issue), issue, name)
 
     def edit(work):
         refuse_links(work, dest)
@@ -200,10 +210,11 @@ def cmd_remove(args):
 def cmd_list(args):
     settings = load_settings()
     where = [parse_name(args.issue, whole=False)[0]] if args.issue else []
+    team = team_of(settings, where[0]) if where else settings.team
     with clone(settings) as work:
-        base = work.joinpath(settings.team, *where)
-        pages = sorted(p.relative_to(work / settings.team).as_posix() for p in base.rglob("*") if p.is_file())
-    return "\n".join(f"{settings.base}/{settings.team}/{p}" for p in pages)
+        base = work.joinpath(team, *where)
+        pages = sorted(p.relative_to(work / team).as_posix() for p in base.rglob("*") if p.is_file())
+    return "\n".join(f"{settings.base}/{team}/{p}" for p in pages)
 
 
 def build_parser():
@@ -216,7 +227,7 @@ def build_parser():
     s = sub.add_parser("remove", help="remove a page")
     s.set_defaults(func=cmd_remove)
     s.add_argument("name", help="ISSUE/NAME.html")
-    s = sub.add_parser("list", help="list the links of the team's pages, or of one issue's")
+    s = sub.add_parser("list", help="list the links of the settings team's pages, or of one issue's")
     s.set_defaults(func=cmd_list)
     s.add_argument("issue", nargs="?")
     return p

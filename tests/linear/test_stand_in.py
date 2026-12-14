@@ -183,6 +183,18 @@ def test_link_run_twice_with_one_address_leaves_one_link(trial):
     assert shown.count("Other  ") == 1
 
 
+def test_unlink_removes_one_link_and_a_later_link_gets_a_fresh_id(trial):
+    url = "https://pages.example/ABC/ABC-1/report.html"
+    trial.ok("link", "TST-1", url, "--title", "Report")
+    trial.ok("link", "TST-1", url + "?b", "--title", "B")
+    trial.ok("link", "TST-3", url + "?c", "--title", "C")
+    assert trial.ok("unlink", "TST-1", url).splitlines() == ["Removed 'Report' from TST-1", url]
+    trial.ok("link", "TST-1", url + "?d", "--title", "D")
+    shown = trial.ok("show", "TST-1")
+    assert url + "\n" not in shown and "B  " in shown and "D  " in shown
+    assert "C  " in trial.ok("show", "TST-3")
+
+
 def test_every_query_the_client_holds_is_answered_or_listed_as_unsupported():
     queries = {n: v for n, v in vars(linear).items() if n.endswith("_Q") and isinstance(v, str)}
     assert len(queries) > 20
