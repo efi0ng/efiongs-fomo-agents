@@ -1,0 +1,87 @@
+name: Automerge
+
+# Merges a pure pin pull request without the owner. It runs main's code when Check completes, reads the pull
+# request only as data and never checks it out. It acts only on a pull request from a `pin/suite-*` branch of this
+# repository that the release App opened, with Check green on its current head commit and pincheck.py saying it is
+# pure. Any other pull request is left to the owner, untouched. The bypass skips the whole ruleset, so this
+# is where everything the ruleset would check is checked. The merge is made as the release App (GITHUB_TOKEN cannot
+# be a bypass actor), and its `sha` is the one commit that Check and pincheck judged.
+
+on:
+  workflow_run:
+    workflows: [Check]
+    types: [completed]
+
+permissions:
+  contents: read
+  pull-requests: read
+  issues: write # only for the stop issue when the App token could not be made
+
+concurrency:
+  group: automerge
+  cancel-in-progress: false
+
+jobs:
+  automerge:
+    if: >-
+      github.event.workflow_run.event == 'pull_request' &&
+      startsWith(github.event.workflow_run.head_branch, 'pin/suite-') &&
+      github.event.workflow_run.head_repository.full_name == github.repository
+    runs-on: ubuntu-latest
+    env:
+      SHA: ${{ github.event.workflow_run.head_sha }}
+      BRANCH: ${{ github.event.workflow_run.head_branch }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Find the pin pull request
+        id: find
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -eu
+          bot=$(python3 -c 'import sys; sys.path.insert(0, ".github/scripts"); import pincheck; print(pincheck.RELEASE_BOT)')
+          number=$(gh api -X GET "repos/$GITHUB_REPOSITORY/pulls" -f state=open -f "head=$GITHUB_REPOSITORY_OWNER:$BRANCH" \
+            | jq -r --arg bot "$bot" --arg sha "$SHA" --arg repo "$GITHUB_REPOSITORY" \
+              '[.[] | select(.user.login == $bot and .head.sha == $sha and .head.repo.full_name == $repo)][0].number // empty')
+          if [ -z "$number" ]; then
+            echo "No pull request of the release App has head $SHA on $BRANCH: not ours, or the head moved."
+          fi
+          echo "number=$number" >> "$GITHUB_OUTPUT"
+
+      - id: app
+        if: steps.find.outputs.number != ''
+        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
+        with:
+          client-id: ${{ vars.RELEASE_APP_CLIENT_ID }}
+          private-key: ${{ secrets.RELEASE_APP_KEY }}
+          permission-contents: write
+          permission-pull-requests: write
+          permission-issues: write
+
+      - name: Merge it if pure, otherwise say why it waits
+        if: steps.find.outputs.number != ''
+        env:
+          GH_TOKEN: ${{ steps.app.outputs.token || github.token }}
+          READ_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          OWNER: ${{ github.repository_owner }}
+          PR: ${{ steps.find.outputs.number }}
+          CONCLUSION: ${{ github.event.workflow_run.conclusion }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          set -u
+          export TAG="${BRANCH#pin/suite-}"
+          stop() {
+            STEP="$1" REASON="$2" sh .github/scripts/pin-stop.sh
+            exit 0
+          }
+          [ "$CONCLUSION" = success ] || stop "Check on the pull request" "Check ended $CONCLUSION on $SHA."
+          why=$(GITHUB_TOKEN="$READ_TOKEN" python3 .github/scripts/pincheck.py --repo "$GH_REPO" --pr "$PR" --sha "$SHA") \
+            || stop "the purity check" "$why"
+          echo "$why"
+          gh api -X PUT "repos/$GH_REPO/pulls/$PR/merge" -f sha="$SHA" -f merge_method=merge >/dev/null \
+            || stop "the merge" "GitHub refused to merge #$PR at $SHA."
+          echo "Merged #$PR at $SHA."

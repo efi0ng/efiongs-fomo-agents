@@ -9,6 +9,7 @@ This repository's test level and check steps. The ranking, the principles and wh
 
 * **Test level**: `python -m pytest -q tests`.
 * **The `check` workflow** (`.github/workflows/check.yml`) runs, in order: `python -m pytest -q tests`; the change-file check (pull requests); `map-check check`; `map-check coupling --base origin/<base>` (pull requests); `sh tests/hooks/hooks_test.sh`; `sh tests/hooks/denylist_scan_test.sh`; a secret scan of the full history; a denylist scan of the full history. The last two are the ones a prose commit can fail.
+* The one change that merges without the owner's approval, a pure pin PR, is listed on `efiongs-fomo`'s quality profile (linked above); [map launcher](map-launcher.md) says what makes a pin pure and how it merges.
 * The map steps run through the launcher ([map-launcher](map-launcher.md)), so they use the pinned `map-check`.
 
 ## Runs on

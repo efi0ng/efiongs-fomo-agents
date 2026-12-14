@@ -1,0 +1,128 @@
+name: Pin
+
+# Moves the tools pin to a suite release as a pull request from the release App. A suite release dispatches
+# `suite-released` with its tag; a hand run takes the tag too (a revert is a hand run with an older tag). The
+# pull request merges itself only if automerge.yml finds it pure (.github/scripts/pincheck.py); the pin's file and
+# commit text come from pincheck, so the two cannot drift. A failure opens the stop issue (pin-stop.sh).
+
+on:
+  repository_dispatch:
+    types: [suite-released]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: The suite tag to pin, such as v0.20261214.3
+        required: true
+
+permissions:
+  contents: read
+  issues: write # only for the stop issue when the App token could not be made
+
+concurrency:
+  group: pin
+  cancel-in-progress: false
+
+jobs:
+  pin:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    env:
+      TAG: ${{ github.event.client_payload.tag || inputs.tag }}
+    steps:
+      - id: app
+        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
+        with:
+          client-id: ${{ vars.RELEASE_APP_CLIENT_ID }}
+          private-key: ${{ secrets.RELEASE_APP_KEY }}
+          permission-contents: write
+          permission-pull-requests: write
+          permission-issues: write
+
+      - id: checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+          token: ${{ steps.app.outputs.token }}
+
+      - name: Commit as the release App's bot user
+        id: identity
+        env:
+          GH_TOKEN: ${{ steps.app.outputs.token }}
+          SLUG: ${{ steps.app.outputs.app-slug }}
+        run: |
+          id=$(gh api "/users/${SLUG}%5Bbot%5D" --jq .id)
+          git config user.name "${SLUG}[bot]"
+          git config user.email "${id}+${SLUG}[bot]@users.noreply.github.com"
+
+      - name: Pin the tools and write the change file
+        id: prepare
+        run: |
+          set -eu
+          case "$TAG" in
+            v[0-9]*.[0-9]*) ;;
+            *) echo "::error::'$TAG' is not a suite tag"; exit 1 ;;
+          esac
+          manifest=skills/efiongs-fomo-map/scripts/tools-manifest.json
+          cp "$manifest" "$RUNNER_TEMP/old.json"
+          python3 skills/efiongs-fomo-map/scripts/tools.py pin "$TAG"
+          if git diff --quiet -- "$manifest"; then
+            echo "The pin is already suite $TAG: nothing to do."
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          python3 - <<'PY'
+          import json, os, pathlib, sys
+          sys.path.insert(0, ".github/scripts")
+          import pincheck
+          temp = pathlib.Path(os.environ["RUNNER_TEMP"])
+          old = json.loads((temp / "old.json").read_text())
+          new = json.loads(pathlib.Path(pincheck.MANIFEST_PATH).read_text())
+          suite = new["suite"]
+          if suite != os.environ["TAG"]:
+              sys.exit(f"the manifest names suite {suite}, not {os.environ['TAG']}")
+          change = pathlib.Path(pincheck.change_file_path(suite))
+          change.parent.mkdir(exist_ok=True)
+          change.write_text(pincheck.change_file_text(old, new))
+          (temp / "changefile").write_text(str(change))
+          (temp / "message").write_text(pincheck.commit_message(suite, card_checked=True))
+          PY
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+
+      - name: Push the branch, open the pull request, close the older ones
+        id: pr
+        if: steps.prepare.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ steps.app.outputs.token }}
+        run: |
+          set -eu
+          branch="pin/suite-$TAG"
+          git checkout -q -B "$branch"
+          git add -- skills/efiongs-fomo-map/scripts/tools-manifest.json "$(cat "$RUNNER_TEMP/changefile")"
+          git commit -q -F "$RUNNER_TEMP/message"
+          git push --force origin "HEAD:refs/heads/$branch"
+          number=$(gh pr list --state open --head "$branch" --json number --jq '.[0].number // empty')
+          if [ -z "$number" ]; then
+            url=$(gh pr create --base main --head "$branch" --title "$(head -n 1 "$RUNNER_TEMP/message")" \
+              --body "Pins the tools at suite $TAG. It merges itself only if it is a pure pin (docs/map/map-launcher.md); otherwise it waits for the owner.")
+            number=${url##*/}
+          fi
+          echo "number=$number" >> "$GITHUB_OUTPUT"
+          gh pr list --state open --json number,headRefName \
+            --jq ".[] | select((.headRefName | startswith(\"pin/suite-\")) and .number != $number) | .number" |
+          while read -r older; do
+            gh pr close "$older" --delete-branch --comment "Superseded by #$number (suite $TAG)."
+          done
+
+      - name: Open the stop issue
+        if: failure()
+        env:
+          GH_TOKEN: ${{ steps.app.outputs.token || github.token }}
+          GH_REPO: ${{ github.repository }}
+          OWNER: ${{ github.repository_owner }}
+          STEPS: ${{ toJSON(steps) }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          STEP=$(echo "$STEPS" | jq -r 'to_entries | map(select(.value.outcome == "failure")) | .[0].key // "the job's start"')
+          PR=$(echo "$STEPS" | jq -r '.pr.outputs.number // empty')
+          export STEP PR
+          REASON="the step failed; the run's log says why" sh .github/scripts/pin-stop.sh
