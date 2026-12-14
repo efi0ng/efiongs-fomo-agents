@@ -12,6 +12,7 @@ How a merge to `main` becomes a package release, and how a pull request is made 
 * A change file is `changes/<name>.md`: the first line `MAJOR`, `MINOR` or `PATCH`, then the notes for whoever installs the package (`CONTRIBUTING.md`).
 * `.github/scripts/changecheck.py --base REF`: run by `check` on pull requests; fails one that changes `skills/`, `agents/`, `docs/templates/` or `package.json` without adding a valid change file.
 * `.github/scripts/release.py prepare`: raises the highest `vX.Y.Z` by the largest bump among the change files, writes `CHANGELOG.md`, deletes the change files and writes the commit and tag messages; it refuses, writing nothing, on a bad first line, no notes or an existing tag.
+* A merged pure pin PR brings its own `changes/pin-suite-<suite>.md`, so it releases the package like any change ([map launcher](map-launcher.md) has the pin PR and the pure-pin rule).
 * `.github/workflows/release.yml`: on a push to `main` with change files, commits and tags as the release App after secret and denylist scans, in one atomic push. The tag is the release; there is no GitHub Release.
 
 ## Runs on
@@ -21,9 +22,10 @@ GitHub Actions (`ubuntu-latest`).
 Every pull request that changes the package; sessions write change files and never a version, a changelog or a tag.
 
 ## Touches
-[Commit hooks](commit-hooks.md) (the release's scans), [package layout](package-layout.md) (what counts as the package).
+[Commit hooks](commit-hooks.md) (the release's scans), [package layout](package-layout.md) (what counts as the package), [map launcher](map-launcher.md) (pin PRs).
 
 ## Gotchas
+* A pin PR merged by the release App pushes to `main` and so starts this workflow once; nothing else in the pin path releases.
 * The release commit's own push runs the workflow again and finds no change files.
 * A published version is never replaced: a bad one is retracted and fixed in the next.
 

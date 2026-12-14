@@ -38,6 +38,6 @@ Lasting facts go on the cards in `docs/map/`. The map steward closes the plan on
 
 One pull request into `main`, opened as a draft with `python -m tools.github_app pr --repo efi0ng/efiongs-fomo-agents --head <plan branch> --base main --title <title> --body-file <file> --draft`. Its description says `Closes FOMO-<plan>` (the command adds no such line). The branch review is the plan challenger in branch mode on the whole branch.
 
-When `check` is green, run `python -m tools.github_app ready --repo efi0ng/efiongs-fomo-agents --number <n> --auto-merge`. Then the session sets the plan In Review with the client and stops. The owner's approval merges it, and Linear moves the plan to Done. There is no PR watch here.
+When `check` is green, run `python -m tools.github_app ready --repo efi0ng/efiongs-fomo-agents --number <n> --auto-merge`. Then the session sets the plan In Review with the client and stops. The owner's approval merges it, and Linear moves the plan to Done. A pure pin PR from the release App merges without the owner ([map launcher](docs/map/map-launcher.md)); the kinds of change that do are listed on `efiongs-fomo`'s [quality profile](https://github.com/efi0ng/efiongs-fomo/blob/main/docs/map/quality-profile.md); a hand-made pin waits for the owner. There is no PR watch here.
 
 A merge that brings a change file is tagged `v<major>.<minor>.<patch>` by the release; a session writes and tags no release.
