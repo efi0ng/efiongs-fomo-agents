@@ -23,7 +23,7 @@ ask the project for.
 
 * Interpreter: `python3`. Tests: `python3 -m pytest -q tests/` (about a minute); a step runs the tests of what it changed.
 * Static checks: `make lint`, once at submit, never in a step.
-* The system map is `docs/map/`; its check is `python <efiongs-fomo-map folder>/scripts/tools.py run map-check check`.
+* The system map is `docs/map/`; its check is `.fomo-bin/fomo map-check check`.
 * Test levels: ordinary (in-process) and `slow` (marker; left out of the plain run).
 * Disposable test data: a fresh folder under `pebble` in the system temp folder, deleted after the run.
 

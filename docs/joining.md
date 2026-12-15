@@ -34,7 +34,21 @@ python <efiongs-fomo-linear folder>/scripts/linear.py check-setup --team KEY [--
 
 There is one route, the project's own `.fomo/` folder. `fomo-agents` places the package there, and `fomo-agents run` starts a session with it loaded. The details are in the [`fomo-agents` README](https://github.com/efi0ng/efiongs-fomo/blob/main/cmd/fomo-agents/README.md); this page gives the steps.
 
-1. **Get `fomo-agents`.** It is not in this package: the README's [A fresh machine](https://github.com/efi0ng/efiongs-fomo/blob/main/cmd/fomo-agents/README.md#a-fresh-machine) says how to download it from a [suite release](https://github.com/efi0ng/efiongs-fomo/releases) and check it. A project that takes its tools from this package finds the suite it pins in `skills/efiongs-fomo-map/scripts/tools-manifest.json`.
+1. **Get the launcher (a clone with no `.fomo/`).** From the project's git top level, with its `factory.toml` in place (step 2), run one line. It fetches `fomo` of the newest [suite release](https://github.com/efi0ng/efiongs-fomo/releases) for the machine, refuses it unless its sha256 is the one in that release's `manifest.json`, and runs `fomo fomo-agents install`, which places `.fomo/` and `.fomo-bin/fomo` (steps 3 and below). Nothing else of the project downloads a Factory tool. The line needs `curl`, `awk` and `sha256sum` or `shasum` on Mac and Linux, and nothing else on Windows. The downloaded copy is deleted afterwards; the checkout keeps the placed `.fomo-bin/fomo`.
+
+   `sh` (Linux x86-64, macOS arm64):
+
+```sh first-download
+( set -eu; R=https://github.com/efi0ng/efiongs-fomo/releases; case "$(uname -s)-$(uname -m)" in Linux-x86_64) K=linux-amd64;; Darwin-arm64) K=darwin-arm64;; *) echo "no fomo for $(uname -sm)" >&2; exit 2;; esac; D=$(mktemp -d); trap 'rm -rf "$D"' EXIT; mkdir "$D/bin"; curl -fsSL "$R/latest/download/manifest.json" -o "$D/m"; S=$(awk -F'"' '/^  "suite"/{print $4}' "$D/m"); set -- $(awk -v k="\"$K\"" '/^    "fomo": \{/{t=1;next} t&&/^    "/{t=0} t&&index($0,k)&&/\{/{f=1;next} f&&/"name"/{split($0,a,"\"");n=a[4]} f&&/"sha256"/{split($0,a,"\"");print n,a[4];exit}' "$D/m"); [ $# -eq 2 ] || { echo "suite $S has no fomo for $K" >&2; exit 2; }; curl -fsSL "$R/download/$S/$1" -o "$D/bin/fomo"; W=$( (sha256sum "$D/bin/fomo" 2>/dev/null || shasum -a 256 "$D/bin/fomo") | cut -d' ' -f1); [ "$W" = "$2" ] || { echo "refused $1: its sha256 is $W, the manifest says $2" >&2; exit 2; }; chmod +x "$D/bin/fomo"; "$D/bin/fomo" fomo-agents install )
+```
+
+   PowerShell (Windows x86-64):
+
+```powershell first-download
+& { $ErrorActionPreference = 'Stop'; $ProgressPreference = 'SilentlyContinue'; [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; $r = 'https://github.com/efi0ng/efiongs-fomo/releases'; if ($env:PROCESSOR_ARCHITECTURE -ne 'AMD64') { throw "no fomo for $env:PROCESSOR_ARCHITECTURE" }; $c = (Invoke-WebRequest -UseBasicParsing "$r/latest/download/manifest.json").Content; if ($c -is [byte[]]) { $c = [Text.Encoding]::UTF8.GetString($c) }; $m = $c | ConvertFrom-Json; $f = $m.tools.fomo.files.'windows-amd64'; if (-not $f) { throw "suite $($m.suite) has no fomo for windows-amd64" }; $d = Join-Path ([IO.Path]::GetTempPath()) ('fomo-' + [guid]::NewGuid().ToString('N')); $x = Join-Path $d 'bin\fomo.exe'; New-Item -ItemType Directory -Path (Split-Path $x) | Out-Null; try { Invoke-WebRequest -UseBasicParsing "$r/download/$($m.suite)/$($f.name)" -OutFile $x; $h = (Get-FileHash $x -Algorithm SHA256).Hash; if ($h -ne $f.sha256) { throw "refused $($f.name): its sha256 is $h, the manifest says $($f.sha256)" }; & $x fomo-agents install; if ($LASTEXITCODE -ne 0) { throw "fomo-agents install exited $LASTEXITCODE" } } finally { Remove-Item $d -Recurse -Force -ErrorAction SilentlyContinue } }
+```
+
+   A checkout that has `.fomo-bin/fomo` runs `.fomo-bin/fomo <tool> ...` for every Factory tool and needs no line. Without it, the `fomo-agents` README's [A fresh machine](https://github.com/efi0ng/efiongs-fomo/blob/main/cmd/fomo-agents/README.md#a-fresh-machine) says how to download a tool by hand. A project that takes its tools from this package finds the suite it pins in `skills/efiongs-fomo-map/scripts/tools-manifest.json`.
 2. **Name the package in `factory.toml`.** Only the `[agents]` table is read, and every key in it is optional; `docs/templates/factory.toml` has a commented sample:
 
 ```toml
@@ -50,7 +64,7 @@ efiongs-fomo-step-executor = "sonnet"   # agent name -> model
 ```
 
    This route (`install`, `run` and a `.fomo/` that Claude Code loads with `--plugin-dir`) needs `fomo-agents` 1.1.0 or later; ranges and `optional` need no more. The PM skill (`efiongs-fomo-pm`, which needs `herdr-desktop`) is in no install unless `optional` names it.
-3. **Place it.** `fomo-agents install` puts the package in `.fomo/` at the project's git top level and keeps `.fomo/` out of git. Besides `.fomo/` it writes only the empty lock file `.fomo.lock` and the exclude lines that keep both out of git (the README's "Project mode" has the details), and nothing in your own harness settings.
+3. **Place it.** `fomo-agents install` (or the line in step 1) puts the package in `.fomo/` at the project's git top level, puts the launcher at `.fomo-bin/fomo` (`fomo.exe` on Windows) and keeps both out of git. Besides them it writes only the empty lock file `.fomo.lock` and the exclude lines that keep all three out of git (the README's "Project mode" has the details), and nothing in your own harness settings.
 4. **Track the pointer settings for OpenCode and PI.** Both find `.fomo/` through files the project tracks itself, which `install` never writes:
 
 ```
