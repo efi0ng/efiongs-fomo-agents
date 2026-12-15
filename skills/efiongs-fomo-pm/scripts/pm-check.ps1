@@ -14,6 +14,8 @@ param(
 $ErrorActionPreference = 'Continue'
 
 # The Linear client is the checkout's launcher: `<Checkout>/.fomo-bin/fomo linear` (fomo.exe on Windows).
+# The checkout is made absolute first: the client runs after Push-Location $Checkout.
+$Checkout = [System.IO.Path]::GetFullPath($Checkout, (Get-Location).Path)
 $Launcher = Join-Path $Checkout '.fomo-bin/fomo'
 if (-not (Test-Path -LiteralPath $Launcher) -and (Test-Path -LiteralPath "$Launcher.exe")) { $Launcher = "$Launcher.exe" }
 
@@ -71,7 +73,7 @@ if ($Team) {
         if ($Label) { $listArgs += @('--label', $Label) }
         Show-List -ClientArgs $listArgs
 
-        # Waits on the owner: the client takes one --label, so ask for that label alone and filter here.
+        # Waits on the owner: ask for that label alone and filter on the project's label here.
         "== needs owner"
         $lines = Invoke-Linear -ClientArgs @('--json', 'list', '--team', $Team, '--label', 'needs owner')
         if ($script:Failed) { $script:Failed } else {

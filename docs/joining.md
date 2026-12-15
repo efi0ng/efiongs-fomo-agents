@@ -28,7 +28,7 @@ A project adopts the model by placing the workflow package, nine skills and eigh
 
 * Logins: the Linear login (`LINEAR_API_KEY`, or `LINEAR_CLIENT_ID` and `LINEAR_CLIENT_SECRET`, in the environment or a file `SECRETS_FILES` names) and the GitHub access the project's landing needs. Never in a repository.
 * Models: the harness's own default, unless the project's `[agents]` table names one (below).
-* Tools: `git`, Python 3 for the clients, `fomo-agents` and the harness itself.
+* Tools: `git`, Python 3 for the pages client, `fomo-agents` and the harness itself.
 
 ## Install the workflow
 
