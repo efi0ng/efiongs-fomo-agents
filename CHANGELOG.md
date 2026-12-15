@@ -1,5 +1,23 @@
 # Changelog
 
+## 2.0.1
+
+suite v0.20261215.6 -> v0.20261215.7
+cistore 0.6.1 -> 0.7.0
+dev-pod 1.0.1 -> 1.1.0
+fomo 0.1.1 -> 0.1.2
+fomo-agents 1.3.0 -> 1.3.1
+job-runner 0.1.15 -> 0.1.16
+linear 0.1.0 -> 0.1.1
+map-check 1.8.0 -> 1.8.1
+model-use (new) -> 0.1.0
+needs-you 0.3.7 -> 0.3.8
+plan 0.1.4 -> 0.1.5
+pod-check 0.1.4 -> 0.1.5
+pod-pool 0.12.0 -> 0.12.1
+review 0.9.0 -> 0.9.1
+soak-check 0.1.4 -> 0.1.5
+
 ## 2.0.0
 
 The Linear client is now the Factory's Go tool: every skill, template and guide runs `.fomo-bin/fomo linear [--json] <command>` from the project or worktree root, with the same commands, options, text output, `--json` data and exit codes as before. `skills/efiongs-fomo-linear/scripts/linear.py` and `linear_stand_in.py` are gone, with their tests (the Go tool carries its own); Python is no longer needed for the Linear client. The skill's "From Python" import section is replaced by "From a script", which runs `--json list --team KEY --open --full [--all-pages]` (open issues) or `--json list --team KEY --all-pages --label NAME...` (labelled issues in any status). The stand-in Linear server for trials is gone with `linear_stand_in.py`; `LINEAR_API_URL` still points the client at a test's own stand-in.
