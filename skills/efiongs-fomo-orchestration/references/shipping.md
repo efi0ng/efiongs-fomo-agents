@@ -84,6 +84,7 @@ push-back point, any behaviour change that list leaves out.
    PR description. Reader uses (the owner; later, an agent that finds the change in the PR):
    - a decision beyond approving, and anything still red, when there is any;
    - what is new, each item tagged `(invariant)`, `(code)` or both;
+   - each card invariant added or changed, as written on the card;
    - each assumed decision with its effect;
    - the owner's checks and any preview; the screenshots, by name;
    - the push-back points and their state;
@@ -107,6 +108,10 @@ push-back point, any behaviour change that list leaves out.
      places or variants, any history but that "before", a step's issue key or a reason. No card names. "None" is
      valid and is written. What belongs to another section stays there once: what the owner must
      do goes in "Cost and your checks" only.
+   - Invariants, as on the cards: each card invariant the branch adds or changes, quoted exactly as
+     written on the card (the card's name, then the text; wrapped lines are fine),
+     whatever the "What's new" item says in plain words; `None` when there is none. A final
+     `plan submit` refuses the description if one is missing, so the check reads this section only.
    - Assumed decisions: each with its effect.
    - Cost and your checks: the owner's checks and the preview; the screenshots, by name, when
      there are any. No spend line: the Landed comment gives the total. Only what the owner still has to do: a check, approval or setup job already done is not listed or recounted. With nothing left, `Your checks: None further.` (and `Your setup: None further.` where that line exists); with nothing ever needed, `None`.

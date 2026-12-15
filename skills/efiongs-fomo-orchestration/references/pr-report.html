@@ -90,6 +90,15 @@ details.sec > summary { cursor: pointer; padding: 10px 14px; }
 </section>
 
 <section>
+  <h2>Invariants, as on the cards <span class="count">{{N}} invariants</span></h2>
+  <ul class="plain">
+    <!-- REPEAT per item of the description's section: each card invariant the branch adds or changes, the card's name then the text exactly as written on the card (plain words go in What's new, never here). With none: replace the list with <p>None.</p> -->
+    <li><b>{{CARD NAME}}:</b> {{THE INVARIANT, WORD FOR WORD}}</li>
+    <!-- END REPEAT -->
+  </ul>
+</section>
+
+<section>
   <h2>Assumed decisions <span class="count">{{N}} assumed</span></h2>
   <ul class="plain">
     <!-- REPEAT per assumed decision, each with its effect. With none: replace the list with <p>None.</p> -->
