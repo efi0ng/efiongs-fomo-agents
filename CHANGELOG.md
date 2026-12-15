@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.2.0
+
+The PR report has a fixed section `Invariants, as on the cards`, after "What's new": it quotes each card invariant the branch adds or changes exactly as written on the card, or says "None". `plan submit` (final) refuses a review file without it. The orchestration skill's shipping text and the report example have it.
+
 ## 1.1.1
 
 The package's tools pin moves from suite v0.20261213.4 to v0.20261214.3 (`tools.py pin`): cistore 0.5.0 to 0.6.0 and fomo-agents 1.1.0 to 1.2.0; dev-pod, job-runner, map-check, needs-you, pod-check, pod-pool, review and soak-check are unchanged.
