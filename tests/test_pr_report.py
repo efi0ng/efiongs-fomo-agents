@@ -14,6 +14,7 @@ TEMPLATE = (
 )
 SECTIONS = [
     "What's new",
+    "Invariants, as on the cards",
     "Assumed decisions",
     "Cost and your checks",
     "Where to push back",
