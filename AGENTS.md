@@ -40,7 +40,7 @@ Lasting facts go on the cards in `docs/map/`. The map steward closes the plan on
 
 ## Landing
 
-One pull request into `main`, from the worktree: `<starting checkout>/.fomo-bin/fomo plan submit <plan> --draft --settings-from <starting checkout> [--review-file <file>]`. It pushes, opens the draft and writes `Closes FOMO-<plan>` itself. The branch review is the plan challenger in branch mode on the whole branch.
+One pull request into `main`, from the worktree: `<starting checkout>/.fomo-bin/fomo plan submit <plan> --draft --settings-from <starting checkout> [--review-file <file>]`. It pushes, opens the draft and writes `Closes FOMO-<plan>` itself. The branch review is the Shipping rule above.
 
 When `check` is green, run the same command without `--draft`: it marks the pull request ready and turns on auto-merge, and refuses a review file that does not quote each card invariant the branch adds or changes in its section `Invariants, as on the cards`. Where `gh` is installed, wait for `check` first with `gh pr checks <n> --repo efi0ng/efiongs-fomo-agents --watch` in the background; where it is not (a dev pod), do not wait: the ruleset and auto-merge hold the merge until `check` passes. Then the session sets the plan In Review with the client and stops. The owner's approval merges it, and Linear moves the plan to Done. A pure pin PR from the release App merges without the owner ([map launcher](docs/map/map-launcher.md)); the kinds of change that do are listed on `efiongs-fomo`'s [quality profile](https://github.com/efi0ng/efiongs-fomo/blob/main/docs/map/quality-profile.md); a hand-made pin waits for the owner. There is no PR watch here.
 
