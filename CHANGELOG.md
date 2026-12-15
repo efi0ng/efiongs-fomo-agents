@@ -1,5 +1,21 @@
 # Changelog
 
+## 1.2.1
+
+suite v0.20261214.3 -> v0.20261215.1
+cistore 0.6.0 -> 0.6.0
+dev-pod 1.0.0 -> 1.0.0
+fomo (new) -> 0.1.1
+fomo-agents 1.2.0 -> 1.3.0
+job-runner 0.1.14 -> 0.1.14
+map-check 1.7.2 -> 1.8.0
+needs-you 0.3.5 -> 0.3.5
+plan (new) -> 0.1.1
+pod-check 0.1.4 -> 0.1.4
+pod-pool 0.11.0 -> 0.11.0
+review 0.8.2 -> 0.8.2
+soak-check 0.1.4 -> 0.1.4
+
 ## 1.2.0
 
 The PR report has a fixed section `Invariants, as on the cards`, after "What's new": it quotes each card invariant the branch adds or changes exactly as written on the card, or says "None". `plan submit` (final) refuses a review file without it. The orchestration skill's shipping text and the report example have it.
