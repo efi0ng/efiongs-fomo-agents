@@ -126,7 +126,7 @@ relative (`[name](name.md)`) and must exist.
 
 The shared check covers only the format above. A project's own rules (what must be on a card,
 such as every module or page) are its own checks, run after the shared one; they read cards from
-`tools.py run map-check cards --json`.
+`.fomo-bin/fomo map-check cards --json`.
 
 ## Changing the format
 

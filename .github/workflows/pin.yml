@@ -54,8 +54,28 @@ jobs:
           git config user.name "${SLUG}[bot]"
           git config user.email "${id}+${SLUG}[bot]@users.noreply.github.com"
 
+      # The suite's own `fomo`, checked against that release's manifest (the same steps as the first-download line in
+      # docs/joining.md). A suite from before the launcher existed has none: the pin then moves with tools.py.
+      - name: Get the fomo of the suite being pinned
+        id: fomo
+        run: |
+          set -eu
+          case "$TAG" in
+            v[0-9]*.[0-9]*) ;;
+            *) echo "::error::'$TAG' is not a suite tag"; exit 1 ;;
+          esac
+          status=0
+          sh .github/scripts/fetch-fomo.sh https://github.com/efi0ng/efiongs-fomo/releases "$TAG" linux-amd64 "$RUNNER_TEMP/fomo/bin/fomo" || status=$?
+          case "$status" in
+            0) echo "found=true" >> "$GITHUB_OUTPUT" ;;
+            4) echo "found=false" >> "$GITHUB_OUTPUT" ;;
+            *) exit "$status" ;;
+          esac
+
       - name: Pin the tools and write the change file
         id: prepare
+        env:
+          FOMO_FOUND: ${{ steps.fomo.outputs.found }}
         run: |
           set -eu
           case "$TAG" in
@@ -64,7 +84,11 @@ jobs:
           esac
           manifest=skills/efiongs-fomo-map/scripts/tools-manifest.json
           cp "$manifest" "$RUNNER_TEMP/old.json"
-          python3 skills/efiongs-fomo-map/scripts/tools.py pin "$TAG"
+          if [ "${FOMO_FOUND}" = true ]; then
+            "$RUNNER_TEMP/fomo/bin/fomo" pin --manifest "$manifest" "$TAG"
+          else
+            python3 skills/efiongs-fomo-map/scripts/tools.py pin "$TAG"
+          fi
           if git diff --quiet -- "$manifest"; then
             echo "The pin is already suite $TAG: nothing to do."
             echo "changed=false" >> "$GITHUB_OUTPUT"
