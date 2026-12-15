@@ -81,7 +81,8 @@ A project script runs `.fomo-bin/fomo linear --json <command>` and reads the JSO
 gives every issue not Done or Canceled, with description, url, `createdAt`, the status type and each issue's first 50
 comment bodies (`state.type` tells Backlog/Todo/Refined, not started, from started); add `--all-pages` to read past 100 issues
 and repeat `--label NAME` for the issues that carry every label. `create` takes `--priority LEVEL` and `comment` a body or
-`--body-file`.
+`--body-file`. `LINEAR_API_URL` in the environment, if set, replaces the API address (a test points it at a stand-in
+server); an address other than Linear's is only ever sent the made-up login `stand-in`, and no login is read for it.
 
 ## Failures
 
