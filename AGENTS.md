@@ -30,6 +30,10 @@ The log goes where the skills say, never on the branch. Where they name the proj
 
 The checks, the test level and what only the owner checks are on the [quality profile](docs/map/quality-profile.md). A change to `skills/`, `agents/`, `docs/templates/` or a manifest carries a change file, as `CONTRIBUTING.md` says. Commit `.gitignore` entries for `__pycache__` and build output before the first test run.
 
+## Review run at Shipping
+
+Once the steps are done, `check` is green and the head is pushed with a draft pull request open, review the branch by `efiongs-fomo`'s [review run](https://github.com/efi0ng/efiongs-fomo/blob/main/docs/review-run.md), with this repository's `review.toml` as `--config` (one `pytest` test entry, catch folder `tests/catch`). The prose test is that recipe's `review needed` with this repository's excludes: `--exclude 'docs/,*.md,changes/,LICENSE' --min-lines 1 --count-deleted`. `skills/` holds scripts, so it is not excluded whole: `*.md` covers skill text and a change to a script under `skills/*/scripts/` is code. A prose-only branch gets the plan challenger in branch mode instead; where the run prints `review: not run (<reason>)`, so does the challenger. This replaces the Landing section's "plan challenger" review.
+
 ## Closing
 
 Lasting facts go on the cards in `docs/map/`. The map steward closes the plan on its branch; then `python3 skills/efiongs-fomo-map/scripts/tools.py run map-check check` and `... coupling --base origin/main` pass, and a card a change leaves unedited is named in a `Card-checked: docs/map/<card>.md` line. No commit carries `Card-reviewed:`. The closing commit goes on the branch before the pull request is readied. After the merge, the worktree and the branch are removed from the clone, by whoever next works in the clone if the session has ended.
