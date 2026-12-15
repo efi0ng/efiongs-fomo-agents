@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.2.2
+
+The map skill and the card format call the Go launcher: `.fomo-bin/fomo map-check check` (and `coupling`, `cards --json`, `lookup`, `queue`) from the project root, in place of `python <skill>/scripts/tools.py run map-check ...`; the sample `AGENTS.md` says the same. `fomo-agents install` places `.fomo-bin/fomo` (needs a suite whose pin names `fomo`; until then, and for the landing's callers, the Python `tools.py` still works). The joining guide has a one-line first download for `sh` and for PowerShell that fetches `fomo`, checks its sha256 against the release's manifest and runs `fomo fomo-agents install`. The package's pin workflow runs `fomo pin` of the tag it pins.
+
 ## 1.2.1
 
 suite v0.20261214.3 -> v0.20261215.1
