@@ -5,7 +5,7 @@ One card per mechanism this repository owns beyond the skills' own text, each li
 ## Package and clients
 
 * [package-layout](package-layout.md): the package manifest and the test that holds the layout.
-* [linear-client](linear-client.md): the Linear client, its stand-in and the PI deny-paths extension.
+* [linear-client](linear-client.md): the Linear client (the suite's Go tool, as its callers use it) and the PI deny-paths extension.
 * [pages-client](pages-client.md): the client that publishes pages to a pages repository.
 * [map-launcher](map-launcher.md): runs the pinned `map-check` and moves the pin.
 
