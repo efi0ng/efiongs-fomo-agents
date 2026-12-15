@@ -30,13 +30,17 @@ The log goes where the skills say, never on the branch. Where they name the proj
 
 The checks, the test level and what only the owner checks are on the [quality profile](docs/map/quality-profile.md). A change to `skills/`, `agents/`, `docs/templates/` or a manifest carries a change file, as `CONTRIBUTING.md` says. Commit `.gitignore` entries for `__pycache__` and build output before the first test run.
 
+## Review run at Shipping
+
+Once the steps are done, `check` is green and the head is pushed with a draft pull request open, review the branch by `efiongs-fomo`'s [review run](https://github.com/efi0ng/efiongs-fomo/blob/main/docs/review-run.md), with this repository's `review.toml` as `--config` (one `pytest` test entry, catch folder `tests/catch`). The prose test is that recipe's `review needed` with this repository's excludes: `--exclude 'docs/,*.md,changes/,LICENSE' --min-lines 1 --count-deleted`. `skills/` holds scripts, so it is not excluded whole: `*.md` covers skill text and a change to a script under `skills/*/scripts/` is code. A prose-only branch gets the plan challenger in branch mode instead; where the run prints `review: not run (<reason>)`, so does the challenger. This replaces the Landing section's "plan challenger" review.
+
 ## Closing
 
 Lasting facts go on the cards in `docs/map/`. The map steward closes the plan on its branch; then `python3 skills/efiongs-fomo-map/scripts/tools.py run map-check check` and `... coupling --base origin/main` pass, and a card a change leaves unedited is named in a `Card-checked: docs/map/<card>.md` line. No commit carries `Card-reviewed:`. The closing commit goes on the branch before the pull request is readied. After the merge, the worktree and the branch are removed from the clone, by whoever next works in the clone if the session has ended.
 
 ## Landing
 
-One pull request into `main`, from the worktree: `<starting checkout>/.fomo-bin/fomo plan submit <plan> --draft --settings-from <starting checkout> [--review-file <file>]`. It pushes, opens the draft and writes `Closes FOMO-<plan>` itself. The branch review is the plan challenger in branch mode on the whole branch.
+One pull request into `main`, from the worktree: `<starting checkout>/.fomo-bin/fomo plan submit <plan> --draft --settings-from <starting checkout> [--review-file <file>]`. It pushes, opens the draft and writes `Closes FOMO-<plan>` itself. The branch review is the Shipping rule above.
 
 When `check` is green, run the same command without `--draft`: it marks the pull request ready and turns on auto-merge, and refuses a review file that does not quote each card invariant the branch adds or changes in its section `Invariants, as on the cards`. Where `gh` is installed, wait for `check` first with `gh pr checks <n> --repo efi0ng/efiongs-fomo-agents --watch` in the background; where it is not (a dev pod), do not wait: the ruleset and auto-merge hold the merge until `check` passes. Then the session sets the plan In Review with the client and stops. The owner's approval merges it, and Linear moves the plan to Done. A pure pin PR from the release App merges without the owner ([map launcher](docs/map/map-launcher.md)); the kinds of change that do are listed on `efiongs-fomo`'s [quality profile](https://github.com/efi0ng/efiongs-fomo/blob/main/docs/map/quality-profile.md); a hand-made pin waits for the owner. There is no PR watch here.
 

@@ -10,6 +10,7 @@ This repository's test level and check steps. The ranking, the principles and wh
 * **Test level**: `python -m pytest -q tests`.
 * **The `check` workflow** (`.github/workflows/check.yml`) runs, in order: `python -m pytest -q tests`; the change-file check (pull requests); `map-check check`; `map-check coupling --base origin/<base>` (pull requests); `sh tests/hooks/hooks_test.sh`; `sh tests/hooks/denylist_scan_test.sh`; a secret scan of the full history; a denylist scan of the full history. The last two are the ones a prose commit can fail.
 * The changes that merge without the owner's approval are listed on `efiongs-fomo`'s quality profile (linked above); [map launcher](map-launcher.md) says what makes a pin pure and how it merges.
+* **The review run at Shipping** is not a `check` step: `review.toml` at the root is its config (one `pytest` entry, catch folder `tests/catch`), and `AGENTS.md` ("Review run at Shipping") gives the recipe link and this repository's prose excludes.
 * The map steps run through the launcher ([map-launcher](map-launcher.md)), so they use the pinned `map-check`.
 
 ## Runs on
@@ -24,10 +25,14 @@ Every plan on this repository: executors before running tests, and the pull requ
 ## Gotchas
 * `coupling` needs the full history (`fetch-depth: 0`) and `base_ref`, which a push to `main` lacks: it runs on pull requests only, and its failure fails the job.
 * A bad `Card-checked:` line fails the pull request's `check`; no commit hook judges it.
+* `review.toml` has a `[model_login]` table (`subject = "models.login"`): the model login is asked for over the broker, and `model_key_env` is only the paid fallback. A `review` release older than the package's pin (0.9.0) refuses that table.
+* A branch's paid review run uses the branch's own `review.toml` but refuses caps above `origin/main`'s file and a dropped `[model_login]`; nothing is compared when the base has no such file.
+* Until the Monitor that answers the login is released and the CI box's broker is remade, a review here prints `review: not run (<reason>)` and the branch gets the plan challenger in branch mode.
 
 ## Avoid
 * Listing the checks again in `AGENTS.md`: it points here.
 * Copying `efiongs-fomo`'s ranking, principles or owner checks here: link them.
+* Raising a cap in `review.toml` or dropping `[model_login]` to get a review through: the run refuses it against `origin/main`'s file; a raise is a pull request the owner approves.
 
 ## Removed
 None known.
