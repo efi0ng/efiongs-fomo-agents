@@ -81,10 +81,10 @@ A session you start to orchestrate a plan on this computer (never a refinement s
 The heartbeat carries nothing but "run the check", so this section holds all of it. A check must never stop at a permission prompt: the owner comes back to find it waiting. Run steps 1 to 3 as one command, the bundled read-only script, with the project's facts as parameters (the card gives the whole command; PowerShell, so Windows only for now; leaving out `-Team` skips Linear):
 
 ```
-pwsh -NoProfile -File <this skill's folder>/scripts/pm-check.ps1 -Space <space> -Checkout <repo> [-Branch master] [-Repo owner/name] [-Python <interpreter>] [-Client <path of efiongs-fomo-linear/scripts/linear.py as installed; needed with -Team>] [-Team KEY] [-Label <label>]
+pwsh -NoProfile -File <this skill's folder>/scripts/pm-check.ps1 -Space <space> -Checkout <repo> [-Branch master] [-Repo owner/name] [-Team KEY] [-Label <label>]
 ```
 
-The script is `scripts/pm-check.ps1` in this skill's folder, wherever the project installed the skill. Ask the owner once to allow that command, in the harness's own form: in Claude Code the allow rule `PowerShell(pwsh -NoProfile -File <path>/pm-check.ps1 *)`; in OpenCode a shell rule that allows `pwsh -NoProfile -File <path>/pm-check.ps1 *` in its permission settings; PI asks no permission for a command, so it needs none. Beyond it, use one plain command per call (`hc ...`, `herdr-app ...`, the Linear client): no variable assignment, sleep or file write chained before or after. Write the page with the file tools, not the shell.
+The script is `scripts/pm-check.ps1` in this skill's folder, wherever the project installed the skill. Ask the owner once to allow that command, in the harness's own form: in Claude Code the allow rule `PowerShell(pwsh -NoProfile -File <path>/pm-check.ps1 *)`; in OpenCode a shell rule that allows `pwsh -NoProfile -File <path>/pm-check.ps1 *` in its permission settings; PI asks no permission for a command, so it needs none. Beyond it, use one plain command per call (`hc ...`, `herdr-app ...`, the Linear client, `.fomo-bin/fomo linear`): no variable assignment, sleep or file write chained before or after. Write the page with the file tools, not the shell.
 
 Read the page first. Linear and the live sessions win over it.
 

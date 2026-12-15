@@ -1,18 +1,17 @@
 ---
 name: efiongs-fomo-linear
-description: "Use when you must read or change Linear issues: the client (standard library, no MCP server) and the plan conventions."
+description: "Use when you must read or change Linear issues: the client (the Factory's `linear` tool, no MCP server) and the plan conventions."
 ---
 
 # Linear client
 
 How a plan's issues, statuses and labels are used is in `references/conventions.md`. What an issue or a comment holds is in `efiongs-fomo-prose`.
 
-One script, `scripts/linear.py` in this skill's folder, talks to `https://api.linear.app/graphql`. Run it from the
-project root with the Python the project uses, giving the path to the script in the folder where the
-project installed this skill (`<this skill's folder>` below):
+The Factory's `linear` tool talks to `https://api.linear.app/graphql`. Run it from the project or worktree root
+through the project's launcher; `--json` goes before the command:
 
 ```
-python <this skill's folder>/scripts/linear.py [--json] <command> ...
+.fomo-bin/fomo linear [--json] <command> ...
 ```
 
 ## Login
@@ -76,24 +75,15 @@ empty result.
 
 `--json` (before the command) prints the raw result instead of text.
 
-## From Python
+## From a script
 
-A project script imports the file by path and calls its functions with a transport from
-`environment_transport(os.environ)`: `open_issues(transport, team_key)` (all issues not Done or Canceled,
-with description and each issue's first 50 comment bodies; `state.type` tells Backlog/Todo/Refined (not started) from started), `labelled_issues(transport, team_key, labels)` (a team's issues in any status that carry every given label, paged past 100: identifier, title, status name and `createdAt` as Linear's ISO string), `create_issue(...)` (with `priority=` as one of those levels) and
-`add_comment(transport, issue, body)`. `LINEAR_API_URL`, if set, replaces the API address (a test points it at a
-stand-in server); then no login is read, and an address other than Linear's is only ever sent the made-up login `stand-in`.
+A project script runs `.fomo-bin/fomo linear --json <command>` and reads the JSON. `--json list --team KEY --open --full`
+gives every issue not Done or Canceled, with description, url, `createdAt`, the status type and each issue's first 50
+comment bodies (`state.type` tells Backlog/Todo/Refined, not started, from started); add `--all-pages` to read past 100 issues
+and repeat `--label NAME` for the issues that carry every label. `create` takes `--priority LEVEL` and `comment` a body or
+`--body-file`.
 
 ## Failures
 
 One line on stderr beginning `error:` and exit code 1: missing key, GraphQL or HTTP errors,
 unknown team, issue, status or label (the message lists the known names).
-
-## Stand-in for trials
-
-`scripts/linear_stand_in.py` is a stand-in Linear for trials and whole-session checks, never for real work: `load
---state S.json --from SHOW.json ... [--team-from TEAM.json]` fills a state file from the real client's `--json show` of a
-plan and its steps (and `--json team --team KEY`); `serve --state S.json [--port N]` answers on loopback. Run the client
-with `LINEAR_API_URL` in the environment pointing at it: it then reads no login and sends no real key or token. It answers project creation (`project-create`) and lists projects; the other
-project and milestone commands answer "not supported"; the state file records what the run wrote. In-process tests use the client's stand-in transport
-instead. Changed `linear.py`? Run `tests/linear` of `efi0ng/efiongs-fomo-agents` (its `check` runs them).

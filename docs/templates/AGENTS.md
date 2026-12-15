@@ -7,7 +7,7 @@ ask the project for.
 
 * Team `SMP`; no project label (a team shared with other projects names its label here and every `list` and `create` passes it).
 * Statuses: Backlog, Todo, Refined, In Progress, In Review, Done, Canceled. Labels: `refining`, `needs owner`, `escaped`.
-  `python <efiongs-fomo-linear folder>/scripts/linear.py check-setup --team SMP` checks them.
+  `.fomo-bin/fomo linear check-setup --team SMP` checks them.
 * The client's login: `LINEAR_API_KEY` in `.env` at the checkout root (never printed, never committed). Agents act as `agent-pebble`;
   the owner is `owner`.
 

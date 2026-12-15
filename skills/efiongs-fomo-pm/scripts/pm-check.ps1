@@ -7,23 +7,24 @@ param(
     [Parameter(Mandatory)] [string] $Checkout,   # the project's checkout: git fetch/log there, the Linear client runs from it
     [string] $Branch = 'master',                 # the default branch
     [string] $Repo,                              # GitHub owner/name for gh; omit to use the checkout's own
-    [string] $Python = 'python',                 # interpreter for the Linear client
-    [string] $Client,                            # the Linear client (efiongs-fomo-linear/scripts/linear.py as installed); required with -Team
     [string] $Team,                              # Linear team key; omit to skip the Linear lists
     [string] $Label,                             # optional label every list filters on
     [string[]] $Status = @('In Progress', 'In Review')
 )
 $ErrorActionPreference = 'Continue'
-if ($Team -and -not $Client) { Write-Error '-Client is required with -Team'; exit 2 }
+
+# The Linear client is the checkout's launcher: `<Checkout>/.fomo-bin/fomo linear` (fomo.exe on Windows).
+$Launcher = Join-Path $Checkout '.fomo-bin/fomo'
+if (-not (Test-Path -LiteralPath $Launcher) -and (Test-Path -LiteralPath "$Launcher.exe")) { $Launcher = "$Launcher.exe" }
 
 # Runs the Linear client and returns its output lines. After a failure (a command that cannot start, or
 # a non-zero exit) it sets $script:Failed to FAILED with a one-line reason, so an empty list never hides
 # that Linear was not reached, and one failed list never stops the next.
-function Invoke-Linear([string] $Python, [string] $Client, [string[]] $ClientArgs) {
+function Invoke-Linear([string[]] $ClientArgs) {
     $global:LASTEXITCODE = 0
     $script:Failed = $null
     try {
-        $all = @(& $Python $Client @ClientArgs 2>&1)
+        $all = @(& $Launcher linear @ClientArgs 2>&1)
         if ($LASTEXITCODE -ne 0) {
             $errText = @($all | Where-Object { $_ -is [System.Management.Automation.ErrorRecord] } | ForEach-Object { "$_" })
             $reason = "client exit $LASTEXITCODE" + $(if ($errText) { ": $($errText[-1])" } else { '' })
@@ -36,8 +37,8 @@ function Invoke-Linear([string] $Python, [string] $Client, [string[]] $ClientArg
 }
 
 # Prints a client list; the client's own text says "(no issues)" when empty.
-function Show-List([string] $Python, [string] $Client, [string[]] $ClientArgs) {
-    $lines = Invoke-Linear -Python $Python -Client $Client -ClientArgs $ClientArgs
+function Show-List([string[]] $ClientArgs) {
+    $lines = Invoke-Linear -ClientArgs $ClientArgs
     if ($script:Failed) { $script:Failed } else { $lines }
 }
 
@@ -57,23 +58,22 @@ if ($Repo) { gh pr list --state open --repo $Repo } else { Push-Location $Checko
 if ($Team) {
     Push-Location $Checkout
     try {
-        $env:PYTHONIOENCODING = 'utf-8'
         foreach ($s in $Status) {
             "== $s"
             $listArgs = @('list', '--team', $Team, '--status', $s)
             if ($Label) { $listArgs += @('--label', $Label) }
-            Show-List -Python $Python -Client $Client -ClientArgs $listArgs
+            Show-List -ClientArgs $listArgs
         }
 
         # Ready to start: Refined plans, without their steps.
         "== Refined"
         $listArgs = @('list', '--team', $Team, '--status', 'Refined', '--top-level')
         if ($Label) { $listArgs += @('--label', $Label) }
-        Show-List -Python $Python -Client $Client -ClientArgs $listArgs
+        Show-List -ClientArgs $listArgs
 
         # Waits on the owner: the client takes one --label, so ask for that label alone and filter here.
         "== needs owner"
-        $lines = Invoke-Linear -Python $Python -Client $Client -ClientArgs @('--json', 'list', '--team', $Team, '--label', 'needs owner')
+        $lines = Invoke-Linear -ClientArgs @('--json', 'list', '--team', $Team, '--label', 'needs owner')
         if ($script:Failed) { $script:Failed } else {
             try {
                 $issues = @(($lines -join "`n") | ConvertFrom-Json -ErrorAction Stop)

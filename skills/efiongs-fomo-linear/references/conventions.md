@@ -112,7 +112,7 @@ project and milestone automatically.
 
 Use the client of `efiongs-fomo-linear` (its `SKILL.md` lists the commands), run from the
 project or worktree root. Below, `linear` stands for
-`python <efiongs-fomo-linear folder>/scripts/linear.py` (the skill's folder where the project installed it), `KEY` for the team key `AGENTS.md` names, and `LABEL` for the project label it names.
+`.fomo-bin/fomo linear` (the project's launcher, run from the project or worktree root), `KEY` for the team key `AGENTS.md` names, and `LABEL` for the project label it names.
 
 When `AGENTS.md` names a project label (a team may hold several projects' issues), every `list`
 and every `create` passes `--label LABEL`, and an issue carrying another project's label is not

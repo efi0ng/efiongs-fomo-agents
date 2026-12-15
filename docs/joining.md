@@ -17,7 +17,7 @@ A project adopts the model by placing the workflow package, nine skills and eigh
 * In Linear: the statuses Backlog, Todo, Refined, In Progress, In Review, Done and Canceled, and the labels `refining`, `needs owner` and `escaped` (and the project label, if any). `check-setup` tells you what is missing:
 
 ```
-python <efiongs-fomo-linear folder>/scripts/linear.py check-setup --team KEY [--label LABEL]
+.fomo-bin/fomo linear check-setup --team KEY [--label LABEL]
 ```
 
   It is read only: it checks that the login works, names what is missing and exits 1, and prints no secret.
