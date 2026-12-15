@@ -7,7 +7,7 @@ paths:
 ## What it is
 The command-line client every session uses to read and change plans in Linear: the suite's Go tool `linear`, run as `.fomo-bin/fomo linear` (source and tests in `efiongs-fomo`, `cmd/linear`). The package holds only its callers and the PI extension below.
 
-* `linear` (the suite's tool, pinned in `skills/efiongs-fomo-map/scripts/tools-manifest.json`): GraphQL over HTTPS. The login is an app login (`LINEAR_CLIENT_ID`, `LINEAR_CLIENT_SECRET`) or a personal key (`LINEAR_API_KEY`), found in the environment, then the files `SECRETS_FILES` names, then the file `SETTINGS_FILE` names, then `.env`. `owner` is the user `LINEAR_OWNER` names. `--json` goes before the command.
+* `linear` (the suite's tool, pinned in `skills/efiongs-fomo-map/scripts/tools-manifest.json`): GraphQL over HTTPS. The login is an app login (`LINEAR_CLIENT_ID`, `LINEAR_CLIENT_SECRET`) or a personal key (`LINEAR_API_KEY`), found in the environment, then the files `SECRETS_FILES` names, then the file `SETTINGS_FILE` names, then `.env`. `owner` is the user `LINEAR_OWNER` names. `--json` goes before the command. `LINEAR_API_URL` (environment only) points it at a test's own stand-in API; the package ships none.
 * `pi-extension/deny-paths.ts`: a PI extension that blocks the file tools on the paths a project lists; a backstop, not a wall.
 
 ## Runs on
