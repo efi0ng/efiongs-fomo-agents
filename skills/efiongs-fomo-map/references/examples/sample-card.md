@@ -53,7 +53,7 @@ None known.
 * **What matters most:** correct before fast; no statement is written twice.
 * **Invariants:**
   * Only the importer writes the ledger.
-  * The import queue retries failed imports only on user request (ABC-764).
-  * The daily consistency check may read but never write ledger rows (ABC-607).
+  * The import queue retries failed imports only on user request.
+  * The daily consistency check never writes ledger rows.
 * **Evidence a change needs:** show the retry and ledger protections still hold on a failed
   import and a red consistency check.

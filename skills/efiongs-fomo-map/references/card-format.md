@@ -74,34 +74,60 @@ card, whatever the switch.
 
 ## Invariant admission
 
-**What choice in a different future case would this local principle settle?** Name two plausible
-designs and the choice the rule settles. If it only describes today's implementation or a
-regression test's expected result, it does not earn an invariant. Such a line is a description:
-it is said once, in What it is or Gotchas, and not in the list as well. A rule names what the
-other design would cost: money, safety, privacy, kept data or something the owner was promised.
-A line that says how today's code gets there (an order of steps, a lock, a function, a value)
-is a description, even when a test pins it.
+Invariant lists fill up with descriptions of what the system does. Agents read every line of a
+card before changing the system, so a line that tells them nothing they need costs context on
+every read. A line leaves the list unless it survives all four questions below. Leaving is the
+normal outcome: most cards should end with very few lines, and none is a fine result.
 
-* Check the project's principles, relevant cards, code, comments and tests first. Keep the local
-  principle in its best home, once: the project's principles for a rule that reaches past this
-  subject, otherwise the card whose subject it is. Only a rule replaces a rule: a principle, the
-  project's instructions, or an invariant or Avoid line of another card. A line that describes
-  the behaviour, on a card or in a doc, comment or docstring, does not.
-  Never infer a new project-wide ruling from a local decision.
-* Require recorded evidence or an owner ruling for the principle as scoped. A test can prove
-  behaviour; it does not by itself establish a principle. Keep independent safety intent explicit
-  even where code or tests enforce it.
-* State the rule in force in one present-tense sentence of at most 25 words. Keep binding
-  conditions and exceptions; use a second sentence for an exception if needed. Name the
-  introducing issue where there is one. Keep the reasons and evidence in history or the session
-  log, not elsewhere on the card. Do not move rejected detail into Gotchas or Avoid.
+A line may hold more than one rule. Judge each rule in a line on its own merits, by the same four
+questions; an answer for one rule of a line is not an answer for another. For a rule a branch adds,
+the branch's own commits count as work already done.
+
+Ask all four of every rule, in this order. The first that applies decides.
+
+1. **Principle.** Is it one of the project's principles (its principles card) applied to this
+   subject? Check every principle; quote the principle's bold title. If so, the rule goes: the
+   principle says it.
+2. **Behaviour.** Does the line say what the system does today, and nothing more: an order of
+   steps, what a function or page does, which value or file is used, what happens in a case? Point
+   to where the code or a test shows it (path, and the function or test). Only code or a test
+   counts here: a doc or a comment does not. It does not matter whether anything would fail if it
+   changed. If so, the rule goes: the code says it.
+3. **Recorded.** Is the rule stated on another system card, a file under the map folder other
+   than this card? Name the card and quote the sentence that states it. Nothing else counts as a
+   record: not another part of this card, not the project's instructions, not a doc outside the
+   map folder, not a comment. If so, the rule goes: that card says it.
+4. **Risk.** For a rule the first three leave, estimate the risk of removing it. List each
+   principle on the principles card that an agent changing this subject without the rule could
+   break, by its bold title, and give each a level with a few words of why:
+   * HIGH: a change let through by removing the rule, similar to work already done on this
+     subject, breaks the principle outright.
+   * MEDIUM: such a change works against the principle.
+   * LOW: such a change is unlikely, or only lightly touches the principle.
+
+   A change counts as likely only when it is similar to work already done: name that earlier
+   work (a commit from `git log --oneline -- <the subject's paths>`, or an entry under the card's
+   Removed or Gotchas) and say where the code it changed is now. Earlier work on code that has
+   since left this repository does not count. A change you can only imagine is unlikely, and LOW.
+   Harm that no principle on that card names does not count, whatever its size. Listing no
+   principle is a usual answer. If every level is LOW, or no principle is listed, the rule goes.
+
+Only a rule that none of the four removes stays. Write it as one sentence of at most 20 words
+that states the rule and its scope: no mechanism, no code names, no reasons, no dates, tags or
+issue keys. Keep binding conditions and exceptions. Keep the reasons and evidence in history, not
+on the card. Do not move rejected detail into Gotchas or Avoid.
+
+Separately, whatever the decision: if a line holds something an agent could not learn from this
+repository (an outside service's behaviour, a measured figure), it belongs under Gotchas. Use
+this rarely.
+
 * Put each rule in a direct sub-bullet of `* **Invariants:**` under `## Quality`. The extractor
   treats deeper bullets as separate rules and indented continuations as part of the preceding
   rule. Keep assessment text outside the list. With no rules, omit the list. If the enabled
   Quality section would otherwise be empty, put `Not assessed` or `None known` on its own
   unindented line below the heading.
-* A new or changed invariant reaches the default branch only after the owner sees it in a plan
-  report or pull request. No agent removes or loosens an invariant to get its own change through.
+* A new or changed invariant reaches the default branch only after the owner sees it in the pull
+  request. No agent removes or loosens an invariant to get its own change through.
 
 Fictional import queue, before: “After a failed import, the queue retries only on user request
 because an automatic retry could repeat a ledger write.”
@@ -134,7 +160,7 @@ card for a service with paths, a workflow, gotchas and invariants, written for a
 * Keep only what the code cannot tell: what each part is for, what not to do, traps that span
   files or show only at run time, and the invariants.
 * One rule per bullet. Outside the invariant list, nest bullets where they help a person read.
-* Issue numbers only, where something was introduced. No dates, no "owner"/"agent" tags, no
+* Issue numbers only, where something was introduced (never on an invariant). No dates, no "owner"/"agent" tags, no
   evidence (run ids, timings, counts), no history, no deliberation or trade-off notes, no test file
   names: git history and the issues keep them.
 * `[off-repo]` after a claim (before its full stop) means the map audit could not check it against
@@ -142,13 +168,13 @@ card for a service with paths, a workflow, gotchas and invariants, written for a
   adds or removes it. It is not a link.
 * Outside principles and invariants, use a short reason only where an agent would otherwise
   misapply the rule. For principles and invariants, state the rule and its scope without a reason.
-* Before keeping a line, ask whether it is already said by the code itself, a comment or docstring
+* Before keeping a line (an invariant: see [Invariant admission](#invariant-admission) alone), ask whether it is already said by the code itself, a comment or docstring
   in it, a skill or agent text, the project's instructions or a card that fits it better (a sibling
   whose subject it is, or a general card such as principles or interface). If so, drop the line or
   link there. If this card is its best home, keep it here and make the other card link to it.
-  A prohibition or safety rule stays on the card unless it is written out elsewhere (for an
-  invariant: as a rule, see "Invariant admission"): code that
-  merely behaves that way is not enough.
+  A prohibition or safety rule stays on the card unless it is written out elsewhere: code that
+  merely behaves that way is not enough. An invariant is not judged here: a comment, agent text
+  or the project's instructions are no record for one.
 * Another subject's detail goes on its card (check it is there; add it there, short) and this card
   links to it. Link to an existing general design rule on the project's principles or interface card.
 * A fault or bug found while writing is not card text: say it in your report.
