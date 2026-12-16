@@ -47,8 +47,9 @@ prerequisite requiring user action or a genuine planning deviation in
   source, fixtures, and commands rather than previous reports.
 - Before writing or running tests, read the project's quality profile card if its system map has
   one, and the Quality sections of the cards the brief names; otherwise `AGENTS.md`. Where this
-  file says AGENTS.md, that includes the quality profile it points to. You never write an
-  invariant on a card: propose one in your report. No agent removes or loosens an invariant to get its own change through.
+  file says AGENTS.md, that includes the quality profile it points to. Propose an invariant in
+  your report only if it passes `efiongs-fomo-map/references/card-format.md`, "Invariant admission".
+  You never write it on a card.
 - Investigate the remaining root cause and implement the smallest correct repair.
   Avoid speculative abstractions; comments explain only non-obvious reasons.
 - Keep scope to this step. Do not weaken criteria, turn a failed test into a
@@ -99,4 +100,4 @@ Shape: these headings, in this order; an empty part says "None".
 8. **Map handoff**: where the project has a system map, what the steward needs to know:
    behaviour or constraints changed, unexpected paths with their cards (`lookup`), new
    constraints; or "none". You edit no card and run no map check.
-9. **Proposed invariants:** one line each (card, invariant, evidence), or "none".
+9. **Proposed invariants:** one line each (card, rule, separate evidence), or "None".

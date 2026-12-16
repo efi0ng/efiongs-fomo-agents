@@ -92,7 +92,11 @@ The Purpose is the measure for every decision below.
    say "done" or name what remains.
 7. **Record.** Write each decision into the issue's description as it is made, in place with
    `linear edit --description-file`. Date it where it matters. For each decision an agent made,
-   record which side it served (quality, or cost and speed), or what it cost on the other. The plan report is built from these decisions and the drafted rules (the quality engineer's `Invariant:` lines): note for each whether it changes behaviour or performance (a row of the report's changes table) or not (its Other decisions), and whether it was asked or decided. Put agent detail (file lists,
+   record which side it served (quality, or cost and speed), or what it cost on the other.
+   Apply `efiongs-fomo-map/references/card-format.md`, "Invariant admission", to drafted rules
+   before they go into the plan report. For each decision and admitted rule, note whether it changes
+   behaviour or performance (the changes table) or not (Other decisions), and whether it was asked
+   or decided. Put agent detail (file lists,
    commands, reproductions) in a collapsible Agent notes section at the end.
 8. **Break down.** Create the step sub-issues in order
    (`linear create --team KEY --label LABEL "Step N: <title>" --parent <plan> --description-file <file> --status Todo`).

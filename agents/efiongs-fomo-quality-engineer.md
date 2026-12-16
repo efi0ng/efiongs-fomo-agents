@@ -21,8 +21,8 @@ The prompt names one mode.
 
 - **Requirements review**: the kernel's requirements review, on the clarified requirements the
   prompt gives. A `Change:` item may propose a new or changed invariant for a card's Quality
-  section; the owner sees it in the plan report. No agent removes or loosens an invariant to
-  get its own change through.
+  section only if it passes `efiongs-fomo-map/references/card-format.md`, "Invariant admission".
+  The owner sees it in the plan report.
 - **Evidence plan**: one evidence plan per drafted step that changes code, in the kernel's
   format, from the drafted steps and the project's instructions. Propose `Must catch:` claims
   only where a wrong answer would be costly.
@@ -59,7 +59,7 @@ Shape: nothing before the items; an empty part says "None".
    sentence, then these lines. One item holds one question or one change: two changes are two items.
    - `Evidence:` one line of references only, separated by semicolons: path and line, decision number,
      command and result;
-   - `Invariant:` only when proposed: `<card>: <text>`, the text one sentence of 25 words or fewer (`card-format.md`).
+   - `Invariant:` only when proposed: `<card>: <rule>`, worded as "Invariant admission" specifies.
 2. `Not checked:` one line for the whole review, or "Not checked: none".
 
 ### Evidence plan (examples: `evidence-plan.md` for one step, `evidence-plan-two-steps.md` for a plan with several)

@@ -4,8 +4,10 @@ Closing commit `6490c5fe` on `wip/abc-805-bank-test-fixtures`, on top of `bffc96
 
 ## Not settled
 
-* `docs/map/import-queue.md`: not edited. Nothing in the diff is under its `paths`. The line on the dry-run no-write test (`test_dry_run.py`) is not added.
-* The step 2 handoff, the import files and the fake's `last_cursor`: only one import sentence went on `test-writing`. The cards that "may want a line" (test-suite, import-queue, import-verdict) got none.
+* `docs/map/import-queue.md`: not edited. The proposed dry-run test entry only names a regression
+  check. It settles no design choice. The queue's existing safety rules still apply.
+* `docs/map/import-verdict.md`: not edited. Using a real database in one test does not change
+  what counts as an import.
 * The checker had no `lookup` command at this version. I used the orchestrator's lookup result.
 
 ## Checks
@@ -18,8 +20,8 @@ Closing commit `6490c5fe` on `wip/abc-805-bank-test-fixtures`, on top of `bffc96
 * `docs/map/test-writing.md`:
   * Gotcha: the dry-run tests request `real_clock` and pass its settings without `TZ`.
   * Gotcha: tests that measure the queue's size read it through `queue_probe`; "imported" is proved on the real database in one import test.
-  * Quality: an unscripted `FakeBank` call fails. The bank for a test is hermetic.
-* `docs/map/static-checks.md`: Quality invariant: the `real-bank-tests` baseline only falls, and only the owner raises a count (owner, 2026-12-05, ABC-805).
+* `docs/map/static-checks.md`: Quality invariant: The owner alone may raise the limit on tests
+  that call the real bank (ABC-805).
 * `docs/map/import-scope.md`:
   * The environment invariant includes `TZ` and `LC_ALL`.
   * Gotcha: the scope's file reads are NUL-delimited (`-z`). A pairing failure ends in a full scope.

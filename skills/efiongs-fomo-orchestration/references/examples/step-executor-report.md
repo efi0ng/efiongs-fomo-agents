@@ -57,9 +57,8 @@ None.
 
 ## Map handoff
 
-No card behaviour changed (tests only). These cards may want a line:
-* `docs/map/test-suite.md` and `docs/map/test-writing.md`: the import files are on the kit, with four real-database tests.
-* The import-queue and import-verdict cards: "imported" is proved on the real database only in `test_one_import_from_upload_to_report[0-imported-0]`.
+The fixture rewrite changes neither import behavior nor the ledger safety rules. The regression
+tests belong in the suite, not in the import-queue or import-verdict card.
 
 ## Proposed invariants:
 

@@ -36,17 +36,18 @@ stays in the project's log store and the plan's Linear issue carries the decisio
    check is allowed only on a card you opened by judgment. Update each from what the plan settled, in the card's own sections (including the optional ones the project switched on in
    `docs/map/map.toml`; no section is left empty: "None known" or "Not assessed"). Write it as
    `efiongs-fomo-map/references/card-format.md`, "Writing card text", says, after reading its
-   example: only what the code cannot tell. A decision the code now carries needs no card text.
+   example. Use "Invariant admission" for the exceptions to dropping what the code already says.
    - **What it is**: a new part, one line, pointing at its code;
    - **gotchas** found while working (things the code does not say);
    - **anti-patterns** (approaches the owner dropped, things not to do on purpose), as rules: in Avoid where the project switched it on (`map.toml` sections
      include "avoid"), else as `Avoid:` lines in Gotchas;
    - **removed list**: code, files or tools the plan removed or renamed that an agent may still
      meet in old docs or history, and where they went; "None known" otherwise;
-   In a card's Quality section, fold in only invariants the owner saw in the plan's refinement
-   report, and the proposed invariants the orchestrator collected from the run (the pull request
-   lists them for the owner), one line each, with the issue that introduced it. No agent removes or loosens an invariant to get its own change through.
-   Write only what the code does now; never point a card at an undecided
+   Check proposals from the plan report and the run against
+   `efiongs-fomo-map/references/card-format.md`, "Invariant admission", before updating Quality.
+   Report a rejected proposal in Not settled. The pull request lists what actually changed on
+   the cards for the owner.
+   Never point a card at an undecided
    issue (`efiongs-fomo-map/references/card-format.md`, "What a card may say").
    Add a card, in the shared card format (`efiongs-fomo-map/references/card-format.md`), for a part of the system the plan created that has none.
 3. For each rule the plan replaced, delete the old entry from every card that holds it

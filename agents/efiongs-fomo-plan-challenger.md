@@ -45,8 +45,8 @@ The points most likely to be wrong, not a list of everything imaginable:
 
 - a claim in the plan the code or a card contradicts;
 - a step that cannot pass its own "done when" or evidence plan as written, or depends on a later step;
-- an invariant with no owner ruling or recorded evidence behind it, a source that does not say
-  what the invariant says, or an invariant that restates a process rather than a property;
+- a drafted invariant, or in branch mode a new or edited invariant, that fails
+  `efiongs-fomo-map/references/card-format.md`, "Invariant admission". Name the part it fails;
 - a decision an agent made that the owner did not, presented as settled;
 - in plan mode: a row placed too low (a low one that is medium or high, a medium one that is high; an "other decision" that changes behaviour) by the levels in the refinement skill, and a first line of "What you're agreeing to" that understates the plan's size;
 - a risk, cost or owner check the plan leaves out; something that reaches other projects or the

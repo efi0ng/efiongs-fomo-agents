@@ -59,18 +59,11 @@ Avoid needs `map-check` 1.3.0 or later (suite v0.20261202.0): an older `map-chec
 fails the card with the wrong-sections message.
 
 * **Avoid**: what not to do here on purpose, one bullet each, worded as a rule an agent can
-  apply, with a short reason only where it would otherwise be misapplied. Where a project has not
-  switched Avoid on, such a rule goes in Gotchas as a line starting `Avoid:`.
+  apply. The short-reason rule under [Writing card text](#writing-card-text) applies here too.
+  Where a project has not switched Avoid on, such a rule goes in Gotchas as a line starting `Avoid:`.
 * **Quality**: what matters most about the subject, its invariants, the kinds of evidence a change
-  to it needs, and what only the owner can check. Invariants are what must keep holding as the
-  code changes: everything else on a card describes the system as it is and changes with it. Each
-  is one line a person can check, with the issue that introduced it where there is one. Its
-  wording is one sentence that states the rule in force, in the present tense, 25 words or fewer;
-  a second sentence only for the one exception. The reason and the history are not in it: the
-  card's other lines and git hold them. Never test
-  file names, run ids or measurements. A new or changed invariant reaches the default branch only
-  after the owner has seen it, in a plan report or the pull request. No agent removes or
-  loosens an invariant to get its own change through. The **What matters most** line ranks the quality
+  to it needs, and what only the owner can check. Use [Invariant admission](#invariant-admission).
+  The **What matters most** line ranks the quality
   profile's attributes for this subject: it is never dropped or reworded to say less, and a card split from one
   that has it carries the part that applies.
 
@@ -78,6 +71,43 @@ Two values stand for "nothing written": "Not assessed" (nobody has looked) and "
 (someone looked and found nothing special). Blank lines and HTML comments count as empty; any
 other line, a `###` sub-heading included, is content. `check` reports an empty section on any
 card, whatever the switch.
+
+## Invariant admission
+
+**What choice in a different future case would this local principle settle?** Name two plausible
+designs and the choice the rule settles. If it only describes today's implementation or a
+regression test's expected result, it does not earn an invariant.
+
+* Check the project's principles, relevant cards, code, comments and tests first. Keep the local
+  principle in its best home, once. Never infer a new project-wide ruling from a local decision.
+* Require recorded evidence or an owner ruling for the principle as scoped. A test can prove
+  behaviour; it does not by itself establish a principle. Keep independent safety intent explicit
+  even where code or tests enforce it.
+* State the rule in force in one present-tense sentence of at most 25 words. Keep binding
+  conditions and exceptions; use a second sentence for an exception if needed. Name the
+  introducing issue where there is one. Keep the reasons and evidence in history or the session
+  log, not elsewhere on the card. Do not move rejected detail into Gotchas or Avoid.
+* Put each rule in a direct sub-bullet of `* **Invariants:**` under `## Quality`. The extractor
+  treats deeper bullets as separate rules and indented continuations as part of the preceding
+  rule. Keep assessment text outside the list. With no rules, omit the list. If the enabled
+  Quality section would otherwise be empty, put `Not assessed` or `None known` on its own
+  unindented line below the heading.
+* A new or changed invariant reaches the default branch only after the owner sees it in a plan
+  report or pull request. No agent removes or loosens an invariant to get its own change through.
+
+Fictional import queue, before: “After a failed import, the queue retries only on user request
+because an automatic retry could repeat a ledger write.”
+
+After: “The import queue retries failed imports only on user request.” The condition “failed”
+still distinguishes failures from holds. The rule bars automatic retries on failure even
+if polling is replaced by worker notifications. The reason stays in the decision record.
+
+Fictional unassessed Quality section, with no invariant to extract:
+
+```markdown
+## Quality
+Not assessed
+```
 
 ## Writing card text
 
@@ -89,14 +119,15 @@ card for a service with paths, a workflow, gotchas and invariants, written for a
   when it needs more; text that repeats the code goes stale first.
 * Keep only what the code cannot tell: what each part is for, what not to do, traps that span
   files or show only at run time, and the invariants.
-* One rule per bullet; nested bullets where they help a person read.
+* One rule per bullet. Outside the invariant list, nest bullets where they help a person read.
 * Issue numbers only, where something was introduced. No dates, no "owner"/"agent" tags, no
   evidence (run ids, timings, counts), no history, no deliberation or trade-off notes, no test file
   names: git history and the issues keep them.
 * `[off-repo]` after a claim (before its full stop) means the map audit could not check it against
   the repository (live setting, measured number, fetched binary's behaviour). Only the map audit
   adds or removes it. It is not a link.
-* A reason only as a short clause, and only where an agent would otherwise misapply the rule.
+* Outside principles and invariants, use a short reason only where an agent would otherwise
+  misapply the rule. For principles and invariants, state the rule and its scope without a reason.
 * Before keeping a line, ask whether it is already said by the code itself, a comment or docstring
   in it, a skill or agent text, the project's instructions or a card that fits it better (a sibling
   whose subject it is, or a general card such as principles or interface). If so, drop the line or
@@ -104,13 +135,13 @@ card for a service with paths, a workflow, gotchas and invariants, written for a
   A prohibition or safety rule stays on the card unless it is written out elsewhere: code that
   merely behaves that way is not enough.
 * Another subject's detail goes on its card (check it is there; add it there, short) and this card
-  links to it. A general design rule goes on the project's principles or interface card.
+  links to it. Link to an existing general design rule on the project's principles or interface card.
 * A fault or bug found while writing is not card text: say it in your report.
 * A replaced rule is rewritten in place; the old text goes (git history keeps it).
 
 ## What a card may say
 
-A card says what the code does now. An undecided
+A card describes today's system and records rules in force. An undecided
 question lives only in its issue: the issue may point to the card, the card never points to the
 issue. The branch that acts on a decision updates the card; when the answer is "no change", the card
 is already right. A recorded fact that names an issue (a follow-up field in a file, evidence) is not

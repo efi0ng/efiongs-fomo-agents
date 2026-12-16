@@ -60,8 +60,8 @@ order, each section with its count in the heading (except the first), the number
    decided row whose decision is assumed also has `assumed` and the quiet tint. A row that becomes
    a standing rule also has the pill `new` or `changed` and the tag `rule` with the left text, and the card's
    name small under it (the name only: no source, ruling, date or test name). One change that makes two rules is one row: the right lists both wordings, each with its pill, card and `Was:`, and the left has no pill or card name. Right, in smaller, duller text:
-   for a rule, its wording once (the brief form in `card-format.md`: one sentence, 25 words or
-   fewer) and, for a changed one, `Was:` the old wording; for a decided row, one short line
+   for a rule, its wording once (see `efiongs-fomo-map/references/card-format.md`, "Invariant admission")
+   and, for a changed one, `Was:` the old wording; for a decided row, one short line
    `Decided:` with the reason in a few words (what it trades or serves), never a file, function,
    test or commit (they stay in the plan's own text). Nothing else; an asked row with no rule has
    an empty right cell. Below 600 px a row stacks, left then right. In the data file it is a

@@ -61,7 +61,8 @@ push-back point, any behaviour change that list leaves out.
    plan text, slug, the map facts from `AGENTS.md` (where the map is, any
    checks of the project's own), every **Map handoff** (steps, remediations, small fixes) and the
    executor reports' `Proposed invariants:` lines and, when in, the review's outcomes. The
-   steward alone updates the cards. A card never points at an undecided issue (`efiongs-fomo-map/references/card-format.md`,
+   steward applies `efiongs-fomo-map/references/card-format.md`, "Invariant admission", and
+   alone updates the cards. A card never points at an undecided issue (`efiongs-fomo-map/references/card-format.md`,
    "What a card may say"). Put the log's closing entry in your own summary and the plan's
    comment, the shipping record, not a file.
    Shipping record (a comment on the plan). Reader uses (the owner; a later session that needs
@@ -94,7 +95,8 @@ push-back point, any behaviour change that list leaves out.
    review), as a plain line. Then, only when true, one plain line each: `You decide: <the decision>`
    (a decision beyond approving: a spend, a choice between options, a product change) and
    `Still red: <what>` (a red check or a confirmed bug not fixed). With neither there is no such
-   line; never "Approve, or say what to change". Then, each heading with its count:
+   line; never "Approve, or say what to change". Then the sections below, with their counts
+   except on the invariant heading in Markdown:
    - What's new: not a description of the change. The first item is the change that was asked
      for, in one line: what the owner now has. Each further item is one behaviour that could
      catch the owner out or changes a fundamental part of how the system works: what happens,
@@ -108,10 +110,10 @@ push-back point, any behaviour change that list leaves out.
      places or variants, any history but that "before", a step's issue key or a reason. No card names. "None" is
      valid and is written. What belongs to another section stays there once: what the owner must
      do goes in "Cost and your checks" only.
-   - Invariants, as on the cards: each card invariant the branch adds or changes, quoted exactly as
-     written on the card (the card's name, then the text; wrapped lines are fine),
-     whatever the "What's new" item says in plain words; `None` when there is none. A final
-     `plan submit` refuses the description if one is missing, so the check reads this section only.
+   - `## Invariants, as on the cards`: use this exact Markdown heading, without a count. Quote
+     each invariant the branch actually adds or edits on a card, verbatim (the card's name, then
+     the text; wrapped lines are fine). Do not quote rejected proposals or unchanged rules.
+     With no additions or edits, write `None`. Final `plan submit` checks this section for quotes.
    - Assumed decisions: each with its effect.
    - Cost and your checks: the owner's checks and the preview; the screenshots, by name, when
      there are any. No spend line: the Landed comment gives the total. Only what the owner still has to do: a check, approval or setup job already done is not listed or recounted. With nothing left, `Your checks: None further.` (and `Your setup: None further.` where that line exists); with nothing ever needed, `None`.
