@@ -36,4 +36,5 @@ Every pull request that changes the package; sessions write change files and nev
 None known.
 
 ## Quality
-Not assessed.
+* **Invariants:**
+  * Every `release` command refuses and writes nothing without a readable `release.toml` of a known kind (FOMO-110).
