@@ -77,7 +77,10 @@ card, whatever the switch.
 **What choice in a different future case would this local principle settle?** Name two plausible
 designs and the choice the rule settles. If it only describes today's implementation or a
 regression test's expected result, it does not earn an invariant. Such a line is a description:
-it is said once, in What it is or Gotchas, and not in the list as well.
+it is said once, in What it is or Gotchas, and not in the list as well. A rule names what the
+other design would cost: money, safety, privacy, kept data or something the owner was promised.
+A line that says how today's code gets there (an order of steps, a lock, a function, a value)
+is a description, even when a test pins it.
 
 * Check the project's principles, relevant cards, code, comments and tests first. Keep the local
   principle in its best home, once: the project's principles for a rule that reaches past this
