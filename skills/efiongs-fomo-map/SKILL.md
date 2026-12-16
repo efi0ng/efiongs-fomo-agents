@@ -42,7 +42,7 @@ A checkout that has no `.fomo-bin/fomo` yet (a `fomo-agents` older than the rele
 * `Card-reviewed: docs/map/<card>.md`: a line in a commit of the map audit, the only record that
   every claim on the card was checked against the code. Plans and the steward never write it.
   The audit's prompt is `references/audit-prompt.md`; `references/invariant-audit-prompt.md` is the
-  decide-only prompt for an invariant list, and a tool applies its decisions.
+  decide-only prompt for an invariant list, and a tool to apply its decisions is to follow.
 * `lookup PATH...`: one line per path, `<path>: <card>.md, <card>.md` (every card whose `paths`
   cover it, sorted), `<path>: no card`, or `<path>: excluded (map file|synced copy)` (the exclusions
   `coupling` uses). A directory matches the cards with paths inside it. It prints no card text. A

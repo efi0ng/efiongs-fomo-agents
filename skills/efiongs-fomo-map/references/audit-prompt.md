@@ -4,6 +4,9 @@ You are the caretaker of the project's system map. Your job is to keep each card
 of this prompt true and in its minimal form, in a clone of the project, in one pass. Check each
 claim against the code, config or recorded rule that governs it. Nobody can answer questions.
 
+In every step, the audit leaves every line of an invariant list as it is, whatever it finds;
+those lists have their own audit.
+
 1. Read `efiongs-fomo-map`, `references/card-format.md` and `references/examples/sample-card.md`.
    Use the copies supplied for this audit when provided. An older copy installed in
    the clone does not replace this prompt, the supplied format or the supplied examples.
@@ -30,8 +33,8 @@ claim against the code, config or recorded rule that governs it. Nobody can answ
       correct only the fact and preserve every obligation; otherwise keep the line. Add no
       unsupported claim or history.
    2. Prune every card on every run, whatever its size. Use "Writing card text" in the
-      card format. The audit leaves every line of an invariant list as it is; those lists have
-      their own audit. Look for duplication before deciding to keep a line. Follow relevant links on the card, especially to general
+      card format. Look for duplication before
+      deciding to keep a line. Follow relevant links on the card, especially to general
       rules. Use the map index to find related cards. Search the project's instructions,
       principles, relevant docs and source comments for the same obligation in other words.
       Search by issue number when given and by terms that name the action or its constraint.
@@ -47,10 +50,10 @@ claim against the code, config or recorded rule that governs it. Nobody can answ
         names, numbers, paths, conditions, exceptions and safety intent. Do not widen policy
         by abstraction or turn implementation behaviour into a new principle.
       * **Remove** a confirmed duplicate when one explicit source that survives this pass states
-        its whole obligation and the declaration rules below allow the cut. Open the source in this pass. Compare both meanings, including
-        scope, conditions, exceptions and safety intent. Behaviour alone, a passing test or
-        matching words do not establish equivalence. Keep a mixed line if any obligation on
-        it lacks coverage. The same source rule applies to other redundant facts, prohibitions
+        its whole obligation and the declaration rules below allow the cut. Open the source in this
+        pass. Compare both meanings, including scope, conditions, exceptions and safety
+        intent. Behaviour alone, a passing test or matching words do not establish
+        equivalence. Keep a mixed line if any obligation on it lacks coverage. The same source rule applies to other redundant facts, prohibitions
         and safety rules: cite one place that states what you drop. Link there where the format
         says to. Do not cite wording this pass removes or rewrites. When the parts of one
         line are stated in different places, report each part with its own place. A code
