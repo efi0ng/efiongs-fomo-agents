@@ -33,9 +33,8 @@ those lists have their own audit.
       correct only the fact and preserve every obligation; otherwise keep the line. Add no
       unsupported claim or history.
    2. Prune every card on every run, whatever its size. Use "Writing card text" in the
-      card format. Look for duplication before
-      deciding to keep a line. Follow relevant links on the card, especially to general
-      rules. Use the map index to find related cards. Search the project's instructions,
+      card format. Look for duplication before deciding to keep a line. Follow relevant
+      links on the card, especially to general rules. Use the map index to find related cards. Search the project's instructions,
       principles, relevant docs and source comments for the same obligation in other words.
       Search by issue number when given and by terms that name the action or its constraint.
       Open the strongest matches. Record what you compared in the scratch checklist.
