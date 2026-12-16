@@ -28,9 +28,9 @@ Closing commit `6490c5fe` on `wip/abc-805-bank-test-fixtures`, on top of `bffc96
 
 ## Rules considered
 
-* `docs/map/static-checks.md`, "Only the owner raises the limit on tests that call the real bank": kept. Principle: none says it. Behaviour: no, no code or test decides who raises it. Recorded: no other card says it. Risk: **Spend only where it is chosen** HIGH; an agent raised the limit in `a1b2c3d4 Raise the real-bank test limit`, and the limit is now in `tests/limits.toml`.
+* `docs/map/static-checks.md`, "Only the owner raises the limit on tests that call the real bank": kept. Principle: none says it. Behaviour: no, no code or test decides who raises it. Recorded: no other card says it. Risk: **Spend only where it is chosen** HIGH; an agent raised the limit in `e5f6a7b8 Raise the real-bank test limit`, and the limit is now in `tests/limits.toml`.
 * `docs/map/import-scope.md`, "The scope's environment includes `TZ` and `LC_ALL`": dropped. Behaviour: `run_scope` in `src/tally/scope.py` sets both.
-* `docs/map/import-queue.md`, "The queue retries failed imports only on user request": dropped. Recorded: `docs/map/retry-policy.md`, "Failed imports retry only on a user request."
+* `docs/map/export-batch.md`, "A batch exports at most 50 files": dropped. Recorded: `docs/map/export-limits.md`, "One export batch holds at most 50 files."
 * `docs/map/import-queue.md`, "A dry-run test checks the queue without writing": dropped. Behaviour: `test_dry_run` in `tests/test_queue.py`.
 
 ## Entries deleted
