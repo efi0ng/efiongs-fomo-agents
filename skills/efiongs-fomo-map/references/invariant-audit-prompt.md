@@ -17,16 +17,13 @@ Ask all four of every rule, in this order. The first that applies decides.
 
 1. PRINCIPLE. Is it one of the project's principles applied to this subject? Check this on every
    line, against every principle. The principles are on the card `docs/map/principles.md`. Quote the
-   principle's bold title, then the words of it that state this rule. A principle that is only
-   related to the rule, or that the rule merely serves, does not cover it.
+   principle's bold title.
    -> COVERED: it goes; the principle says it.
 2. BEHAVIOUR. Does the line say what the system does today, and nothing more? An order of steps,
    what a function or page does, which value or file is used, what happens in a case. Point to where
    the code or a test shows it (path, and the function or test). Open the function or test and
-   check that it does what the rule says before naming it. Only code or a test counts here: a doc
-   or a comment does not. The code or test must show the whole rule, every case and condition it states: if it shows
-   only part, this question does not apply. It does not matter whether anything would fail if it
-   changed.
+   check that it does what the rule says before naming it. Only code or a test counts here: a
+   doc or a comment does not. It does not matter whether anything would fail if it changed.
    -> BEHAVIOUR: it goes; the code says it.
 3. RECORDED. Is the rule stated on another system card: a file under `docs/map/` other than the card
    named under `## Cards`? Name the card and quote the sentence that states it. Nothing else counts as
@@ -45,19 +42,15 @@ Ask all four of every rule, in this order. The first that applies decides.
 
    A change counts as likely only when it is similar to work already done: name that earlier work (a
    commit from `git log --oneline -- <the subject's paths>`, or an entry under the card's Removed or
-   Gotchas), and say where the code it changed is now. The work named must be a change to this
-   subject of the kind the rule forbids or requires, and the code it changed must still be in this
-   repository and hold the subject; otherwise it does not count. Earlier work that broke the rule,
-   or a fix that restored it, shows such a change is likely, not unlikely. If what you name shows the rule in
-   code or a test, go back: question 2 applies. A change you can only
+   Gotchas), and say where the code it changed is now. Earlier work on code that has since left this
+   repository does not count: a similar change can no longer be made here. A change you can only
    imagine is unlikely, and LOW.
 
    Harm that no principle on that card names does not count, whatever its size. Listing no principle
    is a usual answer. If every level is LOW, or no principle is listed, the line goes.
    -> NO-IMPACT: it goes.
 
-Only a line that none of the four removes stays. KEEP is rare: before giving it, answer
-questions 2 and 3 again for this rule alone.
+Only a line that none of the four removes stays:
    -> KEEP. Give it as one sentence of at most 20 words that states the rule and its scope: no
    mechanism, no code names, no reasons, no dates or tags. Its `risk` field shows the MEDIUM or HIGH
    level that keeps it.
@@ -73,7 +66,7 @@ holds several rules (2a, 2b). Write nothing before the first block or after the 
 N. <first eight words of the rule>...
 decision: COVERED | BEHAVIOUR | RECORDED | NO-IMPACT | KEEP
 risk: <for NO-IMPACT and KEEP: each principle's title, its level, the earlier work named for MEDIUM or HIGH, and why; or "none"; else "-">
-because: <the principle's title, then its words that state the rule; or the path and function or test; or the other card and the quoted sentence; for NO-IMPACT and KEEP "see risk">
+because: <the principle's title; or the path and function or test; or the other card and the quoted sentence; for NO-IMPACT and KEEP "see risk">
 text: <for KEEP the one sentence; else "-">
 move: <what belongs under Gotchas; or "-">
 ```
