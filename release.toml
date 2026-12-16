@@ -1,0 +1,5 @@
+# The rule of the suite's `release` tool (`fomo release check|prepare`) for this package: one version for the whole
+# package, and a change file `changes/<name>.md` is asked for when a changed file is under `paths` (a trailing `/`
+# is a folder, any other entry one file). Without a readable file the tool refuses and writes nothing.
+kind = "package"
+paths = ["skills/", "agents/", "docs/templates/", "package.json"]

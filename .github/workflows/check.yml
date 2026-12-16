@@ -21,24 +21,41 @@ jobs:
       - name: Install gitleaks
         run: sh .github/scripts/install-gitleaks.sh
 
-      - name: Package tests
+      - uses: actions/setup-go@924ae3a1cded613372ab5595356fb5720e22ba16 # v6.5.0
+        with:
+          go-version-file: go.mod
+          cache: true
+
+      # The `fomo` of the suite this pull request's pin names (checked against that release's manifest.json).
+      - name: Get the pinned fomo
+        run: sh .github/scripts/setup-fomo.sh .
+
+      # -v: the log shows the first-download tests ran and were not skipped.
+      - name: Package tests (Go)
+        run: go test -v ./...
+
+      - name: Package check
+        run: fomo fomo-agents check-package
+
+      # tests/map stays Python until VRL-216 removes it.
+      - name: Python tests not yet ported
         run: |
           python3 -m venv "$RUNNER_TEMP/venv"
           "$RUNNER_TEMP/venv/bin/pip" install pytest
-          "$RUNNER_TEMP/venv/bin/python" -m pytest -q tests
+          "$RUNNER_TEMP/venv/bin/python" -m pytest -q tests/map
 
       # A pull request that changes the package needs a new changes/<name>.md.
       - name: Change file
         if: github.event_name == 'pull_request'
-        run: python3 .github/scripts/changecheck.py --base "origin/${{ github.base_ref }}"
+        run: fomo release check --base "origin/${{ github.base_ref }}"
 
       - name: Map check
-        run: python3 skills/efiongs-fomo-map/scripts/tools.py run map-check check
+        run: fomo map-check check
 
       # A change under a card's paths comes with its card or a Card-checked: line; needs the full history.
       - name: Map coupling
         if: github.event_name == 'pull_request'
-        run: python3 skills/efiongs-fomo-map/scripts/tools.py run map-check coupling --base "origin/${{ github.base_ref }}"
+        run: fomo map-check coupling --base "origin/${{ github.base_ref }}"
 
       - name: Hook and scan tests
         run: |

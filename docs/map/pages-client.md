@@ -1,35 +1,34 @@
 ---
 paths:
-  - skills/efiongs-fomo-pages/scripts
+  - skills/efiongs-fomo-pages
 ---
 # The pages client
 
 ## What it is
-`scripts/pages.py` publishes an HTML or Markdown page to a project's pages repository and prints its link; standard library and `git` only.
+The command that publishes an HTML or Markdown page to a project's pages repository and prints its link: the suite's Go tool `pages`, run as `.fomo-bin/fomo pages` (source, tests and behaviour in `efiongs-fomo`, `cmd/pages` and its `docs/map/pages.md`). The package holds only its caller, the pages skill.
 
-* `publish`, `remove` and `list` work on `<ISSUE>/<NAME>.html|.md`, under a folder named for the issue key's team.
-* Settings come from `efiongs-fomo-pages.toml` in the working folder or above it: `team`, `repository`, `base` and an optional `credential_helper`.
-* Exit codes: 1 a bad request, 3 nothing published or changed.
+* `pages` (the suite's tool, pinned in `skills/efiongs-fomo-map/scripts/tools-manifest.json`): `publish FILE --to ISSUE/NAME`, `remove`, `list`.
+* The project supplies `efiongs-fomo-pages.toml` in its working folder or above it (`team`, `repository`, `base`, optional `credential_helper`).
 
 ## Runs on
-Any machine with Python 3 and `git`.
+Windows x86-64, Linux x86-64 and macOS arm64, with no Python (the launcher downloads the tool). Elsewhere the launcher exits 2 and the session attaches the file.
 
 ## Used by
 The pages skill ([the skill](../../skills/efiongs-fomo-pages/SKILL.md)).
 
 ## Touches
-The project's pages repository, by a shallow clone and a push, retried when the push is refused.
+The project's pages repository, outside this package. [Map launcher](map-launcher.md) (the pin).
 
 ## Gotchas
-* No `GIT_*` variable passes to `git`, and the credential helper is the settings file's alone, so the PC's own login never pushes.
-* Output never carries a credential: addresses and tokens are scrubbed.
-* A name is refused if Windows could not hold it (device names, a trailing dot), on every system.
+* The skill names the command the pinned suite has: a release that changes the skill's command ships with the pin that carries it.
+* The tool no longer fills `{python}` in `credential_helper`: a project's helper that names it exits 3 until changed (FOMO-109).
 
 ## Avoid
-* A page name or settings value that leaves its folder.
+* A client behaviour copied here: the tool's own card holds it.
 
 ## Removed
-None known.
+The Python client script `skills/efiongs-fomo-pages/scripts/pages.py` and its tests (package 2.x; FOMO-109).
 
 ## Quality
-Not assessed.
+* **Invariants:**
+  * Any exit but 0 and 1 means not published; the session attaches the file to the issue (FOMO-109).
