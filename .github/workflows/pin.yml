@@ -57,6 +57,7 @@ jobs:
       # main's pinned `fomo`, the one automerge.yml judges the pull request with: the writer and the judge cannot
       # disagree. It is not the suite being pinned, so a suite with no `fomo` pins like any other.
       - name: Get main's fomo
+        id: fomo
         run: sh .github/scripts/setup-fomo.sh .
 
       - name: Pin the tools and write the change file
@@ -69,6 +70,11 @@ jobs:
           esac
           manifest=skills/efiongs-fomo-map/scripts/tools-manifest.json
           fomo pin --manifest "$manifest" --change-dir changes --message "$RUNNER_TEMP/message" "$TAG"
+          suite=$(jq -r .suite "$manifest")
+          if [ "$suite" != "$TAG" ]; then
+            echo "::error::the manifest names suite $suite, not $TAG"
+            exit 1
+          fi
           if git diff --quiet -- "$manifest"; then
             echo "The pin is already suite $TAG: nothing to do."
             echo "changed=false" >> "$GITHUB_OUTPUT"

@@ -17,7 +17,7 @@ A pull request that changes `skills/`, `agents/`, `docs/templates/` or `package.
 
 ## Tests
 
-`go test ./...` runs the package's own content tests (`tests/pkgtests`, a test-only module); `python -m pytest -q tests/map` runs the Python tests not yet ported. `fomo fomo-agents check-package` checks the agent headers, `package.json` and bundled paths. `sh tests/hooks/hooks_test.sh` and `sh tests/hooks/denylist_scan_test.sh` try the hooks and the denylist scan with made-up terms.
+To run the map check as `check` does, with the `fomo` of this checkout's own pin: `sh .github/scripts/setup-fomo.sh .`, then (with the `PATH` it prints) `fomo map-check check` and `fomo map-check coupling --base origin/main`. `go test ./...` runs the package's own content tests (`tests/pkgtests`, a test-only module); `python -m pytest -q tests/map` runs the Python tests not yet ported. `fomo fomo-agents check-package` checks the agent headers, `package.json` and bundled paths. `sh tests/hooks/hooks_test.sh` and `sh tests/hooks/denylist_scan_test.sh` try the hooks and the denylist scan with made-up terms.
 
 ## Agents
 

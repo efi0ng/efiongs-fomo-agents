@@ -36,7 +36,7 @@ Once the steps are done, `check` is green and the head is pushed with a draft pu
 
 ## Closing
 
-Lasting facts go on the cards in `docs/map/`. The map steward closes the plan on its branch; then `.fomo-bin/fomo map-check check` and `... coupling --base origin/main` pass, and a card a change leaves unedited is named in a `Card-checked: docs/map/<card>.md` line. No commit carries `Card-reviewed:`. The closing commit goes on the branch before the pull request is readied. After the merge, the worktree and the branch are removed from the clone, by whoever next works in the clone if the session has ended.
+Lasting facts go on the cards in `docs/map/`. The map steward closes the plan on its branch; then, with the branch's own pin (not the starting checkout's): run `sh .github/scripts/setup-fomo.sh .` (it fetches the `fomo` of this branch's own pin and prints the `PATH` to use), then `fomo map-check check` and `fomo map-check coupling --base origin/main` with that `PATH`, pass, and a card a change leaves unedited is named in a `Card-checked: docs/map/<card>.md` line. No commit carries `Card-reviewed:`. The closing commit goes on the branch before the pull request is readied. After the merge, the worktree and the branch are removed from the clone, by whoever next works in the clone if the session has ended.
 
 ## Landing
 

@@ -39,6 +39,7 @@ jobs:
 
       # main's pin, never the pull request's: the checkout above is main.
       - name: Get main's fomo
+        id: fomo
         run: sh .github/scripts/setup-fomo.sh .
 
       - name: Find the pin pull request
@@ -95,3 +96,18 @@ jobs:
           gh api -X PUT "repos/$GH_REPO/pulls/$PR/merge" -f sha="$SHA" -f merge_method=merge >/dev/null \
             || stop "the merge" "GitHub refused to merge #$PR at $SHA."
           echo "Merged #$PR at $SHA."
+
+      # A failure before the merge step has no stop() to report it. With no pull request number yet, the issue is the
+      # report and there is no comment on a pull request.
+      - name: Report a stop before the merge step
+        if: failure() && (steps.fomo.outcome == 'failure' || steps.find.outcome == 'failure')
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          OWNER: ${{ github.repository_owner }}
+          PR: ${{ steps.find.outputs.number }}
+          FAILED: ${{ steps.fomo.outcome == 'failure' && 'the fomo setup' || 'finding the pin pull request' }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          export TAG="${BRANCH#pin/suite-}"
+          STEP="$FAILED" REASON="the step failed; the run's log says why" sh .github/scripts/pin-stop.sh
