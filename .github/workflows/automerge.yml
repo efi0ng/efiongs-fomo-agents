@@ -2,10 +2,11 @@ name: Automerge
 
 # Merges a pure pin pull request without the owner. It runs main's code when Check completes, reads the pull
 # request only as data and never checks it out. It acts only on a pull request from a `pin/suite-*` branch of this
-# repository that the release App opened, with Check green on its current head commit and pincheck.py saying it is
-# pure. Any other pull request is left to the owner, untouched. The bypass skips the whole ruleset, so this
-# is where everything the ruleset would check is checked. The merge is made as the release App (GITHUB_TOKEN cannot
-# be a bypass actor), and its `sha` is the one commit that Check and pincheck judged.
+# repository that the release App opened, with Check green on its current head commit and `fomo pin check` saying it
+# is pure. The `fomo` is main's pinned one, the same that pin.yml writes the pin with. Any other pull request is left
+# to the owner, untouched. The bypass skips the whole ruleset, so this is where everything the ruleset would check is
+# checked. The merge is made as the release App (GITHUB_TOKEN cannot be a bypass actor), and its `sha` is the one
+# commit that Check and `fomo pin check` judged.
 
 on:
   workflow_run:
@@ -36,13 +37,18 @@ jobs:
         with:
           persist-credentials: false
 
+      # main's pin, never the pull request's: the checkout above is main.
+      - name: Get main's fomo
+        run: sh .github/scripts/setup-fomo.sh .
+
       - name: Find the pin pull request
         id: find
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -eu
-          bot=$(python3 -c 'import sys; sys.path.insert(0, ".github/scripts"); import pincheck; print(pincheck.RELEASE_BOT)')
+          bot=$(fomo pin release-bot)
+          [ -n "$bot" ] || { echo "::error::fomo pin release-bot printed no name"; exit 1; }
           number=$(gh api -X GET "repos/$GITHUB_REPOSITORY/pulls" -f state=open -f "head=$GITHUB_REPOSITORY_OWNER:$BRANCH" \
             | jq -r --arg bot "$bot" --arg sha "$SHA" --arg repo "$GITHUB_REPOSITORY" \
               '[.[] | select(.user.login == $bot and .head.sha == $sha and .head.repo.full_name == $repo)][0].number // empty')
@@ -83,7 +89,7 @@ jobs:
           }
           [ -n "$APP_TOKEN" ] || stop "the release App token" "The release App token could not be made, so #$PR is not merged."
           [ "$CONCLUSION" = success ] || stop "Check on the pull request" "Check ended $CONCLUSION on $SHA."
-          why=$(GITHUB_TOKEN="$READ_TOKEN" python3 .github/scripts/pincheck.py --repo "$GH_REPO" --pr "$PR" --sha "$SHA") \
+          why=$(GITHUB_TOKEN="$READ_TOKEN" fomo pin check --repo "$GH_REPO" --pr "$PR" --sha "$SHA") \
             || stop "the purity check" "$why"
           echo "$why"
           gh api -X PUT "repos/$GH_REPO/pulls/$PR/merge" -f sha="$SHA" -f merge_method=merge >/dev/null \

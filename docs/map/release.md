@@ -1,7 +1,6 @@
 ---
 paths:
-  - .github/scripts/changecheck.py
-  - .github/scripts/release.py
+  - release.toml
   - .github/workflows/release.yml
 ---
 # Release and change files
@@ -10,10 +9,11 @@ paths:
 How a merge to `main` becomes a package release, and how a pull request is made to ask for one.
 
 * A change file is `changes/<name>.md`: the first line `MAJOR`, `MINOR` or `PATCH`, then the notes for whoever installs the package (`CONTRIBUTING.md`).
-* `.github/scripts/changecheck.py --base REF`: run by `check` on pull requests; fails one that changes `skills/`, `agents/`, `docs/templates/` or `package.json` without adding a valid change file.
-* `.github/scripts/release.py prepare`: raises the highest `vX.Y.Z` by the largest bump among the change files, writes `CHANGELOG.md`, deletes the change files and writes the commit and tag messages; it refuses, writing nothing, on a bad first line, no notes or an existing tag.
+* `release.toml` at the root is the package's rule for the suite's `release` tool: `kind = "package"` and the `paths` a change file is asked for (`skills/`, `agents/`, `docs/templates/`, `package.json`; a trailing `/` is a folder). The tool refuses, writing nothing, without a readable one.
+* `fomo release check --base REF`: run by `check` on pull requests; fails one that changes a file under `paths` without adding a valid change file (`changecheck:` lines).
+* `fomo release prepare`: raises the highest `vX.Y.Z` by the largest bump among the change files, writes `CHANGELOG.md`, deletes the change files and writes the commit and tag messages; it refuses, writing nothing, on a bad first line, no notes or an existing tag. The tool is the suite's (`cmd/release`), used by both repositories.
 * A merged pure pin PR brings its own `changes/pin-suite-<suite>.md`, so it releases the package like any change ([map launcher](map-launcher.md) has the pin PR and the pure-pin rule).
-* `.github/workflows/release.yml`: on a push to `main` with change files, commits and tags as the release App after secret and denylist scans, in one atomic push. The tag is the release; there is no GitHub Release.
+* `.github/workflows/release.yml`: on a push to `main` with change files, runs main's pinned `fomo` (`setup-fomo.sh`), commits and tags as the release App after secret and denylist scans, in one atomic push. The tag is the release; there is no GitHub Release.
 
 ## Runs on
 GitHub Actions (`ubuntu-latest`).

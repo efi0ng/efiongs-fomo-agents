@@ -13,11 +13,11 @@ Changes go in through a pull request. It needs the `check` workflow green and on
 
 ## Change files
 
-A pull request that changes `skills/`, `agents/`, `docs/templates/` or `package.json` adds a file `changes/<name>.md`: the first line is `MAJOR`, `MINOR` or `PATCH`, then the notes for whoever installs the package. `check` runs `.github/scripts/changecheck.py` and refuses the pull request without one. Do not edit a version number or a changelog by hand: the release does.
+A pull request that changes `skills/`, `agents/`, `docs/templates/` or `package.json` adds a file `changes/<name>.md`: the first line is `MAJOR`, `MINOR` or `PATCH`, then the notes for whoever installs the package. `check` runs `fomo release check` (rule: `release.toml`) and refuses the pull request without one. Do not edit a version number or a changelog by hand: the release does.
 
 ## Tests
 
-`go test ./...` runs the package's own content tests (`tests/pkgtests`, a test-only module); `python -m pytest -q tests` runs the Python tests not yet ported. `sh tests/hooks/hooks_test.sh` and `sh tests/hooks/denylist_scan_test.sh` try the hooks and the denylist scan with made-up terms.
+`go test ./...` runs the package's own content tests (`tests/pkgtests`, a test-only module); `python -m pytest -q tests/map` runs the Python tests not yet ported. `fomo fomo-agents check-package` checks the agent headers, `package.json` and bundled paths. `sh tests/hooks/hooks_test.sh` and `sh tests/hooks/denylist_scan_test.sh` try the hooks and the denylist scan with made-up terms.
 
 ## Agents
 

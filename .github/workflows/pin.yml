@@ -2,8 +2,8 @@ name: Pin
 
 # Moves the tools pin to a suite release as a pull request from the release App. A suite release dispatches
 # `suite-released` with its tag; a hand run takes the tag too (a revert is a hand run with an older tag). The
-# pull request merges itself only if automerge.yml finds it pure (.github/scripts/pincheck.py); the pin's file and
-# commit text come from pincheck, so the two cannot drift. A failure opens the stop issue (pin-stop.sh).
+# pull request merges itself only if automerge.yml finds it pure (`fomo pin check`); the pin's file, change file and
+# commit text come from `fomo pin`, so the two cannot drift. A failure opens the stop issue (pin-stop.sh).
 
 on:
   repository_dispatch:
@@ -54,28 +54,13 @@ jobs:
           git config user.name "${SLUG}[bot]"
           git config user.email "${id}+${SLUG}[bot]@users.noreply.github.com"
 
-      # The suite's own `fomo`, checked against that release's manifest (the same steps as the first-download line in
-      # docs/joining.md). A suite from before the launcher existed has none: the pin then moves with tools.py.
-      - name: Get the fomo of the suite being pinned
-        id: fomo
-        run: |
-          set -eu
-          case "$TAG" in
-            v[0-9]*.[0-9]*) ;;
-            *) echo "::error::'$TAG' is not a suite tag"; exit 1 ;;
-          esac
-          status=0
-          sh .github/scripts/fetch-fomo.sh https://github.com/efi0ng/efiongs-fomo/releases "$TAG" linux-amd64 "$RUNNER_TEMP/fomo/bin/fomo" || status=$?
-          case "$status" in
-            0) echo "found=true" >> "$GITHUB_OUTPUT" ;;
-            4) echo "found=false" >> "$GITHUB_OUTPUT" ;;
-            *) exit "$status" ;;
-          esac
+      # main's pinned `fomo`, the one automerge.yml judges the pull request with: the writer and the judge cannot
+      # disagree. It is not the suite being pinned, so a suite with no `fomo` pins like any other.
+      - name: Get main's fomo
+        run: sh .github/scripts/setup-fomo.sh .
 
       - name: Pin the tools and write the change file
         id: prepare
-        env:
-          FOMO_FOUND: ${{ steps.fomo.outputs.found }}
         run: |
           set -eu
           case "$TAG" in
@@ -83,33 +68,12 @@ jobs:
             *) echo "::error::'$TAG' is not a suite tag"; exit 1 ;;
           esac
           manifest=skills/efiongs-fomo-map/scripts/tools-manifest.json
-          cp "$manifest" "$RUNNER_TEMP/old.json"
-          if [ "${FOMO_FOUND}" = true ]; then
-            "$RUNNER_TEMP/fomo/bin/fomo" pin --manifest "$manifest" "$TAG"
-          else
-            python3 skills/efiongs-fomo-map/scripts/tools.py pin "$TAG"
-          fi
+          fomo pin --manifest "$manifest" --change-dir changes --message "$RUNNER_TEMP/message" "$TAG"
           if git diff --quiet -- "$manifest"; then
             echo "The pin is already suite $TAG: nothing to do."
             echo "changed=false" >> "$GITHUB_OUTPUT"
             exit 0
           fi
-          python3 - <<'PY'
-          import json, os, pathlib, sys
-          sys.path.insert(0, ".github/scripts")
-          import pincheck
-          temp = pathlib.Path(os.environ["RUNNER_TEMP"])
-          old = json.loads((temp / "old.json").read_text())
-          new = json.loads(pathlib.Path(pincheck.MANIFEST_PATH).read_text())
-          suite = new["suite"]
-          if suite != os.environ["TAG"]:
-              sys.exit(f"the manifest names suite {suite}, not {os.environ['TAG']}")
-          change = pathlib.Path(pincheck.change_file_path(suite))
-          change.parent.mkdir(exist_ok=True)
-          change.write_text(pincheck.change_file_text(old, new))
-          (temp / "changefile").write_text(str(change))
-          (temp / "message").write_text(pincheck.commit_message(suite, card_checked=True))
-          PY
           echo "changed=true" >> "$GITHUB_OUTPUT"
 
       - name: Push the branch, open the pull request, close the older ones
@@ -121,7 +85,7 @@ jobs:
           set -eu
           branch="pin/suite-$TAG"
           git checkout -q -B "$branch"
-          git add -- skills/efiongs-fomo-map/scripts/tools-manifest.json "$(cat "$RUNNER_TEMP/changefile")"
+          git add -- skills/efiongs-fomo-map/scripts/tools-manifest.json "changes/pin-suite-$TAG.md"
           git commit -q -F "$RUNNER_TEMP/message"
           git push --force origin "HEAD:refs/heads/$branch"
           number=$(gh pr list --state open --head "$branch" --json number --jq '.[0].number // empty')
