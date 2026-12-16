@@ -59,7 +59,3 @@ Unproven gates: none.
 Cards for the steward:
 * `docs/map/import-queue.md`: "One snapshot, pinned once"; "One rule decides whether a worker's result counts"; the `PASSED` rerun rule; the uncovered rule in the scope bullet.
 * `docs/map/scheduler.md`: the verdict rule now points to `uncounted`.
-
-## Proposed invariants:
-
-None.

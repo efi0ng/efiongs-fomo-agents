@@ -81,7 +81,7 @@ For each, find whether the repository has it and when it runs: commit, submit or
 
 For each check ask: does it see the same installed packages and the same platform everywhere it runs? A result that depends on what is installed can pass in one place and fail in another.
 
-## 8. Proposed invariants
+## 8. Card invariants
 
-Apply [Invariant admission](../efiongs-fomo-map/references/card-format.md#invariant-admission)
-before proposing or wording a card invariant. Record the evidence separately from the rule.
+Propose none and word none: the map steward admits them at Shipping
+([Invariant admission](../efiongs-fomo-map/references/card-format.md#invariant-admission)).

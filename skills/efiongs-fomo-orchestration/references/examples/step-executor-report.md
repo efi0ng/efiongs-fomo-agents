@@ -59,7 +59,3 @@ None.
 
 The fixture rewrite changes neither import behavior nor the ledger safety rules. The regression
 tests belong in the suite, not in the import-queue or import-verdict card.
-
-## Proposed invariants:
-
-None.

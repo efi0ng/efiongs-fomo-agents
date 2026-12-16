@@ -8,7 +8,7 @@ Apply the plan's Method to the reports the orchestrator reads:
 | Map steward report | `efiongs-fomo-map-steward.md`, "Report" | 488 / 1049 |
 
 * The executor's report names the commit and does not list the files changed.
-* These forms stay: `Tests: +A -R = net N (budget B)`, one line per probe, `Proposed invariants:`, the Map handoff.
+* These forms stay: `Tests: +A -R = net N (budget B)`, one line per probe, the Map handoff.
 
 Done when: each report above has a `Reader uses` list, a fixed shape and an example file; the reruns are measured; the before and after sizes are in the report.
 

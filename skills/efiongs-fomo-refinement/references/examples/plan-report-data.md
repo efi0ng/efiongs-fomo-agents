@@ -11,7 +11,7 @@ OUTPUT: <the path the session names>
 
 * You will hardly notice: Reindex after a move stops re-parsing every statement whose file is unchanged, so it takes less time.
 * The first Reindex after deploy saves every local `.meta` once, about 1,400 files in the real archive. A read-only check found no key lost in any of them.
-* Underneath: 1 rule on 1 card; 15 decisions, 8 in the table and 7 in the last section.
+* Underneath: 15 decisions, 8 in the table and 7 in the last section.
 
 ## Steps (1)
 
@@ -59,7 +59,7 @@ Fixed:
 | --- | --- |
 | High impact | |
 | The first Reindex after deploy saves each local `.meta` once, adding the file's exact byte size and parsing nothing. [asked] | |
-| Reindex stops re-parsing a statement only because its path changed. It reuses the stored figures when the size matches, and parses when the size differs, even at the same path, or when nothing usable is known. [asked] [changed rule] [card: meta-files] | A reindex parses a local statement only when never parsed, with no usable size or a different size; a path change alone does not. Was: a reindex parses a local statement whose path changed. |
+| Reindex stops re-parsing a statement only because its path changed. It reuses the stored figures when the size matches, and parses when the size differs, even at the same path, or when nothing usable is known. [asked] | |
 | Medium impact | |
 | A parse of an unreadable file no longer crashes Reindex: the stored figures stay, no size is recorded, and the next Reindex tries again. [decided] | Decided: recording a size would make a temporary failure permanent. |
 | A `.meta` that cannot be saved is logged and skipped, and Reindex goes on; the next Reindex retries it. [decided] | Decided: one file held open would abort the first Reindex partway. |

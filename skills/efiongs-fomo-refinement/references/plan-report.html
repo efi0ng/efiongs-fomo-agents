@@ -8,7 +8,7 @@ summary, no count). A fold with 0 items is left out. High and medium impact are 
 A section holds its heading, its count and its content: no sentence that would read the same in every report.
 A reference the data file does not give is left out of the line. An issue is a link (<a href> to the address in the data file) showing its key and its title; with no address, its key and title as text.
 Colour only where the owner must look: assumed decisions (a quiet tint), open
-items and changed rules. Lists inside list items are plain bulleted lists; never style them as rows.
+items. Lists inside list items are plain bulleted lists; never style them as rows.
 -->
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>{{ISSUE}} plan report</title>
 <style>
@@ -92,7 +92,7 @@ details.sec > summary { cursor: pointer; padding: 10px 14px; }
   <ul class="sum">
     <li>{{WHAT YOU WILL NOTICE, AT ITS TRUE SIZE}}</li>
     <li>{{WHAT IT PUTS AT RISK OR COSTS}}</li>
-    <li>Underneath: {{N}} rules on {{N}} cards and {{N}} decisions, in the table and the last section.</li>
+    <li>Underneath: {{N}} decisions, in the table and the last section.</li>
   </ul>
 </section>
 
@@ -166,13 +166,8 @@ details.sec > summary { cursor: pointer; padding: 10px 14px; }
     <tbody>
     <!-- A plain label row before each open group, with the group's count; a group with no rows has no label -->
     <tr class="lvl"><td colspan="2">High impact · {{H}}</td></tr>
-    <!-- REPEAT per change of the group, most effect first. Left: what happens and what it means for the owner, at most two sentences; then small tags: exactly one of asked | decided; assumed too for a decided row whose decision is assumed (class "assumed" on its tr, the quiet tint); for a rule also its pill new|changed and the tag rule, then the card's name small under it (the name only). Right, in the smaller, duller text: for a rule, its wording once (25 words or fewer) and, for a changed one, Was: the old wording; for a decided row, one short line Decided: the reason in a few words (what it trades or serves), never a file, function, test or commit; nothing else. An asked row with no rule has an empty right cell. A row that covers two decisions is one row with one Decided line. Placement: a single-rule row puts the pill and the tag rule with the left text and the card's name small under it, and nothing of the rule on the right but the wording and Was:; only a two-rule row puts each pill and card name with its own wording on the right. A changed rule has class "changed" on its tr. A row that one change makes two rules for carries both: the left has the tag rule and no card name or pill; the right lists each rule as a block (pill, card name, wording in a span class "rw", Was: line), as in the example below -->
+    <!-- REPEAT per change of the group, most effect first. Left: what happens and what it means for the owner, at most two sentences; then small tags: exactly one of asked | decided; assumed too for a decided row whose decision is assumed (class "assumed" on its tr, the quiet tint). Right, in the smaller, duller text: for a decided row, one short line Decided: the reason in a few words (what it trades or serves), never a file, function, test or commit; nothing else. An asked row has an empty right cell. A row that covers two decisions is one row with one Decided line. -->
     <tr><td>{{WHAT HAPPENS AND WHAT IT MEANS FOR THE OWNER}} <span class="tag">asked</span></td><td></td></tr>
-    <tr class="changed"><td>{{WHAT HAPPENS AND WHAT IT MEANS FOR THE OWNER}} <span class="tag">decided</span> <span class="pill changed">changed</span> <span class="tag">rule</span><span class="small">{{CARD NAME}}</span></td>
-      <td><span class="rw">{{THE WORDING}}</span><span class="small">Was: {{THE OLD WORDING}}</span><span class="small">Decided: {{THE REASON IN A FEW WORDS}}</span></td></tr>
-    <tr><td>{{WHAT HAPPENS AND WHAT IT MEANS FOR THE OWNER}} <span class="tag">asked</span> <span class="tag">rule</span></td>
-      <td><span class="small"><span class="pill new">new</span> {{CARD NAME}}</span><span class="rw">{{THE WORDING}}</span><span class="small">Was: {{THE OLD WORDING, changed rule only}}</span>
-        <span class="small"><span class="pill changed">changed</span> {{CARD NAME}}</span><span class="rw">{{THE WORDING}}</span></td></tr>
     <tr class="assumed"><td>{{WHAT HAPPENS}} <span class="tag">decided</span> <span class="tag assumed">assumed</span></td><td><span class="small">Decided: {{THE REASON}}</span></td></tr>
     <!-- END REPEAT -->
     <tr class="lvl"><td colspan="2">Medium impact · {{M}}</td></tr>

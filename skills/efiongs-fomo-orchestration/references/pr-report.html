@@ -41,6 +41,7 @@ li li { display: list-item; margin: 4px 0; }
 .plain > li.assumed { background: var(--accent-bg); border-left-color: var(--accent); border-radius: 0 6px 6px 0; padding: 8px 14px; }
 .plain > li.off { border-left-color: var(--accent); }
 .plain > li { min-width: 0; }
+.risk { display: block; margin-top: 2px; color: var(--muted); font-size: .84rem; }
 .tbl { margin-top: 6px; }
 .tbl table { border-collapse: collapse; width: 100%; font-size: .92rem; }
 .tbl th, .tbl td { text-align: left; vertical-align: top; padding: 6px 10px; border-bottom: 1px solid var(--rule); }
@@ -92,8 +93,12 @@ details.sec > summary { cursor: pointer; padding: 10px 14px; }
 <section>
   <h2>Invariants, as on the cards <span class="count">{{N}} invariants</span></h2>
   <ul class="plain">
-    <!-- REPEAT per item of the description's section: each card invariant the branch adds or changes, the card's name then the text exactly as written on the card (plain words go in What's new, never here). With none: replace the list with <p>None.</p> -->
-    <li><b>{{CARD NAME}}:</b> {{THE INVARIANT, WORD FOR WORD}}</li>
+    <!-- REPEAT per item of the description's section: each card invariant the branch adds or changes, the card's name then the text exactly as written on the card (plain words go in What's new, never here), then its risk lines. With none: replace the list with <p>None.</p> -->
+    <li><b>{{CARD NAME}}:</b> {{THE INVARIANT, WORD FOR WORD}}
+      <!-- REPEAT per principle the steward rated MEDIUM or HIGH for this rule; none for LOW. Outside the quote -->
+      <span class="risk">Risk: {{PRINCIPLE'S TITLE}}, {{MEDIUM | HIGH}}: {{THE EARLIER WORK NAMED}}; {{A FEW WORDS OF WHY}}</span>
+      <!-- END REPEAT -->
+    </li>
     <!-- END REPEAT -->
   </ul>
 </section>
