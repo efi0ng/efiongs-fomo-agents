@@ -3,7 +3,7 @@ name: Release
 # A push to main with change files in changes/ makes a release: the release commit (CHANGELOG.md written, the change
 # files deleted) and the annotated tag vX.Y.Z go straight to main as the release App (the ruleset's only bypass;
 # GITHUB_TOKEN cannot be one). There is no GitHub Release: the tag is the release. The release commit's own push runs
-# this again and finds no change files. The logic is .github/scripts/release.py; this is the sequence.
+# this again and finds no change files. The logic is `fomo release prepare`; this is the sequence.
 
 on:
   push:
@@ -63,10 +63,14 @@ jobs:
           git config user.name "${SLUG}[bot]"
           git config user.email "${id}+${SLUG}[bot]@users.noreply.github.com"
 
+      # main's pin names the `fomo` that makes the release.
+      - name: Get the pinned fomo
+        run: sh .github/scripts/setup-fomo.sh .
+
       - name: Raise the version, write the changelog, commit and tag
         id: prepare
         run: |
-          tag=$(python3 .github/scripts/release.py prepare --message "$RUNNER_TEMP/message" --tag-message "$RUNNER_TEMP/tag-message")
+          tag=$(fomo release prepare --message "$RUNNER_TEMP/message" --tag-message "$RUNNER_TEMP/tag-message")
           if git ls-remote --exit-code --tags origin "refs/tags/$tag" >/dev/null; then
             echo "::error::$tag already exists on origin: a release is never overwritten"
             exit 1

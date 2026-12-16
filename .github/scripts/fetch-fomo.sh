@@ -3,7 +3,7 @@
 #   fetch-fomo.sh RELEASES_URL latest|TAG PLATFORM_KEY DEST
 # Exit 0: DEST holds the checked program. 4: that suite has no fomo for the platform (a suite before the launcher
 # existed); nothing is written. 2: a failed download or a sha256 that is not the manifest's; nothing is left at DEST.
-# The documented first-download line in docs/joining.md does the same in one line; tests/test_first_download.py runs both.
+# The documented first-download line in docs/joining.md does the same in one line; tests/pkgtests/firstdownload_test.go runs both.
 set -eu
 releases=$1 ref=$2 key=$3 dest=$4
 work=$(mktemp -d)
