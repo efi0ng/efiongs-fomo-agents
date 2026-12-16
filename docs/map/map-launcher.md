@@ -2,7 +2,7 @@
 paths:
   - skills/efiongs-fomo-map/scripts
   - .github/scripts/fetch-fomo.sh
-  - tests/test_first_download.py
+  - tests/pkgtests/firstdownload_test.go
   - .github/scripts/pincheck.py
   - .github/scripts/pin-stop.sh
   - .github/workflows/pin.yml
@@ -17,7 +17,7 @@ How a project runs the Factory's own tools, such as `map-check`, at a version it
 * `scripts/tools-manifest.json`: the pin, a release's `manifest.json` copied verbatim: the suite tag and, per tool and platform, the file name and sha256. `fomo` reads it from the `.fomo/` beside its own folder.
 * `fomo pin --manifest <file> latest|<tag>`: rewrites the pin and prints the version changes, a major one marked. `fomo --version` prints the launcher's version and the pinned suite.
 * `scripts/tools.py` (Python, `run`, `pin`, `--version`) stays for the landing's callers (`pinned_tool.py` and its users), as the fallback of a checkout with no `.fomo-bin/fomo` yet, and for `pincheck.py`, which imports its `pin_report`; nothing new calls it. This repository's own `check` workflow runs its map steps through it until a pin of its own names `fomo`.
-* First download: a clone with no `.fomo/` takes one line of [the joining guide](https://github.com/efi0ng/efiongs-fomo-agents/blob/main/docs/joining.md) (`sh`, PowerShell) that fetches the newest suite's `fomo`, checks its sha256 against that release's manifest and runs `fomo fomo-agents install`. `.github/scripts/fetch-fomo.sh` does the same for a tag, for the pin workflow; `tests/test_first_download.py` runs the `sh` line and the script against a local stub (the PowerShell line is run on Windows by hand).
+* First download: a clone with no `.fomo/` takes one line of [the joining guide](https://github.com/efi0ng/efiongs-fomo-agents/blob/main/docs/joining.md) (`sh`, PowerShell) that fetches the newest suite's `fomo`, checks its sha256 against that release's manifest and runs `fomo fomo-agents install`. `.github/scripts/fetch-fomo.sh` does the same for a tag, for the pin workflow; `tests/pkgtests/firstdownload_test.go` runs the `sh` line and the script against a local stub (the PowerShell line is run on Windows by hand).
 
 * The pin PR: a suite release dispatches `suite-released` with its tag (or a person runs `pin.yml` with a tag, which is also how a revert is made). `.github/workflows/pin.yml` fetches the tag's `fomo` with `fetch-fomo.sh` (checked against that release's manifest) and runs `fomo pin --manifest ... <tag>` as the release App, or `tools.py pin <tag>` when that suite has no `fomo` (a revert to an older suite), writes the change file and the one commit with `.github/scripts/pincheck.py`'s helpers, pushes `pin/suite-<tag>`, opens the PR and closes older open pin PRs with a comment naming it. A pin already at that suite stops quietly.
 * A **pure pin** changes exactly the manifest and `changes/pin-suite-<suite>.md`, the manifest (status `modified`) byte for byte the `manifest.json` published with that suite release (the release made by the release App's bot user, and the asset uploaded by that same user), the change file (status `added`, never renamed in) and every commit message the text `pincheck.py` builds. `pincheck.py` is the only place that rule is written. Every pure pin counts, a revert and a tool's MAJOR move included.

@@ -21,7 +21,16 @@ jobs:
       - name: Install gitleaks
         run: sh .github/scripts/install-gitleaks.sh
 
-      - name: Package tests
+      - uses: actions/setup-go@924ae3a1cded613372ab5595356fb5720e22ba16 # v6.5.0
+        with:
+          go-version-file: go.mod
+          cache: true
+
+      - name: Package tests (Go)
+        run: go test ./...
+
+      # tests/linear and tests/map stay Python until FOMO-109 and VRL-216 remove them.
+      - name: Python tests not yet ported
         run: |
           python3 -m venv "$RUNNER_TEMP/venv"
           "$RUNNER_TEMP/venv/bin/pip" install pytest

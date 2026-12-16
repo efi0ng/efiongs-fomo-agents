@@ -17,7 +17,7 @@ A pull request that changes `skills/`, `agents/`, `docs/templates/` or `package.
 
 ## Tests
 
-`python -m pytest -q tests` runs the package's tests. `sh tests/hooks/hooks_test.sh` and `sh tests/hooks/denylist_scan_test.sh` try the hooks and the denylist scan with made-up terms.
+`go test ./...` runs the package's own content tests (`tests/pkgtests`, a test-only module); `python -m pytest -q tests` runs the Python tests not yet ported. `sh tests/hooks/hooks_test.sh` and `sh tests/hooks/denylist_scan_test.sh` try the hooks and the denylist scan with made-up terms.
 
 ## Agents
 
