@@ -168,7 +168,7 @@ card for a service with paths, a workflow, gotchas and invariants, written for a
   adds or removes it. It is not a link.
 * Outside principles and invariants, use a short reason only where an agent would otherwise
   misapply the rule. For principles and invariants, state the rule and its scope without a reason.
-* Before keeping a line (an invariant: see [Invariant admission](#invariant-admission) alone), ask whether it is already said by the code itself, a comment or docstring
+* Before keeping a line (for an invariant, see [Invariant admission](#invariant-admission) alone), ask whether it is already said by the code itself, a comment or docstring
   in it, a skill or agent text, the project's instructions or a card that fits it better (a sibling
   whose subject it is, or a general card such as principles or interface). If so, drop the line or
   link there. If this card is its best home, keep it here and make the other card link to it.
