@@ -52,16 +52,8 @@ None known.
 ## Quality
 * **What matters most:** correct before fast; no statement is written twice.
 * **Invariants:**
-  * Only the importer writes the ledger; never two imports at once, never a rewrite of an existing row.
-  * Which file goes next and when are pure functions (`queue.py`, `decisions.py`); the loop is the only part a job service would replace.
-  * A file and upload already tried is not tried again; a dry-run upload is never chosen (`queue.choose`).
-  * An import that can't get the bank API (5th failed call or 15 min waiting) ends `held`, never failed; calls refused before use don't reduce the cap (ABC-573).
-  * The importer never reads the day's call count, so it never stops a run.
-  * The daily check (ABC-607):
-    * runs between imports, never during one, and its failure stops no import;
-    * at most one attempt a day; a run without a verdict doesn't count for its day;
-    * read-only, whole ledger, never writes a row;
-    * its memory is the log store, not the process: a restart or change of host never repeats a day;
-    * its call cap is its own constant; the import cap's `.env` override never raises it;
-    * a red makes at most one open issue and comments on it after.
-  * The importer's working folder keeps its files during an import's scope run (ABC-607).
+  * Only the importer writes the ledger.
+  * The import queue retries failed imports only on user request.
+  * The daily consistency check never writes ledger rows.
+* **Evidence a change needs:** show the retry and ledger protections still hold on a failed
+  import and a red consistency check.

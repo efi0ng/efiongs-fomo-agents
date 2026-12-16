@@ -21,7 +21,7 @@ order, each section with its count in the heading (except the first), the number
    will notice, in one sentence at its true size (small is said as small: "You will hardly
    notice: ..."); what it puts at risk or costs, in one sentence (a data write, a spend,
    slower or faster, a rule the owner relied on that changes), left out when nothing; the size
-   underneath, as counts that point into the table ("Underneath: 10 rules on 3 cards; 10
+   underneath, as counts that point into the table ("Underneath: 10
    decisions, 8 in the table and 2 in the last section"); the counts are exact and checkable. Test for the first line: could the owner
    agree or refuse the plan on it alone, and is its size honest? It summarises and never copies
    a row of the table.
@@ -42,7 +42,7 @@ order, each section with its count in the heading (except the first), the number
 7. What changes with this plan: one table, a row for each change in behaviour or performance,
    of the app or of the system that builds it (tools, infrastructure): the plan-time twin of the
    PR description's "What's new". Each change is one row: what the issue asks for, a decision that
-   changes behaviour and a new or changed rule that say the same thing are one row. No row
+   changes behaviour and another that says the same thing are one row. No row
    repeats another or what Steps or Cost already say. **Three levels of impact; the label is impact, not
    visibility.** High, open, first: it can lose or change the owner's data, costs
    money, changes what the owner or a user must do, or changes a rule the owner relies on.
@@ -57,16 +57,12 @@ order, each section with its count in the heading (except the first), the number
    owner's stopping point; no sentence says so or explains the levels. The heading counts rows only, each matching the page: `11 changes · 3 high · 5 medium · 3 low, folded`. A row that covers two decisions is one
    row. Left: what happens and what it means for the owner, in at most two sentences; then small
    tags: `asked` (the issue asks for it) or `decided` (an agent chose it), exactly one of the two; a
-   decided row whose decision is assumed also has `assumed` and the quiet tint. A row that becomes
-   a standing rule also has the pill `new` or `changed` and the tag `rule` with the left text, and the card's
-   name small under it (the name only: no source, ruling, date or test name). One change that makes two rules is one row: the right lists both wordings, each with its pill, card and `Was:`, and the left has no pill or card name. Right, in smaller, duller text:
-   for a rule, its wording once (the brief form in `card-format.md`: one sentence, 25 words or
-   fewer) and, for a changed one, `Was:` the old wording; for a decided row, one short line
+   decided row whose decision is assumed also has `assumed` and the quiet tint. The plan drafts no rule, so no row has one. Right, in smaller, duller text:
+   for a decided row, one short line
    `Decided:` with the reason in a few words (what it trades or serves), never a file, function,
-   test or commit (they stay in the plan's own text). Nothing else; an asked row with no rule has
+   test or commit (they stay in the plan's own text). Nothing else; an asked row has
    an empty right cell. Below 600 px a row stacks, left then right. In the data file it is a
-   Markdown table of two columns (left cell: text and tags written `[asked]` `[decided]` `[assumed]` `[new rule]` `[changed rule]` `[card: name]` (a two-rule row has `[rule]`, and each wording on the right starts `[new rule: card]` or `[changed rule: card]`); right cell: wording, `Was:`,
-   `Decided:`; its header row is not shown), a row `| High impact | |`, `| Medium impact | |` or `| Low impact | |` starts each group; the low group is the fold.
+   Markdown table of two columns (left cell: text and tags written `[asked]` `[decided]` `[assumed]`; right cell: `Decided:`; its header row is not shown), a row `| High impact | |`, `| Medium impact | |` or `| Low impact | |` starts each group; the low group is the fold.
 8. Other decisions: the last section. Every decision that changes no behaviour or performance (a
    definition, wording, a display detail, a process choice such as catching tests), one line
    each: what was decided and, small, its reference. They are low impact by definition: one

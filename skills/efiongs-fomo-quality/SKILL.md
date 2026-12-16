@@ -81,6 +81,7 @@ For each, find whether the repository has it and when it runs: commit, submit or
 
 For each check ask: does it see the same installed packages and the same platform everywhere it runs? A result that depends on what is installed can pass in one place and fail in another.
 
-## 8. Invariant wording
+## 8. Card invariants
 
-A proposed invariant is one sentence that states the rule in force, in the present tense, in 25 words or fewer. A second sentence states the one exception, if any. The reason and the history are not in it: the card's other lines and git hold them. Say what the owner can rely on, never the mechanism.
+Propose none and word none: the map steward admits them at Shipping
+([Invariant admission](../efiongs-fomo-map/references/card-format.md#invariant-admission)).

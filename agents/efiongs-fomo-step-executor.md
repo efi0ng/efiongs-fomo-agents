@@ -39,7 +39,7 @@ and the orchestrating session records your report there and in Linear.
   plan's "Impact scan" cards), following them; otherwise `AGENTS.md`. Wherever
   this file says to look something up in `AGENTS.md` (disposable test
   folder, test levels, time check, test counter), look in `AGENTS.md` or in the quality profile
-  it points to. You never write an invariant on a card: propose one in your report. No agent removes or loosens an invariant to get its own change through.
+  it points to. You write no card invariant and propose none: the map steward decides at Shipping.
 - Search, never read whole (shared conventions, "Search, never read whole"): long logs, diffs and files are
   searched or read by line range with `rg` and `fd`, bounded.
 - Verify behavioral and data-shape claims against real files, fixtures, or runs rather than
@@ -139,7 +139,7 @@ Reader uses (the orchestrator):
 - for each criterion, the command and its real output, and the tests that cover the changed code;
 - the `Tests:` line, each probe, each screenshot, each defect;
 - each deviation, for its comment on the step;
-- the Map handoff, for the steward, and the proposed invariants, for the pull request.
+- the Map handoff, for the steward.
 
 Shape: these headings, in this order; an empty part says "None".
 1. **Result**: `Done` or `Blocked`, and the step quoted. Blocked: the step is NOT complete; say why,
@@ -160,5 +160,3 @@ Shape: these headings, in this order; an empty part says "None".
 11. **Map handoff**: where the project has a system map, what the steward needs to know: behaviour
     or constraints your step changed, unexpected paths with their cards (from `lookup`), new
     constraints; or "none". With no map: "no map".
-12. **Proposed invariants:** one line each (card, invariant in the form `card-format.md` gives, evidence: an owner ruling, a run id, an
-    issue, a commit, or the code that relies on it), or "none".

@@ -59,9 +59,3 @@ Unproven gates: none.
 Cards for the steward:
 * `docs/map/import-queue.md`: "One snapshot, pinned once"; "One rule decides whether a worker's result counts"; the `PASSED` rerun rule; the uncovered rule in the scope bullet.
 * `docs/map/scheduler.md`: the verdict rule now points to `uncounted`.
-
-## Proposed invariants:
-
-* `import-queue`: every green claim and scheduler verdict goes through `importer.uncounted`. Evidence: `tools/record_after.py:record_run`.
-* `import-queue`: no import step names `job.latest` as the snapshot to merge or scope; only `job.snapshot_id`. Evidence: the c49 test.
-* `import-queue`: a test passes on a rerun only when the `-rA` summary names it `PASSED`. Evidence: the c50 tests.

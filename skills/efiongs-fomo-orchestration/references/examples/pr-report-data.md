@@ -7,8 +7,9 @@ Built at 7969f91f. After it: 5fd2e320 splits `start_import` for the complexity c
 * After a hold, a worker that does not start again is recorded as a failure. You start it. (code)
 * A started import shows as running at once. The page no longer waits for the next reading. (code)
 
-## Invariants, as on the cards (1)
-* **importer:** A held import starts again once its blocker is gone; a failed import never starts again by itself.
+## Invariants, as on the cards
+* **import-queue:** The import queue retries failed imports only on user request.
+  Risk: Spend only where it is chosen, HIGH: `a1b2c3d4` made held imports retry every minute against the paid bank; a retry costs a call.
 
 ## Assumed decisions (0)
 None.

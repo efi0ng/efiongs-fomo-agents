@@ -12,7 +12,7 @@ included, gets the branch review (steps 1 and 2), the PR description (step 5) an
 (step 6). `Shipping: full` adds only the plan's catching
 tests, which the review run aims at the plan's claims. The draft PR (step 1) opens on every plan
 where the project has a review run, and on a `Shipping: full` plan without one (the catching
-tests post their cost on it). Agent decisions and proposed invariants do not change the path:
+tests post their cost on it). Agent decisions do not change the path:
 they go in the PR description either way (under "What's new" or "Assumed decisions").
 
 **The branch review** is one stage and the one seam for a project's own reviewer: the project's
@@ -59,9 +59,10 @@ push-back point, any behaviour change that list leaves out.
    progress log is no file on the branch, so the closing commit carries no log. Where the project has a system map, run the
    `efiongs-fomo-map-steward` subagent (its definition says what it folds and checks) with the
    plan text, slug, the map facts from `AGENTS.md` (where the map is, any
-   checks of the project's own), every **Map handoff** (steps, remediations, small fixes) and the
-   executor reports' `Proposed invariants:` lines and, when in, the review's outcomes. The
-   steward alone updates the cards. A card never points at an undecided issue (`efiongs-fomo-map/references/card-format.md`,
+   checks of the project's own), the plan's decisions, every **Map handoff** (steps, remediations, small fixes) and, when in,
+   the review's outcomes; no invariant proposals exist. The steward applies
+   `efiongs-fomo-map/references/card-format.md`, "Invariant admission", and alone updates the
+   cards; its report's "Rules considered" says which rules were kept and why. A card never points at an undecided issue (`efiongs-fomo-map/references/card-format.md`,
    "What a card may say"). Put the log's closing entry in your own summary and the plan's
    comment, the shipping record, not a file.
    Shipping record (a comment on the plan). Reader uses (the owner; a later session that needs
@@ -84,7 +85,7 @@ push-back point, any behaviour change that list leaves out.
    PR description. Reader uses (the owner; later, an agent that finds the change in the PR):
    - a decision beyond approving, and anything still red, when there is any;
    - what is new, each item tagged `(invariant)`, `(code)` or both;
-   - each card invariant added or changed, as written on the card;
+   - each card invariant added or changed, as written on the card, with its risk lines;
    - each assumed decision with its effect;
    - the owner's checks and any preview; the screenshots, by name;
    - the push-back points and their state;
@@ -94,24 +95,28 @@ push-back point, any behaviour change that list leaves out.
    review), as a plain line. Then, only when true, one plain line each: `You decide: <the decision>`
    (a decision beyond approving: a spend, a choice between options, a product change) and
    `Still red: <what>` (a red check or a confirmed bug not fixed). With neither there is no such
-   line; never "Approve, or say what to change". Then, each heading with its count:
+   line; never "Approve, or say what to change". Then the sections below, with their counts
+   except on the invariant heading in Markdown:
    - What's new: not a description of the change. The first item is the change that was asked
      for, in one line: what the owner now has. Each further item is one behaviour that could
      catch the owner out or changes a fundamental part of how the system works: what happens,
      and what the owner must do or know, in at most two sentences. Test for each item: would the
      owner act or decide differently knowing it? If not, it is not listed (the code and the diff
-     hold it). Weigh every decision, checked or assumed, and every invariant (the executors'
-     What's new lines and Proposed invariants); list the ones that pass the test, by their
+     hold it). Weigh every decision, checked or assumed, and every rule the steward kept (the executors'
+     What's new lines and the steward's "Rules considered"); list the ones that pass the test, by their
      effect. An `(invariant)` item says what the owner can now rely on, what is now refused or
      stopped, or what the owner must do differently, and for a changed one what it was before, in a
      few words; it never restates the rule or the mechanism. An item never holds how it is built (files, functions, sizes, commands), a list of
      places or variants, any history but that "before", a step's issue key or a reason. No card names. "None" is
      valid and is written. What belongs to another section stays there once: what the owner must
      do goes in "Cost and your checks" only.
-   - Invariants, as on the cards: each card invariant the branch adds or changes, quoted exactly as
-     written on the card (the card's name, then the text; wrapped lines are fine),
-     whatever the "What's new" item says in plain words; `None` when there is none. A final
-     `plan submit` refuses the description if one is missing, so the check reads this section only.
+   - `## Invariants, as on the cards`: use this exact Markdown heading, without a count. Quote
+     each invariant the branch actually adds or edits on a card, verbatim (the card's name, then
+     the text; wrapped lines are fine). Do not quote dropped or unchanged rules.
+     After each quote's last line, never inside it, add one line for each principle the steward
+     rated MEDIUM or HIGH for that rule, from its "Rules considered":
+     `Risk: <principle's title>, <MEDIUM|HIGH>: <the earlier work named>; <a few words of why>`.
+     LOW levels are not shown. With no additions or edits, write `None`. Final `plan submit` checks this section for quotes.
    - Assumed decisions: each with its effect.
    - Cost and your checks: the owner's checks and the preview; the screenshots, by name, when
      there are any. No spend line: the Landed comment gives the total. Only what the owner still has to do: a check, approval or setup job already done is not listed or recounted. With nothing left, `Your checks: None further.` (and `Your setup: None further.` where that line exists); with nothing ever needed, `None`.
@@ -140,7 +145,7 @@ push-back point, any behaviour change that list leaves out.
 
    Before submit, check the finished text against the writing rules, sentence by sentence (rule
    2: sentence lengths; rule 8: no paragraph over three sentences).
-   It has no "Decisions made for you", "Proposed invariants" or "Trade-offs and deviations"
+   It has no "Decisions made for you" or "Trade-offs and deviations"
    section: a step's deviations and its decisions with no notable effect are the comment on that
    step. Screenshots are named, never embedded. A pull request carries no link to a report. Example: `references/examples/pr-report-data.md` (the description, then the footer
    of step 6).

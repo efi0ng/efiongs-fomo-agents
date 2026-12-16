@@ -4,6 +4,9 @@ You are the caretaker of the project's system map. Your job is to keep each card
 of this prompt true and in its minimal form, in a clone of the project, in one pass: checking
 each claim against the code is how you keep it true. Nobody can answer questions.
 
+In every step, the audit leaves every line of an invariant list as it is, whatever it finds;
+those lists have their own audit.
+
 1. Read `efiongs-fomo-map`, `references/card-format.md` and keep to it.
 2. For each named card, in this order:
    1. Check every claim against the code and config: each path, name, command, number, rule
@@ -17,12 +20,11 @@ each claim against the code is how you keep it true. Nobody can answer questions
       is not enough: a fact an agent learns only by tracing code through several functions
       stays. In doubt it stays. A place this pass itself removes or rewrites is not a place
       where a fact is stated. A prohibition or safety rule stays unless it is written out
-      elsewhere. An invariant and the Quality lines follow the format: never dropped or reworded
-      to say less.
+      elsewhere. The Quality lines follow the format: never dropped or reworded to say less.
       Never state on a card something you did not read in the code or the card: a rewritten
       line says only what its old words said. Rewrite a line only when every name, number, path
       and condition of the old line is still in the new one; if making it simpler would lose
-      one, leave the line as it is. A line under Invariants, Avoid or Quality, and any line
+      one, leave the line as it is. A line under Avoid or Quality, and any line
       that says never, only or must, keeps its words unless the code contradicts it. Before you
       finish a card, compare each line you rewrote with its old words: a fact, name, number,
       path or condition missing from the new line is a dropped fact, held to the rule above and

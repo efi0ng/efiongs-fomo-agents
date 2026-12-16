@@ -92,7 +92,10 @@ The Purpose is the measure for every decision below.
    say "done" or name what remains.
 7. **Record.** Write each decision into the issue's description as it is made, in place with
    `linear edit --description-file`. Date it where it matters. For each decision an agent made,
-   record which side it served (quality, or cost and speed), or what it cost on the other. The plan report is built from these decisions and the drafted rules (the quality engineer's `Invariant:` lines): note for each whether it changes behaviour or performance (a row of the report's changes table) or not (its Other decisions), and whether it was asked or decided. Put agent detail (file lists,
+   record which side it served (quality, or cost and speed), or what it cost on the other.
+   Draft no card invariant; the map steward admits them at Shipping, once the code exists. For each decision, note whether it changes
+   behaviour or performance (the changes table) or not (Other decisions), and whether it was asked
+   or decided. Put agent detail (file lists,
    commands, reproductions) in a collapsible Agent notes section at the end.
 8. **Break down.** Create the step sub-issues in order
    (`linear create --team KEY --label LABEL "Step N: <title>" --parent <plan> --description-file <file> --status Todo`).
@@ -127,7 +130,7 @@ The Purpose is the measure for every decision below.
    tests at those claims.
    On every plan, small ones included, run the read-only `efiongs-fomo-plan-challenger` subagent
    (fresh) after the evidence plans: give it the worktree path, the plan, the plan's `Purpose:` line
-   and the project's principles, the steps with their evidence plans, any drafted invariants, the cards, the draft "What you're agreeing to" lines and the high/medium/low-impact split of the changes and decisions. It argues against them (and names, as a point, any row placed too low (a low one that is medium or high, a medium one that is high, an other decision that is not low), and a first line that understates the plan's size) and returns up to
+   and the project's principles, the steps with their evidence plans, the cards, the draft "What you're agreeing to" lines and the high/medium/low-impact split of the changes and decisions. It argues against them (and names, as a point, any row placed too low (a low one that is medium or high, a medium one that is high, an other decision that is not low), and a first line that understates the plan's size) and returns up to
    about seven points, each a claim, its cost, its change and its evidence as references (the form is in its agent file); "none" is a valid answer. Fix what is wrong in
    the plan and steps before the report is shown. Save its whole return as `challenger-return.md` in the disposable
    area and publish it with `efiongs-fomo-pages` (`<plan>/challenger-return.md`), then put its link on the plan issue once
@@ -210,8 +213,7 @@ spend), or the owner asks (at any time). Then write the line `Shipping: full` in
 description: orchestration reads that line and nothing else to choose its shipping path. The full
 path adds only the catching tests (and the draft PR where the project's shipping needs one for
 its cost); the challenger and the report are not part of it. An owner check alone no longer
-sets it: the checks are a comment and a preview, which cost nothing. Agent decisions and proposed
-invariants do not trigger it either; they go in the PR description on either path.
+sets it: the checks are a comment and a preview, which cost nothing. Agent decisions do not trigger it either; they go in the PR description on either path.
 
 1. Run the plan challenger (part 8). The report shows each point as the `Summary:` the challenger wrote,
    copied as written, and your reply to it; the rest of the point (cost, change, evidence) stays in the

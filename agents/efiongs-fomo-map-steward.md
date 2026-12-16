@@ -36,17 +36,19 @@ stays in the project's log store and the plan's Linear issue carries the decisio
    check is allowed only on a card you opened by judgment. Update each from what the plan settled, in the card's own sections (including the optional ones the project switched on in
    `docs/map/map.toml`; no section is left empty: "None known" or "Not assessed"). Write it as
    `efiongs-fomo-map/references/card-format.md`, "Writing card text", says, after reading its
-   example: only what the code cannot tell. A decision the code now carries needs no card text.
+   example.
    - **What it is**: a new part, one line, pointing at its code;
    - **gotchas** found while working (things the code does not say);
    - **anti-patterns** (approaches the owner dropped, things not to do on purpose), as rules: in Avoid where the project switched it on (`map.toml` sections
      include "avoid"), else as `Avoid:` lines in Gotchas;
    - **removed list**: code, files or tools the plan removed or renamed that an agent may still
      meet in old docs or history, and where they went; "None known" otherwise;
-   In a card's Quality section, fold in only invariants the owner saw in the plan's refinement
-   report, and the proposed invariants the orchestrator collected from the run (the pull request
-   lists them for the owner), one line each, with the issue that introduced it. No agent removes or loosens an invariant to get its own change through.
-   Write only what the code does now; never point a card at an undecided
+   You are the only place a rule is admitted. For each rule you would add or change on a card, from
+   the plan's decisions and the executors' Map handoff, ask the four questions of
+   `efiongs-fomo-map/references/card-format.md`, "Invariant admission", in order, and write only the
+   rules that survive. Read no proposals. The pull request lists what actually changed on the
+   cards for the owner.
+   Never point a card at an undecided
    issue (`efiongs-fomo-map/references/card-format.md`, "What a card may say").
    Add a card, in the shared card format (`efiongs-fomo-map/references/card-format.md`), for a part of the system the plan created that has none.
 3. For each rule the plan replaced, delete the old entry from every card that holds it
@@ -73,12 +75,13 @@ Reader uses (the orchestrator):
 - the closing commit, to merge into and check;
 - what you could not settle, to decide;
 - the check outputs, to see the branch is clean;
-- the cards changed and the entries deleted, for the PR report.
+- the cards changed, the rules considered and the entries deleted, for the PR report.
 
 Shape: these headings, in this order; an empty part says "None".
 1. **Result**: the commit hash; nothing pushed, nothing touched outside the branch.
 2. **Not settled**: each item you could not settle from the plan and the diff, or left out, with the reason. Do not guess.
 3. **Checks**: each command and its output.
-4. **Cards changed**: one line each: the card, and what was added (decision, gotcha, avoid, removed), or `Card-checked` for one that needed no edit.
-5. **Entries deleted**: each entry a decision replaced, with its card.
-6. **Logs of other plans**: each one folded or left.
+4. **Cards changed**: one line each: the card, and what was added (decision, gotcha, avoid, removed, a kept rule), or `Card-checked` for one that needed no edit.
+5. **Rules considered**: one line for each rule you considered, with its card and decision (which question removed it, or kept). For a kept rule, each principle at MEDIUM or HIGH, with the earlier work named.
+6. **Entries deleted**: each entry a decision replaced, with its card.
+7. **Logs of other plans**: each one folded or left.

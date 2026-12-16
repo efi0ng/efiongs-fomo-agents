@@ -47,8 +47,8 @@ prerequisite requiring user action or a genuine planning deviation in
   source, fixtures, and commands rather than previous reports.
 - Before writing or running tests, read the project's quality profile card if its system map has
   one, and the Quality sections of the cards the brief names; otherwise `AGENTS.md`. Where this
-  file says AGENTS.md, that includes the quality profile it points to. You never write an
-  invariant on a card: propose one in your report. No agent removes or loosens an invariant to get its own change through.
+  file says AGENTS.md, that includes the quality profile it points to. You write no card
+  invariant and propose none: the map steward decides at Shipping.
 - Investigate the remaining root cause and implement the smallest correct repair.
   Avoid speculative abstractions; comments explain only non-obvious reasons.
 - Keep scope to this step. Do not weaken criteria, turn a failed test into a
@@ -84,7 +84,7 @@ Reader uses (the orchestrator):
 - why the pass was eligible, and the approach it took;
 - the commits of this pass, and the inherited ones;
 - for each original criterion and rejection reason, the command and its real output;
-- each decision by its effect, each one with no notable effect (for the step's comment), each deviation, the Map handoff, the proposed invariants.
+- each decision by its effect, each one with no notable effect (for the step's comment), each deviation, the Map handoff.
 
 Shape: these headings, in this order; an empty part says "None".
 1. **Result**: `Complete`, `Blocked` or `Not eligible`. Blocked: the step is NOT complete; say why
@@ -99,4 +99,3 @@ Shape: these headings, in this order; an empty part says "None".
 8. **Map handoff**: where the project has a system map, what the steward needs to know:
    behaviour or constraints changed, unexpected paths with their cards (`lookup`), new
    constraints; or "none". You edit no card and run no map check.
-9. **Proposed invariants:** one line each (card, invariant, evidence), or "none".
