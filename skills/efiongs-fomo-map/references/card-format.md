@@ -93,8 +93,9 @@ Ask all four of every rule, in this order. The first that applies decides.
    steps, what a function or page does, which value or file is used, what happens in a case? Point
    to where the code or a test shows it (path, and the function or test). Open the function or test
    and check that it does what the rule says before naming it. Only code or a test counts here: a
-   doc or a comment does not. It does not matter whether anything would fail if it
-   changed. If so, the rule goes: the code says it.
+   doc or a comment does not. The code or test must show the whole rule, every case
+   and condition it states: if it shows only part, this question does not apply. It does not
+   matter whether anything would fail if it changed. If so, the rule goes: the code says it.
 3. **Recorded.** Is the rule stated on another system card, a file under the map folder other
    than this card? Name the card and quote the sentence that states it. Nothing else counts as a
    record: not another part of this card, not the project's instructions, not a doc outside the
@@ -109,15 +110,18 @@ Ask all four of every rule, in this order. The first that applies decides.
 
    A change counts as likely only when it is similar to work already done: name that earlier
    work (a commit from `git log --oneline -- <the subject's paths>`, or an entry under the card's
-   Removed or Gotchas) and say where the code it changed is now. For a rule the branch adds, its
-   own commits count as earlier work. The work named must be a change to this subject of the kind
+   Removed or Gotchas) and say where the code it changed is now. The branch's own
+   commits are earlier work for a rule it adds; a rule written because a change of its kind
+   happened on the branch is likely. Earlier work that broke the rule, or a fix that restored it,
+   shows such a change is likely, not unlikely. The work named must be a change to this subject of the kind
    the rule forbids or requires, and the code it changed must still be in this repository and hold
    the subject; earlier work elsewhere does not count. If what you name shows the rule in code or a
    test, go back: question 2 applies. A change you can only imagine is unlikely, and LOW.
    Harm that no principle on that card names does not count, whatever its size. Listing no
    principle is a usual answer. If every level is LOW, or no principle is listed, the rule goes.
 
-Only a rule that none of the four removes stays. Write it as one sentence of at most 20 words
+Only a rule that none of the four removes stays; this is rare. Before keeping one, answer
+questions 2 and 3 again for this rule alone. Write it as one sentence of at most 20 words
 that states the rule and its scope: no mechanism, no code names, no reasons, no dates, tags or
 issue keys. Keep binding conditions and exceptions. Keep the reasons and evidence in history, not
 on the card. Do not move rejected detail into Gotchas or Avoid.

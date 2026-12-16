@@ -24,7 +24,9 @@ Ask all four of every rule, in this order. The first that applies decides.
    what a function or page does, which value or file is used, what happens in a case. Point to where
    the code or a test shows it (path, and the function or test). Open the function or test and
    check that it does what the rule says before naming it. Only code or a test counts here: a doc
-   or a comment does not. It does not matter whether anything would fail if it changed.
+   or a comment does not. The code or test must show the whole rule, every case and condition it states: if it shows
+   only part, this question does not apply. It does not matter whether anything would fail if it
+   changed.
    -> BEHAVIOUR: it goes; the code says it.
 3. RECORDED. Is the rule stated on another system card: a file under `docs/map/` other than the card
    named under `## Cards`? Name the card and quote the sentence that states it. Nothing else counts as
@@ -45,7 +47,8 @@ Ask all four of every rule, in this order. The first that applies decides.
    commit from `git log --oneline -- <the subject's paths>`, or an entry under the card's Removed or
    Gotchas), and say where the code it changed is now. The work named must be a change to this
    subject of the kind the rule forbids or requires, and the code it changed must still be in this
-   repository and hold the subject; otherwise it does not count. If what you name shows the rule in
+   repository and hold the subject; otherwise it does not count. Earlier work that broke the rule,
+   or a fix that restored it, shows such a change is likely, not unlikely. If what you name shows the rule in
    code or a test, go back: question 2 applies. A change you can only
    imagine is unlikely, and LOW.
 
@@ -53,7 +56,8 @@ Ask all four of every rule, in this order. The first that applies decides.
    is a usual answer. If every level is LOW, or no principle is listed, the line goes.
    -> NO-IMPACT: it goes.
 
-Only a line that none of the four removes stays:
+Only a line that none of the four removes stays. KEEP is rare: before giving it, answer
+questions 2 and 3 again for this rule alone.
    -> KEEP. Give it as one sentence of at most 20 words that states the rule and its scope: no
    mechanism, no code names, no reasons, no dates or tags. Its `risk` field shows the MEDIUM or HIGH
    level that keeps it.
