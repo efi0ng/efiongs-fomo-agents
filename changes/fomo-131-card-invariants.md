@@ -1,5 +1,6 @@
-PATCH
+MINOR
 
-Use one admission rule for local card invariants from refinement through Shipping.
-Map audits and card cleanups use the same rule: keep binding scope and safety intent, and leave the reasons in the record.
-PR descriptions quote only added or edited card rules under the exact heading that submit reads.
+One admission rule for local card invariants, asked only by the map steward: executors and refinement no longer propose invariants.
+The PR report shows a `Risk:` line under each quoted invariant kept at MEDIUM or HIGH.
+The broad map audit leaves every invariant list as it is.
+New `references/invariant-audit-prompt.md` in `efiongs-fomo-map`: a decide-only audit of one card's invariant list, which a project turns on itself; a tool applies its decisions.

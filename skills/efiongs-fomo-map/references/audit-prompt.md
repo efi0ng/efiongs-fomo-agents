@@ -29,9 +29,9 @@ claim against the code, config or recorded rule that governs it. Nobody can answ
       even if the implementation disagrees. If a line mixes fact and policy,
       correct only the fact and preserve every obligation; otherwise keep the line. Add no
       unsupported claim or history.
-   2. Prune every card on every run, whatever its size. Use "Writing card text" and, for
-      invariants, "Invariant admission" in the card format. Look for duplication before
-      deciding to keep a line. Follow relevant links on the card, especially to general
+   2. Prune every card on every run, whatever its size. Use "Writing card text" in the
+      card format. The audit leaves every line of an invariant list as it is; those lists have
+      their own audit. Look for duplication before deciding to keep a line. Follow relevant links on the card, especially to general
       rules. Use the map index to find related cards. Search the project's instructions,
       principles, relevant docs and source comments for the same obligation in other words.
       Search by issue number when given and by terms that name the action or its constraint.
@@ -40,15 +40,14 @@ claim against the code, config or recorded rule that governs it. Nobody can answ
       * **Keep** a simple line that is not redundant, an independent obligation, or anything
         you cannot safely rewrite or remove. Keep disputed obligations and uncertain cuts in place.
         Do not ask for a decision or assign the owner.
-      * **Rewrite** a valuable but poorly expressed invariant as the same scoped local
+      * **Rewrite** a valuable but poorly expressed rule as the same scoped local
         principle, citing its exact existing evidence. Drop the explanation, not a condition,
         exception or separate obligation. Compare old and new meanings both ways: neither
         may allow what the other forbids or require what the other leaves optional. Check scope,
         names, numbers, paths, conditions, exceptions and safety intent. Do not widen policy
         by abstraction or turn implementation behaviour into a new principle.
       * **Remove** a confirmed duplicate when one explicit source that survives this pass states
-        its whole obligation and the declaration rules below allow the cut. For an invariant,
-        never cut without that source. Open the source in this pass. Compare both meanings, including
+        its whole obligation and the declaration rules below allow the cut. Open the source in this pass. Compare both meanings, including
         scope, conditions, exceptions and safety intent. Behaviour alone, a passing test or
         matching words do not establish equivalence. Keep a mixed line if any obligation on
         it lacks coverage. The same source rule applies to other redundant facts, prohibitions
@@ -59,27 +58,9 @@ claim against the code, config or recorded rule that governs it. Nobody can answ
         anything but a name, a code place counts only when a comment or docstring there says
         the dropped words: code that merely does it states nothing.
 
-        Work the invariant list one line at a time, nested lines too. Finish a line's
-        checklist entry before starting the next: whether the code bears it out; the two
-        designs it would choose between and what the other design would cost (money, safety,
-        privacy, kept data, something the owner was promised); each place you opened that
-        says the same; your decision. Edit no line of the list until every line has its
-        decision; then read the decisions together and apply them.
-        * A line that names such a cost is a rule. It goes only when another rule states its
-          whole obligation: a principle, the project's instructions, or an invariant or
-          Avoid line of another card. A line that describes the same behaviour does not
-          replace it, wherever it is. If another line of this card repeats the rule, the
-          invariant is the one that stays.
-        * A line with no such cost says how today's code works: a description, even when a
-          test pins it. It goes when one place states it whole in words: another line of
-          this card, another card, a doc, a comment or a docstring. That place stays.
-          With no such place the line stays in the list: do not move it.
-        * Doubt between the two is settled by the cost. A line that guards money, safety,
-          privacy or kept data is a rule. Any other doubtful line is a description.
-
       Preserve the quality profile, owner checks and required sections. Follow the card
       format's Quality rules, including the protection for **What matters most**. A change to
-      a line under Invariants, Avoid or Quality, or a line with `never`, `only` or `must`,
+      a line under Avoid or Quality, or a line with `never`, `only` or `must`,
       needs a declaration quoting old words and citing the exact source. This does not apply
       to adding or removing only `[off-repo]`. A simplification count is not that declaration.
       Do not call a wording change `corrected`. Use `removed`
@@ -87,7 +68,7 @@ claim against the code, config or recorded rule that governs it. Nobody can answ
       declare a protected rewrite truthfully under the existing checks, retain the original
       and note the limitation in your evaluation, not in the verdict. Apply the same fallback
       to any cut you cannot declare. Before taking the last item, check the headings it leaves.
-      Omit an empty invariant list and keep the required Quality section as the format
+      Keep the required Quality section as the format
       specifies. If you cannot account for the removed list label or retain a required
       section, keep the last item. Do not reorder or merge claims.
    3. Split, only if the card is still over the word limit after steps 1 and 2: move one
