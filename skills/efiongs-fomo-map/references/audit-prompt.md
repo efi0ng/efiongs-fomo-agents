@@ -53,7 +53,18 @@ claim against the code, config or recorded rule that governs it. Nobody can answ
         matching words do not establish equivalence. Keep a mixed line if any obligation on
         it lacks coverage. The same source rule applies to other redundant facts, prohibitions
         and safety rules: cite one place that states what you drop. Link there where the format
-        says to. Do not cite wording this pass removes or rewrites.
+        says to. Do not cite wording this pass removes or rewrites. When the parts of one
+        line are stated in different places, report each part with its own place.
+
+        For each line of the invariant list, first answer the format's admission question:
+        is it a rule, or a description of today's behaviour? In doubt it is a rule.
+        * A rule goes only when another rule states its whole obligation: a principle, the
+          project's instructions, or an invariant or Avoid line of another card. A line that
+          describes the same behaviour does not replace it, wherever it is. If another
+          line of this card repeats the rule, the invariant is the one that stays.
+        * A description goes when one place states it whole in words: another line of this
+          card, another card, a doc, a comment or a docstring. That place stays.
+          With no such place the line stays in the list: do not move it.
 
       Preserve the quality profile, owner checks and required sections. Follow the card
       format's Quality rules, including the protection for **What matters most**. A change to
@@ -81,9 +92,14 @@ claim against the code, config or recorded rule that governs it. Nobody can answ
 4. Never invent a fact. A descriptive claim the clone cannot settle (a live setting of an outside
    service, a measured time or count, what a fetched binary does) keeps its words and gets `[off-repo]`
    after its last word, before its full stop. Never mark a claim the code or config in the
-   clone can settle. Skip a claim already marked; if you come across the code that settles it
-   while checking others, check it and remove the mark.
-5. Before reporting, check the scratch checklist for unchecked claims. Reopen each cited
+   clone can settle. Before marking, search the whole clone for the claim's names and quoted
+   strings: tests, changelogs and code in every language included. Note the searches. The
+   mark is not for history or for words you could not declare: those stay unmarked. Skip a
+   claim already marked; if you come across the code that settles it while checking others,
+   check it and remove the mark.
+5. Before reporting, check the scratch checklist for unchecked claims. A claim noted as not
+   found, not settled or taken as true without an opened source is unchecked, kept or not;
+   so is a nested bullet with no entry of its own. Reopen each cited
    surviving source after all edits in this pass. Review the combined result before undoing
    any cuts. Undo each cut that cites a rule this pass removed or rewrote. If two cards
    cite each other's removed rule, undo both cuts.

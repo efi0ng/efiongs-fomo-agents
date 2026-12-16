@@ -76,10 +76,15 @@ card, whatever the switch.
 
 **What choice in a different future case would this local principle settle?** Name two plausible
 designs and the choice the rule settles. If it only describes today's implementation or a
-regression test's expected result, it does not earn an invariant.
+regression test's expected result, it does not earn an invariant. Such a line is a description:
+it is said once, in What it is or Gotchas, and not in the list as well.
 
 * Check the project's principles, relevant cards, code, comments and tests first. Keep the local
-  principle in its best home, once. Never infer a new project-wide ruling from a local decision.
+  principle in its best home, once: the project's principles for a rule that reaches past this
+  subject, otherwise the card whose subject it is. Only a rule replaces a rule: a principle, the
+  project's instructions, or an invariant or Avoid line of another card. A line that describes
+  the behaviour, on a card or in a doc, comment or docstring, does not.
+  Never infer a new project-wide ruling from a local decision.
 * Require recorded evidence or an owner ruling for the principle as scoped. A test can prove
   behaviour; it does not by itself establish a principle. Keep independent safety intent explicit
   even where code or tests enforce it.
@@ -138,7 +143,8 @@ card for a service with paths, a workflow, gotchas and invariants, written for a
   in it, a skill or agent text, the project's instructions or a card that fits it better (a sibling
   whose subject it is, or a general card such as principles or interface). If so, drop the line or
   link there. If this card is its best home, keep it here and make the other card link to it.
-  A prohibition or safety rule stays on the card unless it is written out elsewhere: code that
+  A prohibition or safety rule stays on the card unless it is written out elsewhere (for an
+  invariant: as a rule, see "Invariant admission"): code that
   merely behaves that way is not enough.
 * Another subject's detail goes on its card (check it is there; add it there, short) and this card
   links to it. Link to an existing general design rule on the project's principles or interface card.
