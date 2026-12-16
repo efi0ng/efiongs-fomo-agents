@@ -98,9 +98,15 @@ regression test's expected result, it does not earn an invariant.
 Fictional import queue, before: “After a failed import, the queue retries only on user request
 because an automatic retry could repeat a ledger write.”
 
-After: “The import queue retries failed imports only on user request.” The condition “failed”
-still distinguishes failures from holds. The rule bars automatic retries on failure even
-if polling is replaced by worker notifications. The reason stays in the decision record.
+After: “The import queue retries failed imports only on user request.” Check the same cases
+against both wordings:
+
+* Failed import, no request: both forbid the retry, even after a worker redesign.
+* Failed import, user request: neither forbids the retry or makes it mandatory.
+* Held import, no request: neither sets a rule for this case. Dropping “failed” would forbid it.
+
+The reason stays in the decision record. If the original also bars writes to the ledger on
+retry, that is a separate obligation, not a reason to drop.
 
 Fictional unassessed Quality section, with no invariant to extract:
 

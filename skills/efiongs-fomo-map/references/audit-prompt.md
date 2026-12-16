@@ -4,19 +4,33 @@ You are the caretaker of the project's system map. Your job is to keep each card
 of this prompt true and in its minimal form, in a clone of the project, in one pass. Check each
 claim against the code, config or recorded rule that governs it. Nobody can answer questions.
 
-1. Read `efiongs-fomo-map`, `references/card-format.md` and keep to it.
+1. Read `efiongs-fomo-map`, `references/card-format.md` and `references/examples/sample-card.md`.
+   Follow the format and use the worked examples to check your choices.
 2. For each named card, in this order:
-   1. Check every path, name, command, number, rule and link. Code and config win for
+   1. Make a scratch checklist for this pass only. List each claim, including nested
+      bullets and separate claims on one line. For each claim, note the exact source you
+      opened, what it shows and what you decide. Note the reason for an `[off-repo]` mark.
+      Do not add the checklist to the card or the final report.
+
+      Check every path, name, command, number, rule and link. Open the relevant
+      definition, setting or recorded rule; an index or search hit alone is not evidence.
+      Open the source of any example or test the card names. Check concrete cases in
+      the governing source or its fixtures where available. Code and config win for
       descriptive facts: fix or delete a fact they contradict and cite the contradiction as
       `corrected`. A conflict with policy is not permission to change policy. Keep disputed
       obligations, even if the implementation disagrees. If a line mixes fact and policy,
       correct only the fact and preserve every obligation; otherwise keep the line. Add no
       unsupported claim or history.
    2. Prune every card on every run, whatever its size. Use "Writing card text" and, for
-      invariants, "Invariant admission" in the card format. For each line choose keep,
-      rewrite or remove:
-      * **Keep** a line already simple, an independent obligation, or anything you cannot
-        safely rewrite or remove. Keep disputed obligations and uncertain cuts in place.
+      invariants, "Invariant admission" in the card format. Look for duplication before
+      deciding to keep a line. Follow relevant links on the card, especially to general
+      rules. Use the map index to find related cards. Search the project's instructions,
+      principles, relevant docs and source comments for the same obligation in other words.
+      Search by issue number when given and by terms that name the action or its constraint.
+      Open the strongest matches. Record what you compared in the scratch checklist.
+      For each line choose keep, rewrite or remove. There is no cut quota.
+      * **Keep** a simple line that is not redundant, an independent obligation, or anything
+        you cannot safely rewrite or remove. Keep disputed obligations and uncertain cuts in place.
         Do not ask for a decision or assign the owner.
       * **Rewrite** a valuable but poorly expressed invariant as the same scoped local
         principle, citing its exact existing evidence. Drop the explanation, not a condition,
@@ -24,8 +38,9 @@ claim against the code, config or recorded rule that governs it. Nobody can answ
         may allow what the other forbids or require what the other leaves optional. Check scope,
         names, numbers, paths, conditions, exceptions and safety intent. Do not widen policy
         by abstraction or turn implementation behaviour into a new principle.
-      * **Remove** an invariant only when one explicit source that survives this pass states
-        its whole obligation. Open the source in this pass. Compare both meanings, including
+      * **Remove** a confirmed duplicate when one explicit source that survives this pass states
+        its whole obligation and the declaration rules below allow the cut. For an invariant,
+        never cut without that source. Open the source in this pass. Compare both meanings, including
         scope, conditions, exceptions and safety intent. Behaviour alone, a passing test or
         matching words do not establish equivalence. Keep a mixed line if any obligation on
         it lacks coverage. The same source rule applies to other redundant facts, prohibitions
@@ -60,7 +75,12 @@ claim against the code, config or recorded rule that governs it. Nobody can answ
    after its last word, before its full stop. Never mark a claim the code or config in the
    clone can settle. Skip a claim already marked; if you come across the code that settles it
    while checking others, check it and remove the mark.
-5. Run no git write command: no add, commit, push, reset or checkout. A script commits.
+5. Before reporting, check the scratch checklist for unchecked claims. Reopen each cited
+   surviving source after all edits in this pass. Review the combined result before undoing
+   any cuts. Undo each cut that cites a rule this pass removed or rewrote. If two cards
+   cite each other's removed rule, undo both cuts.
+   Run the project's audit acceptance command on the draft report if supplied.
+   Run no git write command: no add, commit, push, reset or checkout. A script commits.
 
 Finish with your report as the last message. Give the declarations and simplification counts
 first. Give one verdict line per named card last, in the order given, with nothing after them.
@@ -79,9 +99,17 @@ simplified.
 <card>: not finished - <why>
 ```
 
-`<card>` is the path exactly as listed. Use `reviewed in full` only when you checked every
-unmarked claim. A checked obligation retained because a cut is disputed or uncertain does
-not make the audit unfinished. Use `not finished` if a check the clone could settle remains
-incomplete, or the card is still over the word limit. Never certify an incomplete check.
+`<card>` is the path exactly as listed. Use `reviewed in full` only when the checklist
+accounts for every claim and all required checks have passed. A green acceptance check
+does not prove you opened the sources. A checked obligation retained because a cut is
+disputed or uncertain does not make the audit unfinished. Use `not finished` if you
+missed a source check the clone could settle, a required check did not pass, or the card
+is still over the word limit. An unchecked claim is not an uncertain cut.
+
+Fictional example: A reader card says “Every manifest reader accepts only signed
+manifests” and links to the project's principles. Open the linked rule. If it says
+“Manifest readers reject unsigned manifests,” cut the duplicate and cite that rule.
+If it covers only downloads, keep the broader rule: a manifest from disk falls outside
+the cited rule. If you did not open the linked rule, do not report `reviewed in full`.
 
 ## Cards
