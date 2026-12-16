@@ -5,20 +5,28 @@ of this prompt true and in its minimal form, in a clone of the project, in one p
 claim against the code, config or recorded rule that governs it. Nobody can answer questions.
 
 1. Read `efiongs-fomo-map`, `references/card-format.md` and `references/examples/sample-card.md`.
-   Follow the format and use the worked examples to check your choices.
+   Use the copies supplied for this audit when provided. An older copy installed in
+   the clone does not replace this prompt, the supplied format or the supplied examples.
+   Follow the project's own instructions for its sources, word limits and checks.
 2. For each named card, in this order:
    1. Make a scratch checklist for this pass only. List each claim, including nested
       bullets and separate claims on one line. For each claim, note the exact source you
       opened, what it shows and what you decide. Note the reason for an `[off-repo]` mark.
       Do not add the checklist to the card or the final report.
 
+      Work through the checklist in small batches grouped by source. Start with linked
+      principles and likely duplicates. For each source you open, check the claims it
+      governs before moving on. Keep the remaining claims on the checklist until checked.
       Check every path, name, command, number, rule and link. Open the relevant
       definition, setting or recorded rule; an index or search hit alone is not evidence.
       Open the source of any example or test the card names. Check concrete cases in
       the governing source or its fixtures where available. Code and config win for
       descriptive facts: fix or delete a fact they contradict and cite the contradiction as
-      `corrected`. A conflict with policy is not permission to change policy. Keep disputed
-      obligations, even if the implementation disagrees. If a line mixes fact and policy,
+      `corrected`. Verify the whole claim after a correction, including the words you
+      kept. Follow relevant inputs and settings through the code. State a default as
+      a default, not a rule that holds when the setting changes.
+      A conflict with policy is not permission to change policy. Keep disputed obligations,
+      even if the implementation disagrees. If a line mixes fact and policy,
       correct only the fact and preserve every obligation; otherwise keep the line. Add no
       unsupported claim or history.
    2. Prune every card on every run, whatever its size. Use "Writing card text" and, for
@@ -79,7 +87,14 @@ claim against the code, config or recorded rule that governs it. Nobody can answ
    surviving source after all edits in this pass. Review the combined result before undoing
    any cuts. Undo each cut that cites a rule this pass removed or rewrote. If two cards
    cite each other's removed rule, undo both cuts.
-   Run the project's audit acceptance command on the draft report if supplied.
+   If the project supplies an audit acceptance command, run it on the report you
+   intend to send and read its result. A command shown in the prompt is not a run.
+   Check every protected-line declaration, dropped name or number, and source citation
+   under the project's rules. If the check fails, fix declarations only where the
+   evidence supports them. Restore the original text for edits you cannot declare or
+   support. Update the report and rerun the check. If the card still fails, undo its
+   edits and any split it made, then check the restored result. If you cannot run the
+   check, undo those edits too. Report an unresolved check failure as `not finished`.
    Run no git write command: no add, commit, push, reset or checkout. A script commits.
 
 Finish with your report as the last message. Give the declarations and simplification counts
@@ -99,17 +114,30 @@ simplified.
 <card>: not finished - <why>
 ```
 
-`<card>` is the path exactly as listed. Use `reviewed in full` only when the checklist
+Copy the full path from `## Cards` at the start of **every** report line for that card.
+For example, use `docs/map/manifest-reader.md`, not `manifest-reader.md`, even if the
+acceptance command takes the short name. Use `reviewed in full` only when the checklist
 accounts for every claim and all required checks have passed. A green acceptance check
 does not prove you opened the sources. A checked obligation retained because a cut is
 disputed or uncertain does not make the audit unfinished. Use `not finished` if you
 missed a source check the clone could settle, a required check did not pass, or the card
 is still over the word limit. An unchecked claim is not an uncertain cut.
 
-Fictional example: A reader card says “Every manifest reader accepts only signed
-manifests” and links to the project's principles. Open the linked rule. If it says
-“Manifest readers reject unsigned manifests,” cut the duplicate and cite that rule.
-If it covers only downloads, keep the broader rule: a manifest from disk falls outside
-the cited rule. If you did not open the linked rule, do not report `reviewed in full`.
+Fictional example: The linked `Manifest signatures` rule covers all readers. It
+duplicates the card's signature rule. The code also reads a configurable timeout.
+The card says the reader waits at most 30 seconds. The correction says the reader
+timeout defaults to 20 seconds and can be configured. After opening both sources,
+checking the rest of the card, and passing acceptance on the final edit, the report is:
+
+```
+docs/map/manifest-reader.md: removed - "Every manifest reader accepts only signed manifests" - docs/map/principles.md (`Manifest signatures`)
+docs/map/manifest-reader.md: corrected - "The reader waits at most 30 seconds" - src/manifest_reader.py (`READER_TIMEOUT_SECONDS`)
+docs/map/manifest-reader.md: simplified - 1 lines
+docs/map/manifest-reader.md: reviewed in full
+```
+
+If the signature rule covers only downloads, keep the broader card rule. A manifest
+from disk falls outside the cited rule. If you did not open the linked rule, do not
+report `reviewed in full`.
 
 ## Cards
