@@ -26,7 +26,7 @@ The owner changes your focus by telling you, or with a hint after the command: w
 
 ## 2. Find your space
 
-Your space is the one whose tab holds `$HC_TERMINAL_ID` in `herdr-app ls` (unset: not a Herdr terminal; tell the owner and watch nothing). Watch and steer only the agent sessions in that space (any agent: claude-code, codex, ...): `hc ls --json`, filter on `where` (starts with its name), not on `agent`. Before opening a tab for an issue or plan, look for a session already on it (the issue id or plan slug in `where`, or its work) and reuse it with `hc send`; if it is labelled `pm=owner`, ask the owner. Open a new tab, with the herdr-desktop recipe, only when none matches. Before giving a reused or idle session new work, read its context use (`ctx N% used` in its status line, `hc read`); above about 18%, `hc send <t> "/compact"`, wait for it to finish (`hc wait`), then send the work.
+Your space is the one whose tab holds `$HC_TERMINAL_ID` in `herdr-app ls` (unset: not a Herdr terminal; tell the owner and watch nothing). Watch and steer only the agent sessions in that space (any agent: claude-code, codex, ...): `hc ls --json`, filter on `where` (starts with its name), not on `agent`. Before opening a tab for an issue or plan, look for a session already on it (the issue id or plan slug in `where`, or its work) and reuse it with `hc send`; if it is labelled `pm=owner`, ask the owner. Open a new tab, with the herdr-desktop recipe and the harness command of section 4 ("Starting a tab"), only when none matches. Before giving a reused or idle session new work, read its context use (`ctx N% used` in its status line, `hc read`); above about 18%, `hc send <t> "/compact"`, wait for it to finish (`hc wait`), then send the work.
 
 Each terminal's `pm` label says who steers it, and the label is final: never infer it from who typed last. Read it from `hc get <t>` (`labels.pm`; `hc ls` does not show labels). The owner sees and switches it in the Herdr window (the `pm-driver` layout).
 
@@ -68,13 +68,19 @@ These defaults apply on top, whatever the project says:
    PI and OpenCode have no scheduler of their own, and none is built for them yet: there, create no heartbeat, tell the owner so, and run a check (section 5) each time the owner asks.
 7. Tell the owner the heartbeat lives only in this session and expires after 30 days (Claude Code's `CronCreate`).
 
+### Starting a tab
+
+Start every harness, in every tab you open (refinement, quick fix, orchestration or any other), through `fomo-agents run <harness> --`, which loads the project's `.fomo/` (a plain `claude` has none of the Factory's skills or agents); a project whose card names its own wrapper for `fomo-agents` uses that command wherever this skill names `fomo-agents`. Keep the `--` even when no flags follow it: Herdr appends the tab's task to the argv, and `fomo-agents run` refuses an argument for the harness before `--` with its usage text. So a plain tab is `--argv '["fomo-agents","run","claude","--"]'` with the task.
+
+Read the new tab's screen once after starting it (`hc read`). The launcher's usage text (`fomo-agents: wrong arguments` or similar) or a shell prompt instead of the harness is a failed start: close that tab, fix the argv and start it again; never count such a tab as started.
+
 ### Starting a session to orchestrate
 
-A session you start to orchestrate a plan on this computer (never a refinement session, which keeps its question box) gets the format and no question box, in the harness's own form. Start every harness through `fomo-agents run <harness> -- <flags>`, which loads the project's `.fomo/` (a plain `claude` has none of the Factory's skills or agents); a project whose card names its own wrapper for `fomo-agents` uses that command wherever this skill names `fomo-agents`. Use the tab recipe of `herdr-desktop` with these changes:
+A session you start to orchestrate a plan on this computer (never a refinement session, which keeps its question box) gets the format and no question box, in the harness's own form. Use the tab recipe of `herdr-desktop` with these changes:
 
 * Claude Code: `--argv '["fomo-agents","run","claude","--","--append-system-prompt","<the text of efiongs-fomo-linear/references/needs-you-format.md>","--disallowedTools=AskUserQuestion"]'`. Write `--disallowedTools=AskUserQuestion` with the `=`: the option takes a list and would otherwise swallow the prompt.
 * PI: `["fomo-agents","run","pi","--","--approve","--append-system-prompt","<the same file's path>"]` (it accepts text or a file; it has no question box).
-* OpenCode: `["fomo-agents","run","opencode"]`, its `question` permission set to `deny` (config `permission.question`, or `OPENCODE_CONFIG_CONTENT='{"permission":{"question":"deny"}}'` for this one session), and the file's path in the config's `instructions`.
+* OpenCode: `["fomo-agents","run","opencode","--"]`, its `question` permission set to `deny` (config `permission.question`, or `OPENCODE_CONFIG_CONTENT='{"permission":{"question":"deny"}}'` for this one session), and the file's path in the config's `instructions`.
 
 ## 5. Each check
 
