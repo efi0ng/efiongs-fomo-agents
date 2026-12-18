@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.2.5
+
+`efiongs-fomo-pm`: the PM heartbeat runs about every 15 minutes, off the `:00` minute (e.g. `7-59/15 * * * *`), instead of every 5. A running PM keeps its old heartbeat until it is started again.
+
 ## 2.2.4
 
 suite v0.20261217.1 -> v0.20261217.2
