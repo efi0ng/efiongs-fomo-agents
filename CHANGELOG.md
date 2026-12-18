@@ -1,5 +1,27 @@
 # Changelog
 
+## 2.2.6
+
+suite v0.20261217.2 -> v0.20261218.0
+cistore 0.7.1 -> 0.7.1
+dev-pod 1.2.1 -> 1.2.2
+fomo 0.2.0 -> 0.2.0
+fomo-agents 1.5.0 -> 1.5.0
+job-runner 0.1.17 -> 0.1.17
+linear 0.2.0 -> 0.2.0
+map-check 1.8.1 -> 1.8.1
+model-use 0.1.0 -> 0.1.0
+needs-you 0.3.9 -> 0.3.9
+pages 0.1.0 -> 0.1.0
+plan 0.1.5 -> 0.1.5
+pod-check 0.1.5 -> 0.1.5
+pod-login 0.1.0 -> 0.1.0
+pod-pool 0.13.0 -> 0.13.1
+quality 0.1.0 -> 0.1.0
+release 0.1.0 -> 0.1.0
+review 0.9.3 -> 0.9.3
+soak-check 0.1.5 -> 0.1.5
+
 ## 2.2.5
 
 `efiongs-fomo-pm`: the PM heartbeat runs about every 15 minutes, off the `:00` minute (e.g. `7-59/15 * * * *`), instead of every 5. A running PM keeps its old heartbeat until it is started again.
