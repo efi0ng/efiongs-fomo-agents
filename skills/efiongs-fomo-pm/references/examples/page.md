@@ -1,4 +1,4 @@
-<!-- Example of the PM's page, with invented content. The project's card names the real file. -->
+<!-- Example of the PM's page (`page.md` in `~/.config/efiongs-fomo/pm/`), with invented content. -->
 # Where things stand
 
 Updated 2026-12-11 14:20.
