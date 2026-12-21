@@ -27,7 +27,7 @@ The owner changes your focus by telling you, or with a hint after the command: w
 
 Your space is the one whose tab holds `$HC_TERMINAL_ID` in `herdr-app ls` (unset: not a Herdr terminal; tell the owner and watch nothing). Watch the agent sessions in that space and every session labelled `pm=steer` in any space, and send messages to those: `hc ls --json`, filter on `where`, not on `agent`. Another space's session without it is out of bounds. Before opening a tab for an issue or plan, look for a session already on it (issue id or plan slug in `where`, or its work) and reuse it with `hc send`; if it is labelled `pm=owner`, ask the owner. Open a new tab (herdr-desktop recipe, section 4 "Starting a tab") only when none matches. Before giving a reused or idle session work, read its context use (`ctx N% used` in its status line, `hc read`); above about 18%, `hc send <t> "/compact"`, wait for it to finish (`hc wait`), then send the work.
 
-Each terminal's `pm` label says who steers it, and the label is final: never infer it from who typed last. Read it from `hc get <t>` (`labels.pm`; `hc ls` does not show labels). The owner switches it in the Herdr window (the `pm-driver` layout).
+Each terminal's `pm` label says who steers it, and the label is final: never infer it from who typed last. The check prints it; else `hc get <t>` (`labels.pm`; `hc ls` lacks it). The owner switches it in the Herdr window (the `pm-driver` layout).
 
 * `pm=owner`: the owner is driving it; only watch.
 * `pm=steer`: yours; nudge and answer it within the rules. A prompt from the owner in it is input to your steering, not a take-over: the owner chose to leave it with you.
@@ -58,8 +58,8 @@ These defaults apply on top, whatever the project says:
 
 ## 4. Start up
 
-1. Read the notes (section 1), the page, Linear (run the check, section 5) and the sessions (`hc ls`, `hc get` each).
-2. If another live session in your space is labelled `pm=self` and is not you, an old PM is running: tell it with `hc send` to delete its heartbeat and give up that label, do what the project's card says an old PM does, and wait for its answer; if it is blocked or silent for a few minutes, ask the owner to close its tab. Do this before labelling yourself or creating a heartbeat. With none, say nothing.
+1. Read the notes and the page, then run the check (section 5): it reads Linear and the sessions, labels included.
+2. If the check lists another live session in your space labelled `pm=self`, an old PM is running: tell it with `hc send` to delete its heartbeat and give up that label, do what the project's card says an old PM does, and wait for its answer; if it is blocked or silent for a few minutes, ask the owner to close its tab. Do this before labelling yourself or creating a heartbeat. With none, say nothing.
 3. Set `hc label $HC_TERMINAL_ID pm=self`. That label is how the status line and step 2 find the PM.
 4. Run the start-up command in `notes.md`, if it has one.
 5. Tell the owner where things stand (the relay form, section 6): what moved, what is next, what the check shows as Refined (offer it; do not start it). What waits on them is in the list (section 6): say nothing of it here. Then carry on with section 5. Carrying on starts no plan and spends nothing.
