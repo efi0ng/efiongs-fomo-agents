@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.3.3
+
+The PM skill's start-up reads the sessions and their `pm` labels from the check (`fomo pm-check`) instead of reading them again with `hc ls` and `hc get`.
+
 ## 2.3.2
 
 suite v0.20261220.5 -> v0.20261220.6
