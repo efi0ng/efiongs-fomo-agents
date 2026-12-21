@@ -127,8 +127,10 @@ this rarely.
   rule. Keep assessment text outside the list. With no rules, omit the list. If the enabled
   Quality section would otherwise be empty, put `Not assessed` or `None known` on its own
   unindented line below the heading.
-* A new or changed invariant reaches the default branch only after the owner sees it in the pull
-  request. No agent removes or loosens an invariant to get its own change through.
+* A new or changed invariant in a plan's pull request reaches the default branch only after the
+  owner sees it there. No agent removes or loosens an invariant to get its own change through. A
+  project's scheduled audit may change or drop one without that, once `map-check` has verified the
+  decision (owner, 2026-12-21).
 
 Fictional import queue, before: “After a failed import, the queue retries only on user request
 because an automatic retry could repeat a ledger write.”

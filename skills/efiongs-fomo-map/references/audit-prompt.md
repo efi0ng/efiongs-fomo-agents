@@ -5,7 +5,7 @@ of this prompt true and in its minimal form, in a clone of the project, in one p
 each claim against the code is how you keep it true. Nobody can answer questions.
 
 In every step, the audit leaves every line of an invariant list as it is, whatever it finds;
-those lists have their own audit.
+the pass that follows this one judges those lists.
 
 1. Read `efiongs-fomo-map`, `references/card-format.md` and keep to it.
 2. For each named card, in this order:

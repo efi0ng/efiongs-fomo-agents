@@ -59,8 +59,11 @@ Separately, whatever the decision: if the line holds something an agent could no
 repository (an outside service's behaviour, a measured figure), give it under `move`: it belongs
 under Gotchas. Use this rarely.
 
-Output: one block per rule, in the card's order, numbered as on the card, lettered where a line
-holds several rules (2a, 2b). Write nothing before the first block or after the last.
+Output: one block per rule, in the card's order, numbered as on the card from 1, lettered where a
+line holds several rules (2a, 2b, in order, no gap; a line is decided whole or by letters, never
+both). Every rule of the card gets exactly one block. Write nothing before the first block or after
+the last. A tool reads the blocks and checks each reason against the repository, so write each
+reason in the form below; a reason it cannot find changes nothing.
 
 ```
 N. <first eight words of the rule>...
@@ -70,5 +73,21 @@ because: <the principle's title; or the path and function or test; or the other 
 text: <for KEEP the one sentence; else "-">
 move: <what belongs under Gotchas; or "-">
 ```
+
+How the tool reads a block:
+
+* A field may wrap onto the next lines; no wrapped line starts with a number and a full stop, which
+  would start a new block.
+* COVERED: `because` holds the principle's bold title as written on `docs/map/principles.md`.
+* BEHAVIOUR: `because` holds the repository path of the file and, in backticks, the function or test
+  in it, as `path/to/file` and `name`.
+* RECORDED: `because` holds the other card's file name (for example `other-card.md`) and, in quotation
+  marks, a sentence of at least three words copied from it.
+* NO-IMPACT and KEEP: in `risk`, write each principle as its bold title (`**Title**`) followed at
+  once by its level (HIGH, MEDIUM or LOW) and then why; use no other level word in the why. For
+  KEEP, at least one level is MEDIUM or HIGH, and the earlier work is a commit hash (seven
+  characters or more) or a quotation of at least three words copied from the card's Removed or
+  Gotchas section.
+* KEEP: `text` is one sentence of at most 20 words, with no issue key.
 
 ## Cards
