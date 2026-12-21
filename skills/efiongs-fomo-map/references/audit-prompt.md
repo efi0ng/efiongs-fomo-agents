@@ -34,7 +34,7 @@ the pass that follows this one judges those lists.
       coherent topic to a new card in `docs/map/`, its text moved whole (it may be simplified
       as in step 2, losing nothing), leave a one-line pointer to the new card on the old one,
       give the new card the format's front matter (`paths` covering the code the moved claims
-      describe) and sections, and add its row to `docs/map/README.md`. Never leave a card over
+      describe) and sections, and add its one row to `docs/map/README.md`, changing no other line there. Never leave a card over
       the limit: if it still is, undo every change to it and report it `not finished`.
 3. Change nothing but the named cards, except what a split needs: the new card file and
    `docs/map/README.md`. No other file, and no file renamed or deleted.
