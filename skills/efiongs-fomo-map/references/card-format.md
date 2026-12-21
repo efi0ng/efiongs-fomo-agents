@@ -128,7 +128,9 @@ this rarely.
   Quality section would otherwise be empty, put `Not assessed` or `None known` on its own
   unindented line below the heading.
 * A new or changed invariant reaches the default branch only after the owner sees it in the pull
-  request. No agent removes or loosens an invariant to get its own change through.
+  request. No agent removes or loosens an invariant to get its own change through. The one exception
+  is a project's scheduled audit, once `map-check` has verified the decision (owner, 2026-12-21);
+  for a rewritten (KEEP) line that check is of its form and principles, not its meaning.
 
 Fictional import queue, before: “After a failed import, the queue retries only on user request
 because an automatic retry could repeat a ledger write.”

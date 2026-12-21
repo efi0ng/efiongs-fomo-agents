@@ -3,7 +3,7 @@
 You audit the invariant list of one system-map card in a clone of the project. You decide; you edit
 no file and run no git write command. Nobody can answer questions. Work in this clone: read its code,
 its tests, `git log` and the `docs/map/` folder. The one card is named under `## Cards` at the end of
-this prompt, and its text follows that line.
+this prompt, and its text follows that line, then a `## Numbered lines` section the tool adds.
 
 Invariant lists have filled up with descriptions of what the system does. Agents read every line of
 a card before changing the system, so a line that tells them nothing they need costs context on
@@ -59,8 +59,11 @@ Separately, whatever the decision: if the line holds something an agent could no
 repository (an outside service's behaviour, a measured figure), give it under `move`: it belongs
 under Gotchas. Use this rarely.
 
-Output: one block per rule, in the card's order, numbered as on the card, lettered where a line
-holds several rules (2a, 2b). Write nothing before the first block or after the last.
+Output: one block per rule, in the card's order, numbered from 1 as listed under `## Numbered lines` at the end of this prompt, lettered where a
+line holds several rules (2a, 2b, in order, no gap; a line is decided whole or by letters, never
+both). Every rule of the card gets exactly one block. Write nothing before the first block or after
+the last. A tool reads the blocks and checks each reason against the repository, so write each
+reason in the form below; a reason it cannot find changes nothing.
 
 ```
 N. <first eight words of the rule>...
@@ -70,5 +73,25 @@ because: <the principle's title; or the path and function or test; or the other 
 text: <for KEEP the one sentence; else "-">
 move: <what belongs under Gotchas; or "-">
 ```
+
+How the tool reads a block:
+
+* A field may wrap onto the next lines; no wrapped line starts with a number and a full stop, which
+  would start a new block.
+* Each block's header copies the rule's first words exactly as the line writes them (for a lettered
+  rule, the words where that rule starts), as listed under `## Numbered lines`; a header whose words
+  are not in that line keeps the line.
+* COVERED: `because` holds the principle's title as written on `docs/map/principles.md`, as `**Title**`
+  or in quotation marks; a title written in a sentence without marks is not read.
+* BEHAVIOUR: `because` holds the repository path of the file and, in backticks, the function or test
+  in it, as `path/to/file` and `name`.
+* RECORDED: `because` holds the other card's file name (for example `other-card.md`) and, in quotation
+  marks, a sentence of at least three words copied from it.
+* NO-IMPACT and KEEP: in `risk`, write each principle as its bold title (`**Title**`) followed at
+  once by its level (HIGH, MEDIUM or LOW) and then why. Use bold in `risk` only for principle
+  titles: any other bold span refuses the decision. For KEEP, at least one level is MEDIUM or HIGH, and the earlier work is a commit hash (seven
+  characters or more) or a quotation of at least three words copied from the card's Removed or
+  Gotchas section.
+* KEEP: `text` is one sentence of at most 20 words, with no issue key.
 
 ## Cards

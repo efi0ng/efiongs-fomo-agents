@@ -5,7 +5,7 @@ of this prompt true and in its minimal form, in a clone of the project, in one p
 each claim against the code is how you keep it true. Nobody can answer questions.
 
 In every step, the audit leaves every line of an invariant list as it is, whatever it finds;
-those lists have their own audit.
+the pass that follows this one judges those lists.
 
 1. Read `efiongs-fomo-map`, `references/card-format.md` and keep to it.
 2. For each named card, in this order:
@@ -34,7 +34,7 @@ those lists have their own audit.
       coherent topic to a new card in `docs/map/`, its text moved whole (it may be simplified
       as in step 2, losing nothing), leave a one-line pointer to the new card on the old one,
       give the new card the format's front matter (`paths` covering the code the moved claims
-      describe) and sections, and add its row to `docs/map/README.md`. Never leave a card over
+      describe) and sections, and add its one row to `docs/map/README.md`, changing no other line there. Never leave a card over
       the limit: if it still is, undo every change to it and report it `not finished`.
 3. Change nothing but the named cards, except what a split needs: the new card file and
    `docs/map/README.md`. No other file, and no file renamed or deleted.
