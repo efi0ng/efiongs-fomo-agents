@@ -1,5 +1,9 @@
 # Changelog
 
+## 3.0.2
+
+The plan report and the PR report templates carry the FOMO logo, 48 px, left of the title block in their header (inline, decorative). Reports made from them show it once this package is installed.
+
 ## 3.0.1
 
 The map skill, its card format, the caretaker prompt and the map steward say "map caretaker" where they said "map audit", after the rename in the suite. `Card-reviewed:` keeps its name. Prose only.
