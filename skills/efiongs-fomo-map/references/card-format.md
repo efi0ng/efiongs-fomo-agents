@@ -129,7 +129,7 @@ this rarely.
   unindented line below the heading.
 * A new or changed invariant reaches the default branch only after the owner sees it in the pull
   request. No agent removes or loosens an invariant to get its own change through. The one exception
-  is a project's scheduled audit, once `map-check` has verified the decision (owner, 2026-12-21);
+  is a project's map caretaker, once `map-check` has verified the decision (owner, 2026-12-21);
   for a rewritten (KEEP) line that check is of its form and principles, not its meaning.
 
 Fictional import queue, before: “After a failed import, the queue retries only on user request
@@ -166,8 +166,8 @@ card for a service with paths, a workflow, gotchas and invariants, written for a
 * Issue numbers only, where something was introduced (never on an invariant). No dates, no "owner"/"agent" tags, no
   evidence (run ids, timings, counts), no history, no deliberation or trade-off notes, no test file
   names: git history and the issues keep them.
-* `[off-repo]` after a claim (before its full stop) means the map audit could not check it against
-  the repository (live setting, measured number, fetched binary's behaviour). Only the map audit
+* `[off-repo]` after a claim (before its full stop) means the map caretaker could not check it against
+  the repository (live setting, measured number, fetched binary's behaviour). Only the map caretaker
   adds or removes it. It is not a link.
 * Outside principles and invariants, use a short reason only where an agent would otherwise
   misapply the rule. For principles and invariants, state the rule and its scope without a reason.

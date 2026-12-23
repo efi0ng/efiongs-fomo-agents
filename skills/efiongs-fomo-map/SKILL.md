@@ -37,11 +37,11 @@ A checkout that has no `.fomo-bin/fomo` yet (a `fomo-agents` older than the rele
 * `cards --json`: the cards as data (`name`, `text`, `paths`, `reviewed`, `has_front_matter`,
   `sections`). `reviewed` is `{commit, date}` or null. A project's own checks read cards from here
   instead of parsing them again.
-* `queue`: the map audit's order: never-reviewed cards first (oldest card first), then the oldest
+* `queue`: the map caretaker's order: never-reviewed cards first (oldest card first), then the oldest
   reviews. An edit or a `Card-checked:` line never moves a card.
-* `Card-reviewed: docs/map/<card>.md`: a line in a commit of the map audit, the only record that
+* `Card-reviewed: docs/map/<card>.md`: a line in a commit of the map caretaker, the only record that
   every claim on the card was checked against the code. Plans and the steward never write it.
-  The audit's prompt is `references/audit-prompt.md`; `references/invariant-audit-prompt.md` is the
+  The caretaker's prompt is `references/audit-prompt.md`; `references/invariant-audit-prompt.md` is the
   decide-only prompt for an invariant list, and a tool to apply its decisions is to follow.
 * `lookup PATH...`: one line per path, `<path>: <card>.md, <card>.md` (every card whose `paths`
   cover it, sorted), `<path>: no card`, or `<path>: excluded (map file|synced copy)` (the exclusions
