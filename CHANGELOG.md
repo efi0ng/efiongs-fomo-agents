@@ -1,5 +1,9 @@
 # Changelog
 
+## 3.0.1
+
+The map skill, its card format, the caretaker prompt and the map steward say "map caretaker" where they said "map audit", after the rename in the suite. `Card-reviewed:` keeps its name. Prose only.
+
 ## 3.0.0
 
 suite v0.20261223.1 -> v0.20261223.2
