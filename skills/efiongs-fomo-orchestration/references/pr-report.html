@@ -69,11 +69,12 @@ details.sec > summary { cursor: pointer; padding: 10px 14px; }
 .shots figure { margin: 0; background: var(--panel); border: 1px solid var(--rule); border-radius: 6px; padding: 8px; display: grid; gap: 6px; }
 .shots img { width: 100%; height: auto; border-radius: 3px; }
 .shots figcaption { color: var(--muted); font-size: .88rem; }
-header { display: flex; gap: 16px; align-items: flex-start; } header > div { min-width: 0; flex: 1; }
+.hrow { display: flex; gap: 16px; align-items: flex-start; } .hrow > div { min-width: 0; flex: 1; overflow-wrap: anywhere; }
 svg.logo { flex: none; width: 48px; min-width: 48px; height: 48px; }
 </style>
 </head><body><main>
 <header>
+  <div class="hrow">
   <svg class="logo" viewBox="0 0 256 256" aria-hidden="true">
     <rect width="256" height="256" rx="48" fill="#111425"/>
     <rect x="6" y="6" width="244" height="244" rx="42" fill="none" stroke="#3E4680" stroke-width="12"/>
@@ -86,11 +87,12 @@ svg.logo { flex: none; width: 48px; min-width: 48px; height: 48px; }
     <h1>{{ISSUE}} · {{PLAN_TITLE}}</h1>
     <p class="meta">PR report, {{DATE}}. Plan slug <code>{{SLUG}}</code>. Head commit <code>{{HEAD_COMMIT}}</code>.</p>
     <p class="meta">{{THE BUILT-AT LINE: Built at <code>sha</code>. After it: ...}}</p>
-    <!-- OPTIONAL, each only when the data file has the line; otherwise leave it out. Never write "Approve, or say what to change". -->
-    <p class="note"><span>You decide:</span> {{THE DECISION: a spend, a choice, a product change}}</p>
-    <p class="note bad"><span>Still red:</span> {{WHAT: a red check or a confirmed bug not fixed}}</p>
-    <!-- END OPTIONAL -->
   </div>
+  </div>
+  <!-- OPTIONAL, each only when the data file has the line; otherwise leave it out. Never write "Approve, or say what to change". -->
+  <p class="note"><span>You decide:</span> {{THE DECISION: a spend, a choice, a product change}}</p>
+  <p class="note bad"><span>Still red:</span> {{WHAT: a red check or a confirmed bug not fixed}}</p>
+  <!-- END OPTIONAL -->
 </header>
 
 <section>
