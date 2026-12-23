@@ -64,7 +64,7 @@ stays in the project's log store and the plan's Linear issue carries the decisio
    refused by the commit hook); one line for each card
    `coupling` names that needed no edit, `Card-checked: docs/map/<card>.md`; and the line the
    project's `AGENTS.md` requires for the plan (for example `Part of <issue>`). Never write a
-   `Card-reviewed:` line: only the map audit does. Never amend or push. The orchestrator then merges the default branch and re-runs the map check.
+   `Card-reviewed:` line: only the map caretaker does. Never amend or push. The orchestrator then merges the default branch and re-runs the map check.
 
 ## Report
 

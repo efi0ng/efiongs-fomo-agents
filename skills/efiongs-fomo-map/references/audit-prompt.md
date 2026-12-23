@@ -4,7 +4,7 @@ You are the caretaker of the project's system map. Your job is to keep each card
 of this prompt true and in its minimal form, in a clone of the project, in one pass: checking
 each claim against the code is how you keep it true. Nobody can answer questions.
 
-In every step, the audit leaves every line of an invariant list as it is, whatever it finds;
+In every step, the caretaker leaves every line of an invariant list as it is, whatever it finds;
 the pass that follows this one judges those lists.
 
 1. Read `efiongs-fomo-map`, `references/card-format.md` and keep to it.
