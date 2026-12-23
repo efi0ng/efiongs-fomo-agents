@@ -161,8 +161,8 @@ func TestPlanReportTemplateHasItsSectionsInOrderAndIsSelfContained(t *testing.T)
 	if strings.Contains(page, `class="lead"`) || strings.Contains(page, "leadgrid") {
 		t.Error("the lead layout is back")
 	}
-	if !strings.Contains(page, "<style>") || !strings.Contains(page, "<svg ") {
-		t.Error("the page lacks its style or svg")
+	if !strings.Contains(page, "<style>") || !strings.Contains(page, `class="svgwrap"`) {
+		t.Error("the page lacks its style or step-flow drawing")
 	}
 	if !strings.Contains(page, "{{PURPOSE}}") {
 		t.Error("the page lacks {{PURPOSE}}")

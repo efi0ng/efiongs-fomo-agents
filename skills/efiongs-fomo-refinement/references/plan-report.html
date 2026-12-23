@@ -72,15 +72,27 @@ svg .num { font-weight: 700; } svg .arrow { stroke: var(--muted); fill: none; st
 details.sec { background: var(--panel); border: 1px solid var(--rule); border-radius: 6px; }
 details.sec > summary { cursor: pointer; padding: 10px 14px; }
 .secbody { display: grid; gap: 12px; padding: 4px 14px 16px; }
+header { display: flex; gap: 16px; align-items: flex-start; } header > div { min-width: 0; flex: 1; }
+svg.logo { flex: none; width: 48px; min-width: 48px; height: 48px; }
 </style>
 </head><body><main>
 <header>
-  <h1>{{ISSUE}} · {{PLAN_TITLE}}</h1>
-  <p class="meta">Plan report, {{DATE}}. Plan slug <code>{{SLUG}}</code>.</p>
-  <p class="meta">Purpose: {{PURPOSE}}</p>
-  <!-- OPTIONAL, only when the data file has a "You decide:" line (a decision beyond agreeing: a spend, a choice, a product change); otherwise leave it out. Never write "Agree the plan". -->
-  <p class="note"><span>You decide:</span> {{THE DECISION}}</p>
-  <!-- END OPTIONAL -->
+  <svg class="logo" viewBox="0 0 256 256" aria-hidden="true">
+    <rect width="256" height="256" rx="48" fill="#111425"/>
+    <rect x="6" y="6" width="244" height="244" rx="42" fill="none" stroke="#3E4680" stroke-width="12"/>
+    <path fill="#FF695F" d="M32 30H120V51H55V68H107V89H55V118H32Z"/>
+    <path fill="#FCE24D" fill-rule="evenodd" d="M163 30H199C217 30 226 39 226 57V91C226 109 217 118 199 118H163C145 118 136 109 136 91V57C136 39 145 30 163 30ZM169 52C161 52 158 55 158 63V85C158 93 161 96 169 96H193C201 96 204 93 204 85V63C204 55 201 52 193 52Z"/>
+    <path transform="translate(108 0)" fill="#39E6CD" d="M30 138H52L74 175L96 138H118V226H96V177L74 211L52 177V226H30Z"/>
+    <path transform="translate(-106 0)" fill="#AD8AFF" fill-rule="evenodd" d="M163 138H199C217 138 226 147 226 165V199C226 217 217 226 199 226H163C145 226 136 217 136 199V165C136 147 145 138 163 138ZM169 160C161 160 158 163 158 171V193C158 201 161 204 169 204H193C201 204 204 201 204 193V171C204 163 201 160 193 160Z"/>
+  </svg>
+  <div>
+    <h1>{{ISSUE}} · {{PLAN_TITLE}}</h1>
+    <p class="meta">Plan report, {{DATE}}. Plan slug <code>{{SLUG}}</code>.</p>
+    <p class="meta">Purpose: {{PURPOSE}}</p>
+    <!-- OPTIONAL, only when the data file has a "You decide:" line (a decision beyond agreeing: a spend, a choice, a product change); otherwise leave it out. Never write "Agree the plan". -->
+    <p class="note"><span>You decide:</span> {{THE DECISION}}</p>
+    <!-- END OPTIONAL -->
+  </div>
 </header>
 
 <section>
