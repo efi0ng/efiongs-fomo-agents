@@ -161,8 +161,15 @@ func TestPlanReportTemplateHasItsSectionsInOrderAndIsSelfContained(t *testing.T)
 	if strings.Contains(page, `class="lead"`) || strings.Contains(page, "leadgrid") {
 		t.Error("the lead layout is back")
 	}
-	if !strings.Contains(page, "<style>") || !strings.Contains(page, "<svg ") {
-		t.Error("the page lacks its style or svg")
+	if !strings.Contains(page, "<style>") {
+		t.Error("the page lacks its style")
+	}
+	wrap := strings.Index(page, `class="svgwrap"`)
+	if wrap < 0 {
+		t.Fatal("the page lacks its step-flow wrapper")
+	}
+	if end := strings.Index(page[wrap:], "</div>"); end < 0 || !strings.Contains(page[wrap:wrap+end], "<svg") {
+		t.Error("the step-flow wrapper holds no <svg")
 	}
 	if !strings.Contains(page, "{{PURPOSE}}") {
 		t.Error("the page lacks {{PURPOSE}}")
