@@ -32,6 +32,7 @@ A card is short and holds only what the code cannot tell an agent. How to write 
   must exist. The submit rule watches them: a branch that changes a file under them changes the
   card. A branch that leaves a card unedited names it in a commit message instead, with a line
   `Card-checked: docs/map/<card>.md`.
+  A folder every plan adds a file to (change files) stays out of `paths`, or every plan would have to change that card.
 * **What it is**, **Runs on**, **Used by**, **Touches**: what the subject is, where it runs, what
   uses it and what it uses. What it is names the parts and what each does for its user, one line
   each, pointing at the source file, route or command.
@@ -181,6 +182,7 @@ card for a service with paths, a workflow, gotchas and invariants, written for a
 * Another subject's detail goes on its card (check it is there; add it there, short) and this card
   links to it. Link to an existing general design rule on the project's principles or interface card.
 * A fault or bug found while writing is not card text: say it in your report.
+* A card written through a string literal or heredoc can lose a backslash (`\v` becomes a vertical tab), and `map-check` passes it. The same happens to any path written through a tool that reads backslash escapes. Write literal backslashes and find stray control characters with `git grep -nP` over the cards.
 * A replaced rule is rewritten in place; the old text goes (git history keeps it).
 
 ## What a card may say
@@ -189,7 +191,7 @@ A card describes today's system and records rules in force. An undecided
 question lives only in its issue: the issue may point to the card, the card never points to the
 issue. The branch that acts on a decision updates the card; when the answer is "no change", the card
 is already right. A recorded fact that names an issue (a follow-up field in a file, evidence) is not
-an undecided question.
+an undecided question. No check enforces this rule; map-check refuses only a kept invariant line over 20 words, of more than one sentence, or with an issue key. The steward and the challenger's card review cover the rest.
 
 ## The index
 

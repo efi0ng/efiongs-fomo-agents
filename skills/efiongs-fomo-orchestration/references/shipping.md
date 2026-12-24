@@ -184,6 +184,9 @@ Follow the default branch's text, whatever the plan's branch was made from.
 
 After the review is asked:
 
+On a dev pod the session ends at submit: the landing daemon deletes the landed branch, so there
+is nothing to clean up and no landing watch to start (owner, 2026-12-10).
+
 1. **The owner's checks** (conventions, "The owner's checks": shape and example there): one
    comment on the plan, on a preview of the branch where the project has one, before approval. With no preview, assign the plan to the owner and leave
    it In Review once landed, for them to close.
@@ -191,16 +194,18 @@ After the review is asked:
    after it needs a new one. Land only by the project's route (a daemon, or a landing script),
    never by hand.
 3. **Watch the landing** with the PR watch the project's `AGENTS.md` names, in the background or in bounded foreground rounds. If it stops on a failure the owner may accept (a known flaky test that
-   passes alone), ask them to accept and land rather than rerunning the whole check: with a
+   passes alone; an entry in a known-flaky list never replaces fixing its cause), ask them to accept and land rather than rerunning the whole check: with a
    landing script, record who authorised it, quoted, in the progress log and finish through its
    accept option; with pull requests the owner applies the accept label. If it fails on
-   something the branch caused, fix it on the branch and submit again. If submit refuses on
+   something the branch caused, fix it on the branch and submit again. A red that merging the default
+   branch clears is the branch's to fix, not an issue: file one only for a failure that would remain
+   after the merge. If submit refuses on
    static-check findings, fix them in one short bounded executor task and submit again: fix the
    code, never silence a finding; baselines and suppressions stay the owner's. If the landing's
    comment says the cause is unclassified, the fixing commit also adds the label line to the
    project's causes file (as `AGENTS.md` names it), with a `#` reason line above it, even when
    another session opened the PR: whoever fixes a red landing has just found its cause.
-4. **Landed.** Comment on the plan; the landing sets it Done (or leaves it In Review for the
+4. **Landed.** Take the landing commit from first-parent history. Comment on the plan; the landing sets it Done (or leaves it In Review for the
    owner's checks). The PR's total cost is one line of the landing's own comment, built by code.
    Landed comment. Reader uses (the owner; the PM): the landing commit and release; whether
    checks remain for the owner; whether the worktree and branch are removed. Shape: one or two
@@ -208,9 +213,17 @@ After the review is asked:
 5. **Release and deploy** only as `AGENTS.md` describes (some projects release from change files
    through their landing daemon, and a session writes no release). A release's notes go in
    `CHANGELOG.md`, its checks as a comment on the issue of each plan it ships.
-6. **Remove the worktree and branch** once landed (and deployed, if it is), as `AGENTS.md`
-   describes; if they must stay, say why in a default comment on the plan
-(`efiongs-fomo-prose/references/issue-writing.md`).
+6. **Remove the worktree and branch** as soon as the plan has landed, without waiting for a release
+   or deploy (owner, 2026-11-28), as `AGENTS.md` describes. After landing, pull the default branch
+   into the main checkout with `--ff-only`, then remove. Remove only the plan's own worktree, never
+   one a server or job is running from. Check the branch is merged (`merge-base --is-ancestor`) and
+   the tree clean; use `worktree remove` and `branch -d`, never `--force` or `-D`. If a check fails,
+   stop and report. `worktree remove` also deletes ignored files: say if a review pack is worth
+   keeping. Work cherry-picked or copied into another branch is not seen as merged: remove its
+   worktree and branch with the owner's go-ahead (`branch -D` is needed) or record why they stay.
+   If they must stay, say why in a default comment on the plan
+   (`efiongs-fomo-prose/references/issue-writing.md`).
 
-A plan the owner drops is set Canceled with a canceled comment (same guide); ask before removing a branch
-that has unlanded commits.
+A submitted plan stays In Review until it lands or the owner drops it; whoever drops it sets it
+Canceled with a canceled comment (same guide). Ask before removing a branch that has unlanded
+commits.

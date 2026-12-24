@@ -23,6 +23,8 @@ Each report has one definition, in the skill or agent that owns it. The definiti
 * The shape: the fixed parts of the report, in order, each with a heading.
 * The example: the path of the worked example.
 
+An agent's return has the same fixed shape and `Reader uses:` list in its definition. Cut a return until the next cut loses something its reader uses; it has no word limit.
+
 ## Examples
 
 A worked example of each report is in `references/examples/` of the skill that owns the report, one file for each report. The writer reads it when it writes the report, and copies its form and level of detail.

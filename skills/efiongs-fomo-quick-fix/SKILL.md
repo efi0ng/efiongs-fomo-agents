@@ -55,7 +55,7 @@ that changes nothing that matters is written nowhere.
    by file or area. Example: `references/examples/quick-fix-start-comment.md`.
 2. Set the slug the branch scheme needs; rename the tab only where `AGENTS.md` says how.
 3. Make the plan worktree as `AGENTS.md` says; never use the main checkout.
-4. Fix, with its proof; add the change files and the cards the checks name. The fix commit
+4. Fix, with its proof; open the cards of the files you change (the code beats a card that disagrees); add the change files and the cards the checks name. The fix commit
    carries no `Card-checked:` line. For each affected card that needs no edit, a commit of its own
    after the fix, changing only cards (`docs/map/`), carries
    `Card-checked: docs/map/<card>.md`; with no card edited it is `git commit --allow-empty`.

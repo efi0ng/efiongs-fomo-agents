@@ -9,7 +9,8 @@ The project's `AGENTS.md` supplies what is project-specific: the Linear team key
 label, the plan branch scheme and worktree path (for example `wip/<slug>`), the landing route (a
 landing script and its accept option, or the pull-request flow: the submit command, the
 approval, the daemon that lands, the accept label), the interpreter, how to remove a landed
-worktree, and the verification rules.
+worktree, and the verification rules. Linear rules stay in these skills: `AGENTS.md` holds only the project values above
+and the commit magic words.
 
 ## Where things live
 
@@ -77,6 +78,8 @@ comments and reports, say "done" or name what remains.
 
 ## Labels
 
+The client's app login cannot create a label: the owner does.
+
 - **`needs owner`**: waiting on the owner alone (a decision, a recording, a phone in hand). Add
   it, write a comment saying what is needed, and assign the issue to the owner. Remove the label
   and unassign when it is done.
@@ -127,7 +130,8 @@ this project's: leave it alone. Without such a label, omit `--label`.
   Linear's own parent and sub-issue automation covers only Done.
 - Read a plan: `linear show <issue>` (description, sub-issues with status, comments).
 - At the start of a session, list what is delegated to the agents' login:
-  `linear list --team KEY --label LABEL --delegate me`.
+  `linear list --team KEY --label LABEL --delegate me`. A list right after a delegation may lag, and the viewer's own
+  assigned list omits delegated issues.
 
 Writes to Linear go only through the client. A Linear connector (MCP) logs in as the owner, not
 as the agents: use it for reading only. To change a title or description, edit it in place with
@@ -152,7 +156,9 @@ Once orchestration starts, the plan's branch and its worktree (named by `AGENTS.
 before anything about the plan is committed. Every commit for the plan goes on that branch: the
 code. If its commits run only a light check, run the tests the step touches
 yourself. The plan's last step lands it, as `AGENTS.md` describes, before any push. If the
-project sets no plan branch, everything happens on the branch `AGENTS.md` says to commit to.
+project sets no plan branch, everything happens on the branch `AGENTS.md` says to commit to. A fetched branch is
+neither merged nor verified: check it as new work. A commit only about an issue not yet started ends
+`Relates to <KEY>`: it links the issue without changing its status.
 
 ## Search, never read whole
 
@@ -186,7 +192,8 @@ green evidence for an unchanged tested tree; run focused checks while implementi
 branch's required gate after the final code change. A step runs the tests of the modules it
 changed, at most a few tests of their direct callers (about a minute in all), and no static checks; those run once, at submit, and the full test
 set at the landing. Any command that may take over about a minute runs in the background with a
-notification, never in a `sleep` loop. Reuse the working environment; repeat an
+notification, never in a `sleep` loop. Run a background watch's command once in the foreground before arming it:
+a missing tool only writes to stderr and the watch stays silent. Reuse the working environment; repeat an
 independent installation only when packaging, dependencies or install behaviour changed.
 
 ## Writing reports

@@ -13,6 +13,7 @@ A project adopts the model by placing the workflow package, nine skills and eigh
 ## What the project supplies
 
 * `AGENTS.md`: the Linear team key (and project label, if the team is shared), the branch and worktree scheme, the commit identity and trailers, the interpreter, the verification rules (tests, test levels, disposable test data, static checks), the system map and its check, and how a plan lands (submit command, approval, cleanup). `docs/templates/AGENTS.md` is a sample for a made-up project.
+* A pointer file in the worktrees folder: a worktree beside the main checkout does not inherit the project's `AGENTS.md` by directory ancestry, so the pointer leads an agent there. Keep it.
 * `factory.toml`: the team key, in the file the tools read. `docs/templates/factory.toml` is a sample.
 * In Linear: the statuses Backlog, Todo, Refined, In Progress, In Review, Done and Canceled, and the labels `refining`, `needs owner` and `escaped` (and the project label, if any). `check-setup` tells you what is missing:
 
@@ -28,7 +29,7 @@ A project adopts the model by placing the workflow package, nine skills and eigh
 
 * Logins: the Linear login (`LINEAR_API_KEY`, or `LINEAR_CLIENT_ID` and `LINEAR_CLIENT_SECRET`, in the environment or a file `SECRETS_FILES` names) and the GitHub access the project's landing needs. Never in a repository.
 * Models: the harness's own default, unless the project's `[agents]` table names one (below).
-* Tools: `git`, `fomo-agents` and the harness itself.
+* Tools: `git`, `rg`, `fd`, `fomo-agents` and the harness itself. Sessions search with `rg` and `fd`, with bounded output, and never read a large file whole.
 
 ## Install the workflow
 
