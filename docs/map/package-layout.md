@@ -26,6 +26,7 @@ Every project that installs the package; a change to the manifest or to `skills/
 ## Gotchas
 * A key a harness does not know is ignored, so a wrong agent header fails in one harness without a word; the package check is the only guard.
 * A skill's text names its own files relative to its folder and a sibling's by the sibling's name.
+* Trial a skill headless with `claude -p --permission-mode plan --output-format json`, in a `git archive` export of the base commit that holds no `AGENTS.md`, `CLAUDE.md`, `.claude/`, `.opencode/`, `.fomo/`, memories or logs. Add `--strict-mcp-config --disable-slash-commands --setting-sources project`, a read-only tool list, `--no-session-persistence` and `--max-budget-usd`, or each run loads the whole local setup; read `total_cost_usd` for the spend. Give the trial only the work text as it stood at its first commit; put the step's diff and file list in the export or the prompt (the checker has no git); after a fix, re-run only the scenarios that went wrong.
 
 ## Avoid
 * A `model` key or a bash rule in an agent header: not every harness reads them.
