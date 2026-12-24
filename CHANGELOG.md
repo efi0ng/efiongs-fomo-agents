@@ -1,5 +1,92 @@
 # Changelog
 
+## 5.0.4
+
+suite v0.20261224.3 -> v0.20261224.4
+ci-box 1.0.2 -> 1.0.3
+cistore 0.8.2 -> 0.8.2
+dev-pod 2.0.2 -> 2.1.0
+fomo 0.3.1 -> 0.3.1
+fomo-agents 2.0.0 -> 2.0.0
+go-starts 0.1.0 -> 0.1.0
+job-runner 0.3.1 -> 0.3.1
+landing 1.0.2 -> 1.0.2
+linear 0.5.1 -> 0.5.1
+map-caretaker 0.1.2 -> 0.1.2
+map-check 1.9.3 -> 1.9.3
+model-use 0.4.0 -> 0.4.0
+monitor 0.4.0 -> 0.4.0
+needs-you 0.5.0 -> 0.5.0
+pages 0.1.2 -> 0.1.2
+plan 0.2.1 -> 0.2.1
+pm-check 0.2.2 -> 0.2.2
+pod-check 0.1.7 -> 0.1.7
+pod-login 0.3.0 -> 0.3.0
+pod-pool 0.15.0 -> 0.15.0
+progress 0.3.1 -> 0.3.1
+quality 0.4.1 -> 0.4.1
+release 0.2.1 -> 0.2.1
+review 1.0.1 -> 1.0.1
+soak-check 0.1.7 -> 0.1.7
+
+## 5.0.3
+
+suite v0.20261224.2 -> v0.20261224.3
+ci-box 1.0.2 -> 1.0.2
+cistore 0.8.2 -> 0.8.2
+dev-pod 2.0.1 -> 2.0.2
+fomo 0.3.1 -> 0.3.1
+fomo-agents 2.0.0 -> 2.0.0
+go-starts 0.1.0 -> 0.1.0
+job-runner 0.3.1 -> 0.3.1
+landing 1.0.2 -> 1.0.2
+linear 0.5.1 -> 0.5.1
+map-caretaker 0.1.2 -> 0.1.2
+map-check 1.9.3 -> 1.9.3
+model-use 0.4.0 -> 0.4.0
+monitor 0.4.0 -> 0.4.0
+needs-you 0.5.0 -> 0.5.0
+pages 0.1.2 -> 0.1.2
+plan 0.2.1 -> 0.2.1
+pm-check 0.2.2 -> 0.2.2
+pod-check 0.1.7 -> 0.1.7
+pod-login 0.3.0 -> 0.3.0
+pod-pool 0.15.0 -> 0.15.0
+progress 0.3.1 -> 0.3.1
+quality 0.4.1 -> 0.4.1
+release 0.2.1 -> 0.2.1
+review 1.0.1 -> 1.0.1
+soak-check 0.1.7 -> 0.1.7
+
+## 5.0.2
+
+suite v0.20261224.1 -> v0.20261224.2
+ci-box 1.0.2 -> 1.0.2
+cistore 0.8.2 -> 0.8.2
+dev-pod 2.0.1 -> 2.0.1
+fomo 0.3.1 -> 0.3.1
+fomo-agents 2.0.0 -> 2.0.0
+go-starts 0.1.0 -> 0.1.0
+job-runner 0.3.1 -> 0.3.1
+landing 1.0.2 -> 1.0.2
+linear 0.5.1 -> 0.5.1
+map-caretaker 0.1.2 -> 0.1.2
+map-check 1.9.3 -> 1.9.3
+model-use 0.4.0 -> 0.4.0
+monitor 0.4.0 -> 0.4.0
+needs-you 0.5.0 -> 0.5.0
+pages 0.1.2 -> 0.1.2
+plan 0.2.1 -> 0.2.1
+pm-check 0.2.1 -> 0.2.2
+pod-check 0.1.7 -> 0.1.7
+pod-login 0.3.0 -> 0.3.0
+pod-pool 0.15.0 -> 0.15.0
+progress 0.3.1 -> 0.3.1
+quality 0.4.1 -> 0.4.1
+release 0.2.1 -> 0.2.1
+review 1.0.1 -> 1.0.1
+soak-check 0.1.7 -> 0.1.7
+
 ## 5.0.1
 
 The fallback launcher `tools.py` keeps released binaries where `fomo` does since FOMO-314: `suites` in the Factory's cache folder (`%LOCALAPPDATA%\efiongs-fomo\cache\suites` on Windows, `~/Library/Caches/efiongs-fomo/suites` on a Mac, `efiongs-fomo/suites` in `$XDG_CACHE_HOME` or `~/.cache` elsewhere). `AFT_CACHE` still wins. Binaries in the old folder are downloaded again once; the old folder can be deleted. The map skill's launcher paragraph and the Linear skill's token-cache sentence name the new folders.
