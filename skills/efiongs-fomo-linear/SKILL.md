@@ -23,7 +23,9 @@ missing file is skipped. All files hold `KEY=VALUE` lines (`#` comments, blank l
 outside that is refused by its number, never its text). With `LINEAR_CLIENT_ID` and `LINEAR_CLIENT_SECRET` set, the client logs in as that
 OAuth app (`client_credentials`, scope `read,write,app:assignable`) and sends `Authorization: Bearer
 <token>`. The token lasts 30 days and cannot be refreshed; it is cached per client id in
-`%LOCALAPPDATA%\efiongs-fomo-linear` (else `~/.cache/efiongs-fomo-linear`), renewed shortly before it expires and
+`state/linear` of the Factory's machine folder (`%LOCALAPPDATA%\efiongs-fomo` on Windows,
+`~/Library/Application Support/efiongs-fomo` on a Mac, `efiongs-fomo` in `$XDG_CONFIG_HOME` or `~/.config` elsewhere;
+an older `efiongs-fomo-linear` folder is used while it exists and the new one does not), renewed shortly before it expires and
 after a 401. Otherwise it uses the personal API key `LINEAR_API_KEY`, sent bare. One login per machine or
 agent. Never print, log or commit a key, secret or token; errors never include them.
 

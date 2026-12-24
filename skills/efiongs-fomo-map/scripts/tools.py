@@ -5,8 +5,9 @@
     python tools.py --version              print the pinned suite
 
 The pin is tools-manifest.json beside this file: the release's manifest.json, copied verbatim.
-Each release's binaries are cached per user in <cache>/<suite>/ (Windows: %LOCALAPPDATA%\\efiongs-fomo,
-elsewhere ~/.cache/efiongs-fomo); the environment variable AFT_CACHE replaces <cache>.
+Each release's binaries are cached per user in <cache>/<suite>/, where fomo keeps them: `suites` in the Factory's
+cache folder (Windows: %LOCALAPPDATA%\\efiongs-fomo\\cache\\suites; Mac: ~/Library/Caches/efiongs-fomo/suites;
+elsewhere efiongs-fomo/suites in $XDG_CACHE_HOME or ~/.cache); the environment variable AFT_CACHE replaces <cache>.
 Source and releases: https://github.com/efi0ng/efiongs-fomo (public).
 """
 import hashlib
@@ -29,12 +30,19 @@ class Refusal(Exception):
     """A clear message for the user; the launcher exits 2."""
 
 
-def cache_root(env=os.environ, system=platform.system()):
+def cache_root(env=os.environ, system=platform.system(), home=Path.home):
+    """Where fomo keeps released binaries: AFT_CACHE, else `suites` in the Factory's cache folder. A relative
+    XDG_CACHE_HOME is ignored, as the XDG rules say."""
     if env.get("AFT_CACHE"):
         return Path(env["AFT_CACHE"])
-    if system == "Windows" and env.get("LOCALAPPDATA"):
-        return Path(env["LOCALAPPDATA"]) / "efiongs-fomo"
-    return Path.home() / ".cache" / "efiongs-fomo"
+    if system == "Windows":
+        local = Path(env["LOCALAPPDATA"]) if env.get("LOCALAPPDATA") else home() / "AppData" / "Local"
+        return local / "efiongs-fomo" / "cache" / "suites"
+    if system == "Darwin":
+        return home() / "Library" / "Caches" / "efiongs-fomo" / "suites"
+    xdg = env.get("XDG_CACHE_HOME", "")
+    base = Path(xdg) if xdg.startswith("/") else home() / ".cache"
+    return base / "efiongs-fomo" / "suites"
 
 
 def platform_key(system, machine):
