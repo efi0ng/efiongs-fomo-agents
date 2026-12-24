@@ -1,5 +1,9 @@
 # Changelog
 
+## 5.0.1
+
+The fallback launcher `tools.py` keeps released binaries where `fomo` does since FOMO-314: `suites` in the Factory's cache folder (`%LOCALAPPDATA%\efiongs-fomo\cache\suites` on Windows, `~/Library/Caches/efiongs-fomo/suites` on a Mac, `efiongs-fomo/suites` in `$XDG_CACHE_HOME` or `~/.cache` elsewhere). `AFT_CACHE` still wins. Binaries in the old folder are downloaded again once; the old folder can be deleted. The map skill's launcher paragraph and the Linear skill's token-cache sentence name the new folders.
+
 ## 5.0.0
 
 The package drops PI as a harness. `package.json` lists the skills and agents under the `fomo` key (`{"skills": [...], "agents": [...]}`) in place of `pi`; it needs a `fomo-agents` that reads `fomo` (suite v0.20261224.0 or later). The PI deny-paths extension (`skills/efiongs-fomo-linear/pi-extension/`) is gone and no agent carries `inheritSkills`. A project that tracked `.pi/settings.json` for the package can delete it.

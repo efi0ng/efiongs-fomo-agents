@@ -1,2 +1,0 @@
-PATCH
-The fallback launcher `tools.py` keeps released binaries where `fomo` does since FOMO-314: `suites` in the Factory's cache folder (`%LOCALAPPDATA%\efiongs-fomo\cache\suites` on Windows, `~/Library/Caches/efiongs-fomo/suites` on a Mac, `efiongs-fomo/suites` in `$XDG_CACHE_HOME` or `~/.cache` elsewhere). `AFT_CACHE` still wins. Binaries in the old folder are downloaded again once; the old folder can be deleted. The map skill's launcher paragraph and the Linear skill's token-cache sentence name the new folders.
