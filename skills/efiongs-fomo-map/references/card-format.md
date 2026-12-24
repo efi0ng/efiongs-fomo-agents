@@ -191,7 +191,7 @@ A card describes today's system and records rules in force. An undecided
 question lives only in its issue: the issue may point to the card, the card never points to the
 issue. The branch that acts on a decision updates the card; when the answer is "no change", the card
 is already right. A recorded fact that names an issue (a follow-up field in a file, evidence) is not
-an undecided question. No check enforces this or the wording rules: the steward and the challenger's card review cover them.
+an undecided question. No check enforces this rule; map-check refuses only a kept invariant line over 20 words, of more than one sentence, or with an issue key. The steward and the challenger's card review cover the rest.
 
 ## The index
 

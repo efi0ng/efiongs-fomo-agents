@@ -184,6 +184,9 @@ Follow the default branch's text, whatever the plan's branch was made from.
 
 After the review is asked:
 
+On a dev pod the session ends at submit: the landing daemon deletes the landed branch, so there
+is nothing to clean up and no landing watch to start (owner, 2026-12-10).
+
 1. **The owner's checks** (conventions, "The owner's checks": shape and example there): one
    comment on the plan, on a preview of the branch where the project has one, before approval. With no preview, assign the plan to the owner and leave
    it In Review once landed, for them to close.
@@ -218,8 +221,7 @@ After the review is asked:
    stop and report. `worktree remove` also deletes ignored files: say if a review pack is worth
    keeping. Work cherry-picked or copied into another branch is not seen as merged: remove its
    worktree and branch with the owner's go-ahead (`branch -D` is needed) or record why they stay.
-   On a dev pod the session ends at submit: the landing daemon deletes the landed branch, so there
-   is nothing to clean up (owner, 2026-12-10). If they must stay, say why in a default comment on the plan
+   If they must stay, say why in a default comment on the plan
    (`efiongs-fomo-prose/references/issue-writing.md`).
 
 A submitted plan stays In Review until it lands or the owner drops it; whoever drops it sets it

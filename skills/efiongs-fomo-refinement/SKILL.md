@@ -102,7 +102,7 @@ The Purpose is the measure for every decision below.
 8. **Break down.** Create the step sub-issues in order
    (`linear create --team KEY --label LABEL "Step N: <title>" --parent <plan> --description-file <file> --status Todo`).
    Every plan gets at least one step, however small. Each step has a "done when". Where the project has a system map, each step also carries a visible `Cards (as of <default-branch commit>):` block from the scan's card guidance: one line per rule that bears on that step, `docs/map/<card>.md, "<heading>": <one-sentence constraint>`, or `No card applies`. A project with no map leaves it out. Steps that rent machines state a spend cap. A plan that adds a paid GitHub job names it and why its cost is worth
-   it (owner, 2026-12-12). Where practical a step ends in a runnable result: say whether a preview and
+   it (owner, 2026-12-12). Where practical a step ends in a runnable result. Say whether a preview and
    owner checks will be needed; the checks go as one comment on the plan, never as issues.
    Size steps so each ends in something independently verifiable and committable. Say which
    decisions, if any, are still the owner's.

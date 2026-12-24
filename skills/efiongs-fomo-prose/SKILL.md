@@ -12,6 +12,5 @@ All the writing advice for the efiongs-fomo set. Read the part that fits what yo
 * `references/examples/`: `small-issue.md`, `backlog-issue.md`, `sub-issue.md` and `comments.md`. Copy the form and detail of the one that fits. Each other report's example is with the skill that owns the report.
 
 Never invent data, a fact or a figure in a report or comment: say it was not checked. Sizes are evidence only: no size
-target for an issue or comment (owner, 2026-12-06); a text near the median grows in the shape (Why, Done when, links), a
-large one shrinks. No check enforces the shapes (owner, 2026-12-06 and 2026-12-07); the session follows the guide. A text
+target for an issue or comment (owner, 2026-12-06). No check enforces the shapes (owner, 2026-12-06 and 2026-12-07); the session follows the guide. A text
 a program builds in code (a daemon's comment, a filed advisory) keeps its own shape; this guide does not reshape it.

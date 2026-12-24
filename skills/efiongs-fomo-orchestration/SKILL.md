@@ -175,8 +175,7 @@ Repeat for each remaining step:
    carrying `refining`) is never run: the run stops there and says so, resuming when it is
    Refined (unlike `needs owner`, which waits on the owner alone).
    A plan on a rented pod with a `This PC: Step N` line: the session runs every other step and
-   pushes, says on the plan that Step N waits for the owner's machine, and stops. When Step N is the
-   plan's last step, the session also submits before it stops (owner, 2026-12-11). A session
+   pushes, says on the plan that Step N waits for the owner's machine, and stops. A session
    there carries on from the pushed branch. A session on a pod without what a step's checks need
    (a graphics card) pushes, stops and reports (owner, 2026-12-10).
 
