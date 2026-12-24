@@ -66,28 +66,20 @@ efiongs-fomo-step-executor = "sonnet"   # agent name -> model
 
    This route (`install`, `run` and a `.fomo/` that Claude Code loads with `--plugin-dir`) needs `fomo-agents` 1.1.0 or later; ranges and `optional` need no more. The PM skill (`efiongs-fomo-pm`, which needs `herdr-desktop`) is in no install unless `optional` names it.
 3. **Place it.** `fomo-agents install` (or the line in step 1) puts the package in `.fomo/` at the project's git top level, puts the launcher at `.fomo-bin/fomo` (`fomo.exe` on Windows) and keeps both out of git. Besides them it writes only the empty lock file `.fomo.lock` and the exclude lines that keep all three out of git (the README's "Project mode" has the details), and nothing in your own harness settings.
-4. **Track the pointer settings for OpenCode and PI.** Both find `.fomo/` through files the project tracks itself, which `install` never writes:
+4. **Track the pointer setting for OpenCode.** OpenCode finds `.fomo/` through a file the project tracks itself, which `install` never writes:
 
 ```
 opencode.json           {"skills": ["./.fomo/skills"], "plugins": ["./.fomo/opencode/plugin"]}
-.pi/settings.json       {"skills": ["../.fomo/skills"], "subagents": {"agentScanDirs": [".fomo/pi/agents"]},
-                         "extensions": ["../.fomo/skills/efiongs-fomo-linear/pi-extension/deny-paths.ts"]}
 ```
 
-   PI reads a project's settings only once the folder is trusted. Claude Code needs no tracked setting.
-5. **Start sessions with `run`.** From the project, `fomo-agents run claude`, `fomo-agents run opencode` or `fomo-agents run pi` places `.fomo/` when it is missing, damaged, out of range, from an older layout or rendered from other `[agents]` choices (so an edited `factory.toml` makes the next `run` place it again), loads it and passes the orchestrator model from `[agents.<harness>] model`. Everything after `--` goes to the harness unchanged and wins over the model: `fomo-agents run claude -- --permission-mode plan`. OpenCode gets no `--model` from `run`: the placed plugin sets `[agents.opencode] model` on OpenCode's `build` and `plan` agents, so the interactive app has it too, and OpenCode's own default model is never set (a project whose own config sets `model`, or defines `build` or `plan`, keeps its own). OpenCode's built-in subagents `explore` and `general` run on OpenCode's default model unless `[agents.opencode.models]` names them. Claude Code is started as `claude --plugin-dir .fomo` (skills and agents are named `fomo:<name>`); `run` passes that for you and registers nothing in your Claude Code home.
+   Claude Code needs no tracked setting.
+5. **Start sessions with `run`.** From the project, `fomo-agents run claude` or `fomo-agents run opencode` places `.fomo/` when it is missing, damaged, out of range, from an older layout or rendered from other `[agents]` choices (so an edited `factory.toml` makes the next `run` place it again), loads it and passes the orchestrator model from `[agents.<harness>] model`. Everything after `--` goes to the harness unchanged and wins over the model: `fomo-agents run claude -- --permission-mode plan`. OpenCode gets no `--model` from `run`: the placed plugin sets `[agents.opencode] model` on OpenCode's `build` and `plan` agents, so the interactive app has it too, and OpenCode's own default model is never set (a project whose own config sets `model`, or defines `build` or `plan`, keeps its own). OpenCode's built-in subagents `explore` and `general` run on OpenCode's default model unless `[agents.opencode.models]` names them. Claude Code is started as `claude --plugin-dir .fomo` (skills and agents are named `fomo:<name>`); `run` passes that for you and registers nothing in your Claude Code home.
 6. **Check.** `fomo-agents check` names each missing pointer setting, any project skill or agent that shadows one in `.fomo/`, and a Claude Code plugin source left tracked by the old route (the README names the settings), which you should remove.
 
 `install` moves to a newer release in range when you run it; `run` leaves a `.fomo/` that meets `package` and was rendered from the current `[agents]` choices as it is, so a new release never changes the tree under sessions already running. Run `install` where you choose to take a newer release.
 
 A skill names its own files relative to its folder, and an agent loads a skill by name, never by path: the harness gives the skill's folder when the skill loads.
 
-### PI notes
-
-**Scripted runs (PI 1.9.0).** With non-terminal stdin, `pi -p` reads to EOF before its first request. If stdin stays open, PI waits without printing a result. When there is no input to send, use `pi -p ... </dev/null` in sh, `$null | pi -p ...` in PowerShell, or `pi -p ... < NUL` in cmd. Terminal stdin needs no redirection. If the run needs project-local agents or skills, use `--approve` only if you trust the checkout and haven't already approved it.
-
-**ChatGPT logins (PI 1.9.0).** The Codex option in `/login` uses `openai-codex` on the ChatGPT backend. Sign in with ChatGPT token sharing uses the built-in `openai` provider with the access token as its API key. Keep the base URL exactly `https://api.openai.com/v1`, with no trailing slash. Only with that provider, URL and token does PI automatically omit the fields this route rejects: `max_output_tokens`, `temperature`, `prompt_cache_retention` and `prompt_cache_options`. PI still sends `service_tier` and any `samplingParams` (such as `top_p`) if configured. Set neither, and do not point a differently named provider at that URL in `models.json`.
-
 ### Read-only agents
 
-The impact scanner, the plan challenger, the quality checker and the quality engineer change nothing. Outside a pod, their own text, `edit: deny` and, in Claude Code, `disallowedTools` hold them. On a pod, Claude Code and OpenCode also forbid their edits by the pod's settings, and only OpenCode limits their shell commands: Claude Code cannot limit an agent's shell commands, and PI has no shell limit.
+The impact scanner, the plan challenger, the quality checker and the quality engineer change nothing. Outside a pod, their own text, `edit: deny` and, in Claude Code, `disallowedTools` hold them. On a pod, Claude Code and OpenCode also forbid their edits by the pod's settings, and only OpenCode limits their shell commands: Claude Code cannot limit an agent's shell commands.

@@ -10,4 +10,4 @@ Title: Agent reports: measure the first week of real use and cut again
 
 * A week after ABC-832 lands, each report in its inventory has a new size beside the size in ABC-832's tables. The kit is attached to ABC-832.
 * Each report that is not shorter, misses a `Reader uses` item or breaks a writing rule has a changed definition or example. The change is stated.
-* PI and OpenCode sessions are measured if they were used: ABC-832 measured none.
+* OpenCode sessions are measured if they were used: ABC-832 measured none.
