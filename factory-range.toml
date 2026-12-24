@@ -1,0 +1,4 @@
+# The Factory's range: the package releases every Factory host takes (the highest one that fits), unless the host's
+# own file names a version or range. Same syntax as a product's [agents] package: 1.2.3, ^1.2.3, ~1.2.3 or >=1.2.3.
+# `fomo-agents install` reads this file from `main`. Change it only by a reviewed pull request.
+package = "^5.0.0"

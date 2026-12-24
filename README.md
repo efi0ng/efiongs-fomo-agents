@@ -12,6 +12,10 @@ One route: `fomo-agents` places the package in the project's git-ignored `.fomo/
 
 A merge to `main` with files in `changes/` makes a release. The `release` workflow raises the version by the largest bump among them (`0.0.0` before the first tag), writes `CHANGELOG.md` (newest first), deletes the change files and pushes an annotated tag `vX.Y.Z`. The tag is the release; there is no GitHub Release. A published version is never replaced: a bad one is retracted and fixed in the next. A release scans its commit and tag for secrets and denylist terms before one atomic push.
 
+## The Factory's range
+
+`factory-range.toml` on `main` holds the package releases that Factory hosts (the Droplet, its pods, the Factory's accounts) take: `package = "^5.0.0"` today, in the syntax of a product's `[agents] package`. A host takes the highest release in it unless its own host file names another version or range. A breaking release (a new major) reaches no Factory host until a reviewed pull request here raises the range; the file moves only by such a pull request.
+
 ## What is here
 
 | Folder | Holds |
