@@ -56,8 +56,10 @@ A checkout that has no `.fomo-bin/fomo` yet (a `fomo-agents` older than the rele
 that suite at the release the skill pins in `scripts/tools-manifest.json` (that release's `manifest.json`,
 verbatim), read from the `.fomo/` beside `.fomo-bin/`. The first run of a release downloads the tool's binary
 for this platform (`windows-amd64`, `linux-amd64`, `darwin-arm64`; the last untested on a Mac), checks its
-sha256 and keeps it in a per-user cache: `%LOCALAPPDATA%\efiongs-fomo\<suite>\` on Windows,
-`~/.cache/efiongs-fomo/<suite>/` elsewhere; the environment variable `AFT_CACHE` replaces the cache root. The
+sha256 and keeps it in a per-user cache, `<suite>` in `suites` of the Factory's cache folder:
+`%LOCALAPPDATA%\efiongs-fomo\cache\suites\<suite>\` on Windows, `~/Library/Caches/efiongs-fomo/suites/<suite>/`
+on a Mac, `efiongs-fomo/suites/<suite>/` in `$XDG_CACHE_HOME` or `~/.cache` elsewhere; the environment variable
+`AFT_CACHE` replaces the cache root (the folder that holds `<suite>`). The
 tool's output and exit code pass through. A platform the release has no binary for, a bad sha256 or a failed
 download stops with a message and exit 2. `fomo-agents install` places `.fomo-bin/fomo`; the joining guide's
 first-download line places both in a clone that has neither.

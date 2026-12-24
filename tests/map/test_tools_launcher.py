@@ -144,9 +144,19 @@ def test_version_prints_the_pinned_suite(tmp_path, capsys):
 
 
 def test_the_cache_root_is_overridable_and_otherwise_per_user():
-    assert tools.cache_root({"AFT_CACHE": "/c"}, "Linux") == Path("/c")
-    assert tools.cache_root({"LOCALAPPDATA": "/l"}, "Windows") == Path("/l/efiongs-fomo")
-    assert tools.cache_root({}, "Linux") == Path.home() / ".cache/efiongs-fomo"
+    home = lambda: Path("/h")
+    assert tools.cache_root({"AFT_CACHE": "/c", "LOCALAPPDATA": "/l"}, "Windows", home) == Path("/c")
+    assert tools.cache_root({"AFT_CACHE": "/c"}, "Linux", home) == Path("/c")
+
+
+def test_the_cache_root_is_suites_in_the_factorys_cache_folder_as_fomo_keeps_it():
+    home = lambda: Path("/h")
+    assert tools.cache_root({"LOCALAPPDATA": "/l"}, "Windows", home) == Path("/l/efiongs-fomo/cache/suites")
+    assert tools.cache_root({}, "Windows", home) == Path("/h/AppData/Local/efiongs-fomo/cache/suites")
+    assert tools.cache_root({"XDG_CACHE_HOME": "/x"}, "Darwin", home) == Path("/h/Library/Caches/efiongs-fomo/suites")
+    assert tools.cache_root({"XDG_CACHE_HOME": "/x"}, "Linux", home) == Path("/x/efiongs-fomo/suites")
+    assert tools.cache_root({"XDG_CACHE_HOME": "rel"}, "Linux", home) == Path("/h/.cache/efiongs-fomo/suites")
+    assert tools.cache_root({}, "Linux", home) == Path("/h/.cache/efiongs-fomo/suites")
 
 
 def test_the_committed_pin_names_a_release_with_every_platform():
