@@ -45,7 +45,10 @@ ready: send it back to `efiongs-fomo-refinement` and say so. Spend within the st
 no further; a failed paid run needs the owner's go-ahead before the next (conventions, "Spend").
 
 A plan In Progress whose remaining step is its `This PC` step (a comment on the plan says it waits) is carried on
-on the owner's machine: make its worktree from the pushed branch and resume at that step.
+on the owner's machine: make its worktree from the pushed branch and resume at that step. After a failed landing a fresh
+pod's `plan new` likewise carries on from the pushed `wip/<plan>` and reads what failed from the PR (owner, 2026-12-10).
+A fetched branch is neither merged nor verified: reconcile its plan and handoff with the progress log before resuming,
+and never copy a live `.git` or uncommitted work in place of a reviewed handoff.
 
 First move: make the plan's branch and worktree from the default branch, append the progress
 log's first entry (issue, slug, branch, worktree) with the project's progress command (the log is
@@ -76,7 +79,8 @@ verification failure (a failing test, a throwing self-test, a leak-grep leak) is
 
 ## The branch
 
-Run every step in the plan's worktree, never on the branch the plan lands on. No plan branch set:
+Run every step in the plan's worktree, never on the branch the plan lands on. Each worktree has its own tools, so
+submit and the plan's tests run from the plan's own worktree. No plan branch set:
 commit where `AGENTS.md` says.
 
 **A step that works in another repository names its branch after the step's issue, never the
@@ -92,7 +96,7 @@ and a bookkeeping commit swept up its staged files. Bookkeeping waits for the re
 
 Keep delegation proportional: send the current step (or exact repair), the constraints, the known
 environment and commands and the evidence so far, not a request to redo earlier acceptance; no
-unrelated investigation for a small fix. Unresolved required criteria stay
+unrelated investigation for a small fix. A new suggestion becomes a Linear issue, never a wider executor scope. Unresolved required criteria stay
 pending, never waived.
 
 Repeat for each remaining step:
@@ -150,7 +154,8 @@ Repeat for each remaining step:
    follow it (an accepted remediation returns here as a success; it sets the attempt limit
    and the one reserved `efiongs-fomo-step-remediator-high` pass; an ineligible, exhausted or
    non-remediable result halts the run). Done, with evidence that checks out: step 5.
-5. **Bookkeeping yourself**, after the report and not before: append the step's progress-log
+5. **Bookkeeping yourself**, after the report and not before: push the branch when a step is complete, before setting
+   it Done; append the step's progress-log
    entry (`efiongs-fomo-linear/references/conventions.md`, "The progress log") with the project's
    progress command; in Linear set the step Done with the step-done comment. A step that
    needs the owner stays In Progress
@@ -170,14 +175,17 @@ Repeat for each remaining step:
    carrying `refining`) is never run: the run stops there and says so, resuming when it is
    Refined (unlike `needs owner`, which waits on the owner alone).
    A plan on a rented pod with a `This PC: Step N` line: the session runs every other step and
-   pushes, says on the plan that Step N waits for the owner's machine, and stops. A session
-   there carries on from the pushed branch.
+   pushes, says on the plan that Step N waits for the owner's machine, and stops. When Step N is the
+   plan's last step, the session also submits before it stops (owner, 2026-12-11). A session
+   there carries on from the pushed branch. A session on a pod without what a step's checks need
+   (a graphics card) pushes, stops and reports (owner, 2026-12-10).
 
 ## Shipping
 
 After the last step, read `references/shipping.md` in full and follow it: it is a procedure, so
 search-never-read-whole does not apply. Read it in full again after a compaction at or past
-Shipping, which runs past submit (the review, the landing watch, the worktree removal).
+Shipping, which runs past submit (the review, the landing watch, the worktree removal). Green checks are not the end:
+read the review before declaring the plan done.
 
 ## End of run
 

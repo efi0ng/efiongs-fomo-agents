@@ -40,7 +40,9 @@ The Purpose is the measure for every decision below.
 ## The eight parts
 
 1. **Read.** Read the issue and the code. Check its claims against the repository, not its text.
-   Look for duplicate or related issues and fold them in rather than adding more.
+   Look for duplicate or related issues by their subject (the system or mechanism) and fold them in rather than adding
+   more: search Linear with the subject's own words, not the request's, and look in the map for existing readers,
+   caches and settings before designing a new one.
 2. **Impact scan.** Before anything is proposed, run the `efiongs-fomo-impact-scanner`
    subagent (read-only) with the issue's text, the owner's questions so far and the list of plans
    In Progress. It reads the project's system map (where `AGENTS.md` says it is) and the code and
@@ -99,7 +101,8 @@ The Purpose is the measure for every decision below.
    commands, reproductions) in a collapsible Agent notes section at the end.
 8. **Break down.** Create the step sub-issues in order
    (`linear create --team KEY --label LABEL "Step N: <title>" --parent <plan> --description-file <file> --status Todo`).
-   Every plan gets at least one step, however small. Each step has a "done when". Where the project has a system map, each step also carries a visible `Cards (as of <default-branch commit>):` block from the scan's card guidance: one line per rule that bears on that step, `docs/map/<card>.md, "<heading>": <one-sentence constraint>`, or `No card applies`. A project with no map leaves it out. Steps that rent machines state a spend cap. Say whether a preview and
+   Every plan gets at least one step, however small. Each step has a "done when". Where the project has a system map, each step also carries a visible `Cards (as of <default-branch commit>):` block from the scan's card guidance: one line per rule that bears on that step, `docs/map/<card>.md, "<heading>": <one-sentence constraint>`, or `No card applies`. A project with no map leaves it out. Steps that rent machines state a spend cap. A plan that adds a paid GitHub job names it and why its cost is worth
+   it (owner, 2026-12-12). Where practical a step ends in a runnable result: say whether a preview and
    owner checks will be needed; the checks go as one comment on the plan, never as issues.
    Size steps so each ends in something independently verifiable and committable. Say which
    decisions, if any, are still the owner's.

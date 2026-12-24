@@ -52,6 +52,8 @@ Check report:
 - A flaky test over concurrent code is a bug report until shown otherwise. Gate the concurrent parts on events.
 - Use small inputs; never write a large real file to check a size.
 - Do not test the test machinery.
+- A build or compile alone is not verification.
+- A frontend change is verified by building it, serving it, taking a screenshot and looking at the image.
 
 ## 5. Technique index
 

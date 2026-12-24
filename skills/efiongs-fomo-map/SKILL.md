@@ -45,7 +45,7 @@ A checkout that has no `.fomo-bin/fomo` yet (a `fomo-agents` older than the rele
   decide-only prompt for an invariant list, and a tool to apply its decisions is to follow.
 * `lookup PATH...`: one line per path, `<path>: <card>.md, <card>.md` (every card whose `paths`
   cover it, sorted), `<path>: no card`, or `<path>: excluded (map file|synced copy)` (the exclusions
-  `coupling` uses). A directory matches the cards with paths inside it. It prints no card text. A
+  `coupling` uses). A directory matches the cards with paths inside it. It prints no card text. An executor uses it for a path its step did not expect; the steward runs it over the plan's diff. A
   path outside the root exits 2.
 * `--version` prints the tool's version; `--root DIR` points any command at another project root.
 * Exit 0: sound. 1: problems found (printed) or the change refused. 2: usage or I/O error.

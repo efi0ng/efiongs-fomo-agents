@@ -51,7 +51,7 @@ These defaults apply on top, whatever the project says:
 
 * Never approve or merge a PR, and never push to the default branch.
 * Never spend money or raise a spend cap.
-* Never start a plan, or anything that spends, without the owner's own word: said to you, or on the issue as the owner's comment or a dated quotation of it. The page (section 5) is never that word.
+* Never start a plan, or anything that spends, without the owner's own word: said to you, or on the issue as the owner's comment or a dated quotation of it. The page (section 5) is never that word. The owner's word for a quick fix is enough to start its pod, with no second question (owner, 2026-12-11); a plan needs its own word.
 * Never answer a trust prompt or any other decision that is the owner's; raise it with them.
 * Never start or stop production or production-like services.
 * Send messages only to sessions in your own space or labelled `pm=steer`; interrupt and kill only in your own space.
