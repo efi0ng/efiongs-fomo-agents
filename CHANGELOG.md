@@ -1,5 +1,9 @@
 # Changelog
 
+## 5.0.0
+
+The package drops PI as a harness. `package.json` lists the skills and agents under the `fomo` key (`{"skills": [...], "agents": [...]}`) in place of `pi`; it needs a `fomo-agents` that reads `fomo` (suite v0.20261224.0 or later). The PI deny-paths extension (`skills/efiongs-fomo-linear/pi-extension/`) is gone and no agent carries `inheritSkills`. A project that tracked `.pi/settings.json` for the package can delete it.
+
 ## 4.0.1
 
 suite v0.20261224.0 -> v0.20261224.1
