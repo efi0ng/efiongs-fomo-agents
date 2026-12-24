@@ -64,7 +64,7 @@ These defaults apply on top, whatever the project says:
 4. Run the start-up command in `notes.md`, if it has one.
 5. Tell the owner where things stand (the relay form, section 6): what moved, what is next, what the check shows as Refined (offer it; do not start it). What waits on them is in the list (section 6): say nothing of it here. Then carry on with section 5. Carrying on starts no plan and spends nothing.
 6. Create the heartbeat with the harness's scheduler (`CronCreate` in Claude Code): about every 15 minutes and off the `:00` minute (e.g. `7-59/15 * * * *`). First `CronList` (a resumed session gets its old heartbeats back) and delete any other heartbeat. The prompt is this one line, the same in every session and project, with no plan, issue, tab or scope in it: `Run the efiongs-fomo-pm check: section 5 of the skill efiongs-fomo-pm (load it only if its text is not in your context).`
-   PI and OpenCode have no scheduler: there, create no heartbeat, tell the owner so, and run a check each time the owner asks.
+   OpenCode has no scheduler: there, create no heartbeat, tell the owner so, and run a check each time the owner asks.
 7. Tell the owner the heartbeat lives only in this session, 30 days at most.
 
 ### Starting a tab
@@ -78,7 +78,6 @@ Read the new tab's screen once (`hc read`). The launcher's usage text or a shell
 A session you start to orchestrate a plan on this computer (never a refinement session, which keeps its question box) gets the format and no question box, in the harness's own form. Use the tab recipe of `herdr-desktop` with these changes:
 
 * Claude Code: `--argv '["fomo-agents","run","claude","--","--append-system-prompt","<the text of efiongs-fomo-linear/references/needs-you-format.md>","--disallowedTools=AskUserQuestion"]'`. Write `--disallowedTools=AskUserQuestion` with the `=`: the option takes a list and would otherwise swallow the prompt.
-* PI: `["fomo-agents","run","pi","--","--approve","--append-system-prompt","<the same file's path>"]` (it accepts text or a file; it has no question box).
 * OpenCode: `["fomo-agents","run","opencode","--"]`, its `question` permission set to `deny` (config `permission.question`, or `OPENCODE_CONFIG_CONTENT='{"permission":{"question":"deny"}}'` for this one session), and the file's path in the config's `instructions`.
 
 ## 5. Each check
@@ -89,7 +88,7 @@ The heartbeat carries nothing but "run the check", so this section holds all of 
 .fomo-bin/fomo pm-check
 ```
 
-When it says it has no settings file, ask the owner which products' checkouts to watch, which has the Linear login and whether there is a Needs you list; write `pm.toml` from the command's example (paths may use `~`) and run it again. Ask the owner once to allow the command, in the harness's own form: Claude Code `PowerShell(.fomo-bin/fomo pm-check)` or `Bash(.fomo-bin/fomo pm-check)`, with `Read(~/.config/efiongs-fomo/pm/**)` and `Edit(~/.config/efiongs-fomo/pm/**)`; OpenCode a shell rule allowing `.fomo-bin/fomo pm-check` and its rules for reading and editing files outside the project, for that folder; PI needs none. Otherwise use one plain command per call (`hc ...`, `herdr-app ...`, `.fomo-bin/fomo linear`): nothing chained before or after. Write the page with the file tools, not the shell. Output: a part not printed was read and is empty. `FAILED` can be in any part and never means empty; commits under it may be old. The page and notes are named only when over their limit.
+When it says it has no settings file, ask the owner which products' checkouts to watch, which has the Linear login and whether there is a Needs you list; write `pm.toml` from the command's example (paths may use `~`) and run it again. Ask the owner once to allow the command, in the harness's own form: Claude Code `PowerShell(.fomo-bin/fomo pm-check)` or `Bash(.fomo-bin/fomo pm-check)`, with `Read(~/.config/efiongs-fomo/pm/**)` and `Edit(~/.config/efiongs-fomo/pm/**)`; OpenCode a shell rule allowing `.fomo-bin/fomo pm-check` and its rules for reading and editing files outside the project, for that folder. Otherwise use one plain command per call (`hc ...`, `herdr-app ...`, `.fomo-bin/fomo linear`): nothing chained before or after. Write the page with the file tools, not the shell. Output: a part not printed was read and is empty. `FAILED` can be in any part and never means empty; commits under it may be old. The page and notes are named only when over their limit.
 
 Read the page first. Linear and the live sessions win over it.
 

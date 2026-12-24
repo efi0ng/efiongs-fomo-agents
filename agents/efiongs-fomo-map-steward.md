@@ -2,7 +2,6 @@
 name: efiongs-fomo-map-steward
 description: Closes a plan's bookkeeping on its own branch before landing, run by efiongs-fomo-orchestration. Folds the plan's decisions, gotchas, anti-patterns and removals into the project's system map cards, and checks every card the diff touches against the code. Reads the progress log, which is no file on a branch. Replaces the dated digest. Edits cards and commits; never touches Linear.
 mode: subagent
-inheritSkills: true
 permission:
   edit: allow
 ---

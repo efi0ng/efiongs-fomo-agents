@@ -6,7 +6,7 @@ It is one person's working setup, published to learn from. [docs/joining.md](doc
 
 ## Install
 
-One route: `fomo-agents` places the package in the project's git-ignored `.fomo/` and `fomo-agents run <harness>` starts a session with it loaded, in Claude Code, OpenCode or PI. [docs/joining.md](docs/joining.md) has the steps; the package is not installed by any other route.
+One route: `fomo-agents` places the package in the project's git-ignored `.fomo/` and `fomo-agents run <harness>` starts a session with it loaded, in Claude Code or OpenCode. [docs/joining.md](docs/joining.md) has the steps; the package is not installed by any other route.
 
 ## Releases
 
@@ -17,7 +17,7 @@ A merge to `main` with files in `changes/` makes a release. The `release` workfl
 | Folder | Holds |
 | --- | --- |
 | `skills/` | Ten `efiongs-fomo-*` skills: refinement, orchestration, quick fix, the Linear and pages clients, the system map launcher, quality, prose, brief to issue, and the optional project manager (it needs `herdr-desktop`, which is not here). |
-| `agents/` | Eight `efiongs-fomo-*` subagents, one file each, in the keys Claude Code, OpenCode and PI (with `pi-subagents`) load. `pi-subagents` reads `inheritSkills` to give children PI's skills. OpenCode loopback requests exclude the key. Claude Code plugin validation passes with it; a live Claude Code turn is still an owner PR check. |
+| `agents/` | Eight `efiongs-fomo-*` subagents, one file each, in the keys Claude Code and OpenCode load. |
 | `docs/` | `joining.md` and `templates/`: a sample `AGENTS.md` and `factory.toml`. |
 | `tests/` | The package's tests, run by `check`. |
 | `changes/` | One file per pull request that changes the package, as `CONTRIBUTING.md` says; the release consumes them. |

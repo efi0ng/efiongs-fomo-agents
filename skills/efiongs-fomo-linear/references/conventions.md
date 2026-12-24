@@ -169,8 +169,7 @@ with `rg` for content and `fd` for files, with bounded output (`rg -n -m <n> --m
 `rg -l` for a file list, `fd <pattern> <folder>`); never an unbounded `Select-String`,
 `Get-ChildItem -Recurse` or `git grep` (a bounded `git grep` stays allowed). Both `rg` and `fd`
 are required wherever these skills run (owner, 2026-12-04). A skill or agent definition a session
-must follow is still read in full. Where the harness is PI, the `pi-subagents` package is required
-to run these skills' subagents.
+must follow is still read in full.
 
 ## Small faults
 

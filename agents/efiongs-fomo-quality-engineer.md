@@ -2,7 +2,6 @@
 name: efiongs-fomo-quality-engineer
 description: "Read-only quality engineer run by efiongs-fomo-refinement in two modes chosen by the prompt: requirements review (before any design) and evidence plan (once the steps are drafted). Loads the efiongs-fomo-quality skill and returns a short report. Never edits anything."
 mode: subagent
-inheritSkills: true
 permission:
   edit: deny
 disallowedTools: Edit, Write

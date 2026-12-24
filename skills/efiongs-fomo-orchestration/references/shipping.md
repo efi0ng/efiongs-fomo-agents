@@ -155,8 +155,7 @@ push-back point, any behaviour change that list leaves out.
    description's text unchanged, a line `---`, and the footer (`ISSUE`, `PLAN_TITLE`, `DATE`,
    `SLUG`, `HEAD_COMMIT`, `OUTPUT`, `SCREENSHOTS`: one `path | caption` for each screenshot the
    executors saved, or `none`). Run the `efiongs-fomo-report-writer` subagent with
-   `references/pr-report.html`, that file and the example; it returns the path (it
-   needs `pi-subagents` on PI). Do not build the HTML yourself. Publish the file with
+   `references/pr-report.html`, that file and the example; it returns the path. Do not build the HTML yourself. Publish the file with
    `efiongs-fomo-pages` as `<plan>/pr-report.html`, put its link on the plan issue once
    (`linear link <plan> <url> --title "PR report"`) and give it to the owner; the page is the
    record. When nothing was published or `linear link` fails, attach the file (`linear attach <plan> <file> --title "PR report"`). Check it names the current head. Comment on the plan, in the form of "Submitted"
