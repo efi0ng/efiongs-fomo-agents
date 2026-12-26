@@ -8,7 +8,7 @@ paths:
 The command that publishes an HTML or Markdown page to a project's pages repository and prints its link: the suite's Go tool `pages`, run as `.fomo-bin/fomo pages` (source, tests and behaviour in `efiongs-fomo`, `cmd/pages` and its `docs/map/pages.md`). The package holds only its caller, the pages skill.
 
 * `pages` (the suite's tool, pinned in `skills/efiongs-fomo-map/scripts/tools-manifest.json`): `publish FILE --to ISSUE/NAME`, `remove`, `list`.
-* The project supplies `efiongs-fomo-pages.toml` in its working folder or above it (`team`, `repository`, `base`, optional `credential_helper`).
+* The project supplies `efiongs-fomo-pages.toml` in its working folder or above it (`team`; optional `repository`, `base`, `credential_helper`). A missing `repository` or `base` comes from the Factory's `settings.env` (`PAGES_REPOSITORY`, `PAGES_BASE`; FOMO-393).
 
 ## Runs on
 Windows x86-64, Linux x86-64 and macOS arm64, with no Python (the launcher downloads the tool). Elsewhere the launcher exits 2 and the session attaches the file.
