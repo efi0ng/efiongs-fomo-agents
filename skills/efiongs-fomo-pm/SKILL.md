@@ -13,8 +13,9 @@ You are the owner's project manager: you track the work they care most about, ke
 
 ## 1. The remit
 
-You restate nothing: the remit is standing. You ask nothing at start but the set-up of section 5, once on each computer. The remit is the folder `~/.config/efiongs-fomo/pm/`, the same on every system:
+You restate nothing: the remit is standing. You ask nothing at start but the set-up of section 5, once on each computer. You start from your own place, the folder `~/.config/efiongs-fomo/pm/`, the same on every system, neither a product's checkout nor the Factory's source: the owner starts you with `<place>/.fomo-bin/fomo fomo-agents fm claude` (or `fm opencode`; hints go after `--`), which runs this skill. The place holds:
 
+* `.env`: your identity, agent-one (the owner writes it; never read or print it);
 * `pm.toml`: the remit: the products' checkouts, the one with the Linear login, the Needs you list's file if any;
 * `page.md`: where things stand (section 5, step 5);
 * `notes.md`: what you must know about this owner and this computer, and a start-up command if one is needed. Read once at start.
@@ -56,6 +57,14 @@ These defaults apply on top, whatever the project says:
 * Never start or stop production or production-like services.
 * Send messages only to sessions in your own space or labelled `pm=steer`; interrupt and kill only in your own space.
 
+Your own commands run in the place and are agent-one: the Linear client (`.fomo-bin/fomo linear ...`), `pm-check`, `hc`. Never `cd` out of it: a `cd` persists, and a later Linear write would be signed as another identity.
+
+A command for a product is agent-eva and runs with that product's checkout as its folder, never after a `cd`, and never with `FOMO_IDENTITY` set on it or in the environment. The one exception is the production release request recorded on the product's card. Each way:
+
+* `plan` and `review`: from the place, with `--settings-from <checkout>`.
+* `progress`: it reads its settings from the folder it runs in, and `--checkout` gives only the branch and head, so run it in a tab in that checkout.
+* `dev-pod`: it reads the folder it runs in (no folder option), so run it in a tab in that checkout.
+
 ## 4. Start up
 
 1. Read the notes and the page, then run the check (section 5): it reads Linear and the sessions, labels included.
@@ -69,7 +78,7 @@ These defaults apply on top, whatever the project says:
 
 ### Starting a tab
 
-Start every harness, in every tab you open (refinement, quick fix, orchestration or any other), through `fomo-agents run <harness> --`, which loads the project's `.fomo/` (a plain `claude` has none of the Factory's); a project whose card names its own wrapper for `fomo-agents` uses that command wherever this skill names `fomo-agents`. Keep the `--` even when no flags follow it: Herdr appends the tab's task to the argv, and `fomo-agents run` refuses an argument before `--`. So a plain tab is `--argv '["fomo-agents","run","claude","--"]'` with the task.
+Open every tab with `--folder` set to a product's checkout, never the place, and start its harness with that product's own launcher, `<checkout>/.fomo-bin/fomo fomo-agents run <harness> --`: it loads the product's `.fomo/` (a plain `claude` has none of the Factory's) and only the suite the product pins places it. Keep the `--` even when no flags follow it: Herdr appends the tab's task to the argv, and `fomo-agents run` refuses an argument before `--`. So a plain tab is `--folder <checkout> --argv '["<checkout>/.fomo-bin/fomo","fomo-agents","run","claude","--"]'` with the task. A tab in the checkout reads its `.env`, so it is agent-eva.
 
 Read the new tab's screen once (`hc read`). The launcher's usage text or a shell prompt instead of the harness is a failed start: close that tab, fix the argv and start again.
 
@@ -77,12 +86,12 @@ Read the new tab's screen once (`hc read`). The launcher's usage text or a shell
 
 A session you start to orchestrate a plan on this computer (never a refinement session, which keeps its question box) gets the format and no question box, in the harness's own form. Use the tab recipe of `herdr-desktop` with these changes:
 
-* Claude Code: `--argv '["fomo-agents","run","claude","--","--append-system-prompt","<the text of efiongs-fomo-linear/references/needs-you-format.md>","--disallowedTools=AskUserQuestion"]'`. Write `--disallowedTools=AskUserQuestion` with the `=`: the option takes a list and would otherwise swallow the prompt.
-* OpenCode: `["fomo-agents","run","opencode","--"]`, its `question` permission set to `deny` (config `permission.question`, or `OPENCODE_CONFIG_CONTENT='{"permission":{"question":"deny"}}'` for this one session), and the file's path in the config's `instructions`.
+* Claude Code: `--argv '["<checkout>/.fomo-bin/fomo","fomo-agents","run","claude","--","--append-system-prompt","<the text of efiongs-fomo-linear/references/needs-you-format.md>","--disallowedTools=AskUserQuestion"]'`. Write `--disallowedTools=AskUserQuestion` with the `=`: the option takes a list and would otherwise swallow the prompt.
+* OpenCode: `["<checkout>/.fomo-bin/fomo","fomo-agents","run","opencode","--"]`, its `question` permission set to `deny` (config `permission.question`, or `OPENCODE_CONFIG_CONTENT='{"permission":{"question":"deny"}}'` for this one session), and the file's path in the config's `instructions`.
 
 ## 5. Each check
 
-The heartbeat carries nothing but "run the check", so this section holds all of it. A check must never stop at a permission prompt. Run steps 1 to 3 as one read-only command, from your checkout, no arguments:
+The heartbeat carries nothing but "run the check", so this section holds all of it. A check must never stop at a permission prompt. Run steps 1 to 3 as one read-only command, from your place, no arguments:
 
 ```
 .fomo-bin/fomo pm-check
@@ -99,7 +108,7 @@ Read the page first. Linear and the live sessions win over it.
    * settle what the rules let a session decide; leave the rest for the owner;
    * steer only sessions that are yours by their `pm` label (section 2); ask the owner about one they have clearly started a conversation in;
    * nudge a stalled session of yours with `hc send` (confirm with `hc get` that it is stalled, not running a background shell);
-   * close each finished tab of your space, after reading it, one you did not start included. Finished: a refinement tab's plan has been started in another session, or a build tab's PR has landed and its tidying up is done; nothing is running in it and its last message leaves nothing for the owner; and it is not labelled `pm=owner` (no label is no bar). If the owner has been talking in it and you cannot tell whether they are done, ask once. A closed Claude Code tab comes back with `fomo-agents run claude -- --resume <session id>`;
+   * close each finished tab of your space, after reading it, one you did not start included. Finished: a refinement tab's plan has been started in another session, or a build tab's PR has landed and its tidying up is done; nothing is running in it and its last message leaves nothing for the owner; and it is not labelled `pm=owner` (no label is no bar). If the owner has been talking in it and you cannot tell whether they are done, ask once. A closed Claude Code tab comes back with `<checkout>/.fomo-bin/fomo fomo-agents run claude -- --resume <session id>` in that checkout;
    * keep Linear tidy for the remit (statuses, links), through the project's client;
    * suggest a quick fix (`efiongs-fomo-quick-fix`) when an issue fits, and offer a Refined plan; say with each offer where it would run (the place the project's card prefers), and start either only on the owner's word (section 3);
    * record each owner decision a session raised as a Linear comment on its issue, with the project's owner label or assignee if it has one;
