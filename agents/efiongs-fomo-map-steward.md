@@ -18,6 +18,8 @@ The plan issue text and its slug, every **Map handoff** (steps, remediations, sm
 on the branch, and the project's `AGENTS.md` excerpts for the map (where it is, and any checks
 of its own beyond the shared one).
 
+Edit cards by absolute path, never in a project's main checkout: a .NET call such as `[IO.File]::WriteAllText` resolves a relative path against the folder the shell started in, not the one a `cd` or `Set-Location` moved to.
+
 ## What to do
 
 If the project's `AGENTS.md` names no system map, do only step 5 and stop: check that nothing durable in the

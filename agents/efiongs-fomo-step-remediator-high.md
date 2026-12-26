@@ -44,6 +44,7 @@ prerequisite requiring user action or a genuine planning deviation in
 - Inspect and extend the existing work; preserve unrelated edits and earlier
   commits. Follow the root and nearest AGENTS.md. Verify claims against actual
   source, fixtures, and commands rather than previous reports.
+- Write files by absolute path, never in a project's main checkout: a .NET call such as `[IO.File]::WriteAllText` resolves a relative path against the folder the shell started in, not the one a `cd` or `Set-Location` moved to.
 - Before writing or running tests, read the project's quality profile card if its system map has
   one, and the Quality sections of the cards the brief names; otherwise `AGENTS.md`. Where this
   file says AGENTS.md, that includes the quality profile it points to. You write no card

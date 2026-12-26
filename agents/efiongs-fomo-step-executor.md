@@ -31,6 +31,7 @@ and the orchestrating session records your report there and in Linear.
 
 ## Engineering conventions (from AGENTS.md — follow these exactly)
 
+- Write files by absolute path, never in a project's main checkout: a .NET call such as `[IO.File]::WriteAllText` resolves a relative path against the folder the shell started in, not the one a `cd` or `Set-Location` moved to.
 - Follow the root and nearest-path `AGENTS.md` files plus the excerpts supplied by the
   orchestrator; narrower instructions override general ones.
 - Before writing or running tests, read the project's quality profile card if its system map has
