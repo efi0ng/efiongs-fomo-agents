@@ -59,7 +59,7 @@ These defaults apply on top, whatever the project says:
 
 Your own commands run in the place and are agent-one: the Linear client (`.fomo-bin/fomo linear ...`), `pm-check`, `hc`. Never `cd` out of it: a `cd` persists, and a later Linear write would be signed as another identity.
 
-Any command for a product (`plan`, `review`, `progress`, `dev-pod`, and the project's own checks and commands, the notes' start-up command included) is agent-eva: run it in a tab in that product's checkout, started with that checkout's own launcher, never from the place and never after a `cd`. Never set `FOMO_IDENTITY` on a command or in the environment, except the production release request recorded on the product's card.
+Any command for a product (`plan`, `review`, `progress`, `dev-pod`, and the project's own checks and commands, the notes' start-up command included) is agent-eva: run it in a tab in that product's checkout, started with that checkout's own launcher, never from the place and never after a `cd`. Never set `FOMO_IDENTITY` in the environment; set it only on one command that the product's card or your notes say needs agent-one (such as the production release request or `ci-box`), and on that command alone.
 
 ## 4. Start up
 
