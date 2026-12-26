@@ -11,3 +11,6 @@ __pycache__/
 *.out
 *.exe
 /bin/
+
+# A checkout's identity (FOMO_IDENTITY=...), never committed
+.env

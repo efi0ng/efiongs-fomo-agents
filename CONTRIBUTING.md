@@ -9,6 +9,10 @@ git config aft.denylist /path/to/denylist.txt
 
 Do not bypass them with `--no-verify`.
 
+## A checkout's identity
+
+A Factory checkout names its identity in its own `.env`, one line: `FOMO_IDENTITY=agent-eva`. The Factory's commands (the Linear client among them) then read `secrets.agent-eva.env` from the Factory's secrets folder (`efiongs-fomo`'s [factory folders](https://github.com/efi0ng/efiongs-fomo/blob/main/docs/map/factory-folders.md)); without it they find no login. Git ignores `.env` (`.gitignore`), so it is never committed.
+
 Changes go in through a pull request. It needs the `check` workflow green and one approval from the repository owner; it is then merged with a merge commit. The changes that merge without the owner are listed on `efiongs-fomo`'s [quality profile](https://github.com/efi0ng/efiongs-fomo/blob/main/docs/map/quality-profile.md); a pure pin PR opened by the release App is one (see the [map launcher card](docs/map/map-launcher.md)).
 
 ## Change files
