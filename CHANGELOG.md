@@ -1,5 +1,9 @@
 # Changelog
 
+## 5.0.12
+
+efiongs-fomo-linear conventions, step executor, step remediator and map steward: never write in a project's main checkout; write by absolute path, because a .NET file call resolves a relative path against the folder the shell started in; and what to do when `plan new` or `plan submit` warns about it.
+
 ## 5.0.11
 
 efiongs-fomo-pages: the settings line says a team-only pages file works: `PAGES_REPOSITORY` and `PAGES_BASE` come from the Factory's `settings.env`, the client signs in through its own helper (needs `FOMO_IDENTITY`), and it runs from a plan's worktree too.
