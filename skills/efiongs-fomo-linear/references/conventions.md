@@ -165,8 +165,8 @@ neither merged nor verified: check it as new work. A commit only about an issue 
 Never write in a project's main checkout; write by absolute path. A .NET file call (`[IO.File]::...`)
 resolves a relative path against the folder the shell process started in (often the main checkout),
 not the folder a `cd` or `Set-Location` moved to. When `plan new` or `plan submit` warns about the
-main checkout, move to the worktree and restore there only files this session or the agents it ran
-wrote (check their reports); leave the rest and name them in the session's report.
+main checkout, move to the worktree, and restore in the main checkout, only files this session or the
+agents it ran wrote (check their reports); leave the rest and name them in the session's report.
 
 ## Search, never read whole
 
