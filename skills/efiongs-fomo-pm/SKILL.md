@@ -41,7 +41,7 @@ Set `pm=steer` on every session you start, right after starting it. Otherwise ch
 
 ## 3. Read the project's rules
 
-Read the working folder's `AGENTS.md` / `CLAUDE.md` for:
+Read each product checkout's `AGENTS.md` / `CLAUDE.md` (the checkouts `pm.toml` lists; the place has none) for:
 
 * how Linear is reached (e.g. a client skill such as `efiongs-fomo-linear`); write to Linear only the way the project allows, read through anything;
 * what counts as the owner's decision and how the project marks it (an owner label, an assignee);
@@ -59,18 +59,14 @@ These defaults apply on top, whatever the project says:
 
 Your own commands run in the place and are agent-one: the Linear client (`.fomo-bin/fomo linear ...`), `pm-check`, `hc`. Never `cd` out of it: a `cd` persists, and a later Linear write would be signed as another identity.
 
-A command for a product is agent-eva and runs with that product's checkout as its folder, never after a `cd`, and never with `FOMO_IDENTITY` set on it or in the environment. The one exception is the production release request recorded on the product's card. Each way:
-
-* `plan` and `review`: from the place, with `--settings-from <checkout>`.
-* `progress`: it reads its settings from the folder it runs in, and `--checkout` gives only the branch and head, so run it in a tab in that checkout.
-* `dev-pod`: it reads the folder it runs in (no folder option), so run it in a tab in that checkout.
+Any command for a product (`plan`, `review`, `progress`, `dev-pod`, and the project's own checks and commands, the notes' start-up command included) is agent-eva: run it in a tab in that product's checkout, started with that checkout's own launcher, never from the place and never after a `cd`. Never set `FOMO_IDENTITY` on a command or in the environment, except the production release request recorded on the product's card.
 
 ## 4. Start up
 
 1. Read the notes and the page, then run the check (section 5): it reads Linear and the sessions, labels included.
 2. If the check lists another live session in your space labelled `pm=self`, an old PM is running: tell it with `hc send` to delete its heartbeat and give up that label, do what the project's card says an old PM does, and wait for its answer; if it is blocked or silent for a few minutes, ask the owner to close its tab. Do this before labelling yourself or creating a heartbeat. With none, say nothing.
 3. Set `hc label $HC_TERMINAL_ID pm=self`. That label is how the status line and step 2 find the PM.
-4. Run the start-up command in `notes.md`, if it has one.
+4. Run the start-up command in `notes.md`, if it has one (a product's, by the rule in section 3).
 5. Tell the owner where things stand (the relay form, section 6): what moved, what is next, what the check shows as Refined (offer it; do not start it). What waits on them is in the list (section 6): say nothing of it here. Then carry on with section 5. Carrying on starts no plan and spends nothing.
 6. Create the heartbeat with the harness's scheduler (`CronCreate` in Claude Code): about every 15 minutes and off the `:00` minute (e.g. `7-59/15 * * * *`). First `CronList` (a resumed session gets its old heartbeats back) and delete any other heartbeat. The prompt is this one line, the same in every session and project, with no plan, issue, tab or scope in it: `Run the efiongs-fomo-pm check: section 5 of the skill efiongs-fomo-pm (load it only if its text is not in your context).`
    OpenCode has no scheduler: there, create no heartbeat, tell the owner so, and run a check each time the owner asks.
@@ -103,7 +99,7 @@ Read the page first. Linear and the live sessions win over it.
 
 1. Sessions: your space's and the `pm=steer` ones, with their turn. Read each label again every check: it changes. `hc read` only a session that is blocked, asking, or whose status or turn changed.
 2. Open PRs with tests, approval and conflicts; new default-branch commits since the last tip you reported; its failed workflows.
-3. Linear: the statuses, the Refined plans (without their steps) and the issues that need the owner. No other status command is needed; run anything else the project asks for on its own.
+3. Linear: the statuses, the Refined plans (without their steps) and the issues that need the owner. No other status command is needed; run anything else the project asks for on its own, in a tab in its checkout (section 3).
 4. Act within the rules:
    * settle what the rules let a session decide; leave the rest for the owner;
    * steer only sessions that are yours by their `pm` label (section 2); ask the owner about one they have clearly started a conversation in;
