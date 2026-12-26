@@ -1,5 +1,9 @@
 # Changelog
 
+## 5.0.11
+
+efiongs-fomo-pages: the settings line says a team-only pages file works: `PAGES_REPOSITORY` and `PAGES_BASE` come from the Factory's `settings.env`, the client signs in through its own helper (needs `FOMO_IDENTITY`), and it runs from a plan's worktree too.
+
 ## 5.0.10
 
 suite v0.20261225.4 -> v0.20261226.0
