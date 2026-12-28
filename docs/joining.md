@@ -35,20 +35,19 @@ A project adopts the model by placing the workflow package, nine skills and eigh
 
 There is one route, the project's own `.fomo/` folder. `fomo-agents` places the package there, and `fomo-agents run` starts a session with it loaded. The details are in the [`fomo-agents` README](https://github.com/efi0ng/efiongs-fomo/blob/main/cmd/fomo-agents/README.md); this page gives the steps.
 
-1. **Get the launcher (a clone with no `.fomo-bin/fomo`).** From the project's git top level, with its `factory.toml` in place (step 2), download the first-download script that every [suite release](https://github.com/efi0ng/efiongs-fomo/releases) publishes, save it to a file, then run the file, so a failed download fails the step. It fetches `fomo` of the newest release for the machine, refuses it unless its sha256 is the one in that release's `manifest.json`, and runs `fomo fomo-agents install`, which places `.fomo/` and `.fomo-bin/fomo` (step 3). A project keeps no copy of the script, and nothing else of the project downloads a Factory tool. Delete the file afterwards.
+1. **Get the launcher (a clone with no `.fomo-bin/fomo`).** From the project's git top level, with its `factory.toml` in place (step 2), run the first-download script that every [suite release](https://github.com/efi0ng/efiongs-fomo/releases) publishes. The commands below save it in the temporary folder, run it only when the download worked, and delete it. It fetches `fomo` of the newest release for the machine, refuses it unless its sha256 is the one in that release's `manifest.json`, and runs `fomo fomo-agents install`, which places `.fomo/` and `.fomo-bin/fomo` (step 3). A project keeps no copy of the script, and nothing else of the project downloads a Factory tool.
 
    `sh` (Linux x86-64, macOS arm64, Git Bash on Windows; needs `curl`, `awk` and `sha256sum` or `shasum`):
 
 ```sh
-curl -fsSL https://github.com/efi0ng/efiongs-fomo/releases/latest/download/first-download.sh -o first-download.sh
-sh first-download.sh
+f=$(mktemp) && curl -fsSL https://github.com/efi0ng/efiongs-fomo/releases/latest/download/first-download.sh -o "$f" && sh "$f" && rm "$f"
 ```
 
    PowerShell (Windows x86-64):
 
 ```powershell
-Invoke-WebRequest -UseBasicParsing https://github.com/efi0ng/efiongs-fomo/releases/latest/download/first-download.ps1 -OutFile first-download.ps1
-powershell -NoProfile -ExecutionPolicy Bypass -File first-download.ps1
+$f = Join-Path ([IO.Path]::GetTempPath()) "first-download-$PID.ps1"
+Invoke-WebRequest -UseBasicParsing https://github.com/efi0ng/efiongs-fomo/releases/latest/download/first-download.ps1 -OutFile $f; if ($?) { powershell -NoProfile -ExecutionPolicy Bypass -File $f; Remove-Item $f }
 ```
 
    A checkout that has `.fomo-bin/fomo` runs `.fomo-bin/fomo <tool> ...` for every Factory tool and needs no script. To download a tool by hand, see the `fomo-agents` README's [A fresh machine](https://github.com/efi0ng/efiongs-fomo/blob/main/cmd/fomo-agents/README.md#a-fresh-machine). A project that takes its tools from this package finds the suite it pins in `skills/efiongs-fomo-map/scripts/tools-manifest.json`.
@@ -56,7 +55,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File first-download.ps1
 
 ```toml
 [agents]
-package = "^1.0.0"                 # a release or a range; absent: the latest release
+package = "^5.1.10"                # a release or a range; absent: the latest release
 optional = ["efiongs-fomo-pm"]     # the PM skill, which the package's own list leaves out
 harnesses = ["claude", "opencode"] # the harnesses the project supports
 

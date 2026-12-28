@@ -8,7 +8,7 @@ linear_team = "SMP"
 # A caret range takes every release except a breaking one, so a new release needs no edit here and a breaking one only when you choose.
 # The route needs fomo-agents 1.1.0 or later; docs/joining.md has the steps.
 # [agents]
-# package = "^1.0.0"
+# package = "^5.1.10"
 # optional = ["efiongs-fomo-pm"]
 # harnesses = ["claude", "opencode"]
 #
