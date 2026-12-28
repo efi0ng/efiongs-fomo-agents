@@ -26,9 +26,9 @@ Every commit and push in such a clone; the `check` workflow (full-history scans,
 The denylist file, outside the repository: its path comes from `git config aft.denylist` or `AFT_DENYLIST`, never a committed default. Terms are one per line, case-insensitive plain text, `#` starts a comment.
 
 ## Gotchas
-* Turning them on: place the launcher ([joining guide](../joining.md)), `git config aft.denylist <path>`, `.fomo-bin/fomo hooks on`; `plan new`, `dev-pod up` and `dev-pod target setup` run the last one. A clone with `core.hooksPath` set runs `git config --unset core.hooksPath` first: where it names a folder that is gone, git runs no hook and says nothing.
+* A clone whose `core.hooksPath` names a folder that is gone, as `.githooks` now is, runs no hook and says nothing. Unset it and run `.fomo-bin/fomo hooks on` ([contributing](../../CONTRIBUTING.md)).
 * Every worktree runs the main checkout's launcher and `[hooks]` table, so a branch cannot try its own hook change by committing it.
-* A hook with no denylist, an unreadable one or one with no terms refuses the commit; it never skips.
+* A hook with no denylist, an unreadable one or one with no terms refuses the commit or push; it never skips.
 * The local hooks name the matching term; the workflows' scan never does, because its terms are a secret.
 * The workflows' scan without the secret passes with a warning, so on a pull request from a fork it checks nothing.
 

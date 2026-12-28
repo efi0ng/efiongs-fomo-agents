@@ -54,6 +54,8 @@ The `efiongs-fomo` releases on GitHub; a per-user cache (`AFT_CACHE` replaces it
 ## Removed
 `scripts/tools.py` (the Python form of the launcher) and its tests, `tests/map`: `fomo` replaced them (VRL-1359).
 
+The joining guide's one-line first download, which hook messages may still call the "first-download line": the published first-download script replaced it (VRL-1359).
+
 ## Quality
 * **Invariants:**
   * A pin PR merges without the owner only when it changes just the pin and its change file, the pin byte-equal to a published release (FOMO-100).
