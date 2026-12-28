@@ -21,3 +21,10 @@ linear_team = "SMP"
 # model = "sample-provider/big-model"
 # [agents.opencode.models]
 # explore = "sample-provider/small-model"         # a harness's built-in subagents can be named too; unnamed ones run on its default or the session's model
+
+# The Factory's git hooks: a secret scan at every commit and push (git 2.36 or newer, gitleaks 8.30.1 or newer on the path),
+# and .fomo/ placed again after a checkout or a merge. They need the [agents] table above. Uncomment, then run
+# `.fomo-bin/fomo hooks on` once in each clone. Keep no hook file of your own for these jobs; docs/joining.md has the steps.
+# [hooks]
+# private_terms = false                           # true: refuse a term of the list `git config aft.denylist <path>` names
+# noreply_identity = false                        # true: refuse an address outside users.noreply.github.com

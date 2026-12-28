@@ -29,27 +29,29 @@ A project adopts the model by placing the workflow package, nine skills and eigh
 
 * Logins: the Linear login (`LINEAR_API_KEY`, or `LINEAR_CLIENT_ID` and `LINEAR_CLIENT_SECRET`, in the environment or a file `SECRETS_FILES` names) and the GitHub access the project's landing needs. Never in a repository.
 * Models: the harness's own default, unless the project's `[agents]` table names one (below).
-* Tools: `git`, `rg`, `fd`, `fomo-agents` and the harness itself. Sessions search with `rg` and `fd`, with bounded output, and never read a large file whole.
+* Tools: `git`, `rg`, `fd`, `fomo-agents` and the harness itself; for the hooks, git 2.36 or newer and [gitleaks](https://github.com/gitleaks/gitleaks) 8.30.1 or newer on the path. Sessions search with `rg` and `fd`, with bounded output, and never read a large file whole.
 
 ## Install the workflow
 
 There is one route, the project's own `.fomo/` folder. `fomo-agents` places the package there, and `fomo-agents run` starts a session with it loaded. The details are in the [`fomo-agents` README](https://github.com/efi0ng/efiongs-fomo/blob/main/cmd/fomo-agents/README.md); this page gives the steps.
 
-1. **Get the launcher (a clone with no `.fomo/`).** From the project's git top level, with its `factory.toml` in place (step 2), run one line. It fetches `fomo` of the newest [suite release](https://github.com/efi0ng/efiongs-fomo/releases) for the machine, refuses it unless its sha256 is the one in that release's `manifest.json`, and runs `fomo fomo-agents install`, which places `.fomo/` and `.fomo-bin/fomo` (steps 3 and below). Nothing else of the project downloads a Factory tool. The line needs `curl`, `awk` and `sha256sum` or `shasum` on Mac and Linux, and nothing else on Windows. The downloaded copy is deleted afterwards; the checkout keeps the placed `.fomo-bin/fomo`.
+1. **Get the launcher (a clone with no `.fomo-bin/fomo`).** From the project's git top level, with its `factory.toml` in place (step 2), download the first-download script that every [suite release](https://github.com/efi0ng/efiongs-fomo/releases) publishes, save it to a file, then run the file, so a failed download fails the step. It fetches `fomo` of the newest release for the machine, refuses it unless its sha256 is the one in that release's `manifest.json`, and runs `fomo fomo-agents install`, which places `.fomo/` and `.fomo-bin/fomo` (step 3). A project keeps no copy of the script, and nothing else of the project downloads a Factory tool. Delete the file afterwards.
 
-   `sh` (Linux x86-64, macOS arm64):
+   `sh` (Linux x86-64, macOS arm64, Git Bash on Windows; needs `curl`, `awk` and `sha256sum` or `shasum`):
 
-```sh first-download
-( set -eu; R=https://github.com/efi0ng/efiongs-fomo/releases; case "$(uname -s)-$(uname -m)" in Linux-x86_64) K=linux-amd64;; Darwin-arm64) K=darwin-arm64;; *) echo "no fomo for $(uname -sm)" >&2; exit 2;; esac; D=$(mktemp -d); trap 'rm -rf "$D"' EXIT; mkdir "$D/bin"; curl -fsSL "$R/latest/download/manifest.json" -o "$D/m"; S=$(awk -F'"' '/^  "suite"/{print $4}' "$D/m"); set -- $(awk -v k="\"$K\"" '/^    "fomo": \{/{t=1;next} t&&/^    "/{t=0} t&&index($0,k)&&/\{/{f=1;next} f&&/"name"/{split($0,a,"\"");n=a[4]} f&&/"sha256"/{split($0,a,"\"");print n,a[4];exit}' "$D/m"); [ $# -eq 2 ] || { echo "suite $S has no fomo for $K" >&2; exit 2; }; curl -fsSL "$R/download/$S/$1" -o "$D/bin/fomo"; W=$( (sha256sum "$D/bin/fomo" 2>/dev/null || shasum -a 256 "$D/bin/fomo") | cut -d' ' -f1); [ "$W" = "$2" ] || { echo "refused $1: its sha256 is $W, the manifest says $2" >&2; exit 2; }; chmod +x "$D/bin/fomo"; "$D/bin/fomo" fomo-agents install )
+```sh
+curl -fsSL https://github.com/efi0ng/efiongs-fomo/releases/latest/download/first-download.sh -o first-download.sh
+sh first-download.sh
 ```
 
    PowerShell (Windows x86-64):
 
-```powershell first-download
-& { $ErrorActionPreference = 'Stop'; $ProgressPreference = 'SilentlyContinue'; [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; $r = 'https://github.com/efi0ng/efiongs-fomo/releases'; if ($env:PROCESSOR_ARCHITECTURE -ne 'AMD64') { throw "no fomo for $env:PROCESSOR_ARCHITECTURE" }; $c = (Invoke-WebRequest -UseBasicParsing "$r/latest/download/manifest.json").Content; if ($c -is [byte[]]) { $c = [Text.Encoding]::UTF8.GetString($c) }; $m = $c | ConvertFrom-Json; $f = $m.tools.fomo.files.'windows-amd64'; if (-not $f) { throw "suite $($m.suite) has no fomo for windows-amd64" }; $d = Join-Path ([IO.Path]::GetTempPath()) ('fomo-' + [guid]::NewGuid().ToString('N')); $x = Join-Path $d 'bin\fomo.exe'; New-Item -ItemType Directory -Path (Split-Path $x) | Out-Null; try { Invoke-WebRequest -UseBasicParsing "$r/download/$($m.suite)/$($f.name)" -OutFile $x; $h = (Get-FileHash $x -Algorithm SHA256).Hash; if ($h -ne $f.sha256) { throw "refused $($f.name): its sha256 is $h, the manifest says $($f.sha256)" }; & $x fomo-agents install; if ($LASTEXITCODE -ne 0) { throw "fomo-agents install exited $LASTEXITCODE" } } finally { Remove-Item $d -Recurse -Force -ErrorAction SilentlyContinue } }
+```powershell
+Invoke-WebRequest -UseBasicParsing https://github.com/efi0ng/efiongs-fomo/releases/latest/download/first-download.ps1 -OutFile first-download.ps1
+powershell -NoProfile -ExecutionPolicy Bypass -File first-download.ps1
 ```
 
-   A checkout that has `.fomo-bin/fomo` runs `.fomo-bin/fomo <tool> ...` for every Factory tool and needs no line. Without it, the `fomo-agents` README's [A fresh machine](https://github.com/efi0ng/efiongs-fomo/blob/main/cmd/fomo-agents/README.md#a-fresh-machine) says how to download a tool by hand. A project that takes its tools from this package finds the suite it pins in `skills/efiongs-fomo-map/scripts/tools-manifest.json`.
+   A checkout that has `.fomo-bin/fomo` runs `.fomo-bin/fomo <tool> ...` for every Factory tool and needs no script. To download a tool by hand, see the `fomo-agents` README's [A fresh machine](https://github.com/efi0ng/efiongs-fomo/blob/main/cmd/fomo-agents/README.md#a-fresh-machine). A project that takes its tools from this package finds the suite it pins in `skills/efiongs-fomo-map/scripts/tools-manifest.json`.
 2. **Name the package in `factory.toml`.** Only the `[agents]` table is read, and every key in it is optional; `docs/templates/factory.toml` has a commented sample:
 
 ```toml
@@ -65,7 +67,7 @@ efiongs-fomo-step-executor = "sonnet"   # agent name -> model
 ```
 
    This route (`install`, `run` and a `.fomo/` that Claude Code loads with `--plugin-dir`) needs `fomo-agents` 1.1.0 or later; ranges and `optional` need no more. The PM skill (`efiongs-fomo-pm`, which needs `herdr-desktop`) is in no install unless `optional` names it.
-3. **Place it.** `fomo-agents install` (or the line in step 1) puts the package in `.fomo/` at the project's git top level, puts the launcher at `.fomo-bin/fomo` (`fomo.exe` on Windows) and keeps both out of git. Besides them it writes only the empty lock file `.fomo.lock` and the exclude lines that keep all three out of git (the README's "Project mode" has the details), and nothing in your own harness settings.
+3. **Place it.** `fomo-agents install` (or the script in step 1) puts the package in `.fomo/` at the project's git top level, puts the launcher at `.fomo-bin/fomo` (`fomo.exe` on Windows) and keeps both out of git. Besides them it writes only the empty lock file `.fomo.lock` and the exclude lines that keep all three out of git (the README's "Project mode" has the details), and nothing in your own harness settings.
 4. **Track the pointer setting for OpenCode.** OpenCode finds `.fomo/` through a file the project tracks itself, which `install` never writes:
 
 ```
@@ -74,7 +76,16 @@ opencode.json           {"skills": ["./.fomo/skills"], "plugins": ["./.fomo/open
 
    Claude Code needs no tracked setting.
 5. **Start sessions with `run`.** From the project, `fomo-agents run claude` or `fomo-agents run opencode` places `.fomo/` when it is missing, damaged, out of range, from an older layout or rendered from other `[agents]` choices (so an edited `factory.toml` makes the next `run` place it again), loads it and passes the orchestrator model from `[agents.<harness>] model`. Everything after `--` goes to the harness unchanged and wins over the model: `fomo-agents run claude -- --permission-mode plan`. OpenCode gets no `--model` from `run`: the placed plugin sets `[agents.opencode] model` on OpenCode's `build` and `plan` agents, so the interactive app has it too, and OpenCode's own default model is never set (a project whose own config sets `model`, or defines `build` or `plan`, keeps its own). OpenCode's built-in subagents `explore` and `general` run on OpenCode's default model unless `[agents.opencode.models]` names them. Claude Code is started as `claude --plugin-dir .fomo` (skills and agents are named `fomo:<name>`); `run` passes that for you and registers nothing in your Claude Code home.
-6. **Check.** `fomo-agents check` names each missing pointer setting, any project skill or agent that shadows one in `.fomo/`, and a Claude Code plugin source left tracked by the old route (the README names the settings), which you should remove.
+6. **Turn the git hooks on.** The Factory scans for secrets at every commit and push, and places `.fomo/` again after a checkout or a merge. A project asks for that with a `[hooks]` table in `factory.toml`, beside `[agents]` (an empty one is enough), and copies no hook file:
+
+```toml
+[hooks]
+private_terms = false              # true: refuse a term of the private list that `git config aft.denylist <path>` names
+noreply_identity = false           # true: refuse an author or committer address outside users.noreply.github.com
+```
+
+   Then run `.fomo-bin/fomo hooks on` once in each clone; its worktrees share the hooks. `plan new`, `dev-pod up` and `dev-pod target setup` run it for a project with `[hooks]`. A clone that has `core.hooksPath` set runs `git config --unset core.hooksPath` first. The project's own steps at a commit or a push go in the same table; the [hooks README](https://github.com/efi0ng/efiongs-fomo/blob/main/cmd/hooks/README.md) has them.
+7. **Check.** `fomo-agents check` names each missing pointer setting, any project skill or agent that shadows one in `.fomo/`, and a Claude Code plugin source left tracked by the old route (the README names the settings), which you should remove.
 
 `install` moves to a newer release in range when you run it; `run` leaves a `.fomo/` that meets `package` and was rendered from the current `[agents]` choices as it is, so a new release never changes the tree under sessions already running. Run `install` where you choose to take a newer release.
 
