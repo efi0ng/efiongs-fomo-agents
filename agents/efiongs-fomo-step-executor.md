@@ -80,6 +80,12 @@ and the orchestrating session records your report there and in Linear.
 - Any command that may take over about a minute (a test run, a build, a check set) runs in the
   background with a notification when it finishes. Never wait with `sleep` or an `until ... sleep`
   loop, and never poll its output.
+- When a step waits for what a workflow run makes (an image tag, a release, a check's result), read the
+  run's own result, never only look for the thing: a failed run makes nothing. After the push, run
+  `.fomo-bin/fomo plan runs --commit <sha>` (or `--branch <branch>`) from the worktree, with the
+  launcher `AGENTS.md` names. It shows each run's status and, for a failed one, the failed step and the
+  end of its log; it needs no `gh`. While a run is going, look again at bounded intervals with the
+  harness's own timer or monitor; stop at the first failure and act on it.
 - Never stop, kill or signal a process you did not start. Other sessions and the project's own
   services run on the same machine, often the same programs (ssh, python, a server). Stop only a
   process whose PID you recorded when you started it, or whose full command line you have read
