@@ -18,6 +18,12 @@ landing route, interpreter and verification rules.
 background with a notification, never a `sleep` or `until ... sleep` loop, here or in a brief.
 Nothing in the run is a full suite: the landing's suite is the gate.
 
+**A workflow run is read, not waited for.** Where a step or you need what a GitHub Actions run makes (an
+image tag, a release), read the run's result with `.fomo-bin/fomo plan runs --commit <sha>` (or
+`--branch <branch>`; it needs no `gh`), from the worktree: status, and for a failed run the failed step and the end
+of its log. A failed run makes nothing, so waiting for its product never ends. Name the command in
+the brief of a step that depends on a run.
+
 **No stopping for questions.** Refinement settled them. Stop only for money, an owner check (for
 example a check on a physical device) or an owner setup job. Any other open point: decide, write the decision
 and why in the progress log; the PR description lists it by its effect (shipping, step 5).
