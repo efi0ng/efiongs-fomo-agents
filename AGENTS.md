@@ -16,7 +16,7 @@ One branch per plan, `wip/<plan>`, made from the clone with `<starting checkout>
 
 ## Language
 
-This repository holds no Python file (its `check` refuses a tracked one), so a plan never proposes Python here. The review run's catching tests are pytest files, never committed.
+This repository holds no Python file (its `check` refuses a tracked one), so a plan never proposes Python here. The review run's catching tests are Go tests in `catch/`, never committed.
 
 ## Commits
 
@@ -36,7 +36,7 @@ The checks, the test level and what only the owner checks are on the [quality pr
 
 ## Review run at Shipping
 
-Once the steps are done, `check` is green and the head is pushed with a draft pull request open, review the branch by `efiongs-fomo`'s [review run](https://github.com/efi0ng/efiongs-fomo/blob/main/docs/review-run.md), with this repository's `review.toml` as `--config` (one `pytest` test entry, catch folder `tests/catch`). The prose test is that recipe's `review needed` with this repository's excludes: `--exclude 'docs/,*.md,changes/,LICENSE' --min-lines 1 --count-deleted`. `skills/` is not excluded whole: `*.md` covers skill text, and a change to any other file there (the pin, the report templates) is code. A prose-only branch gets the plan challenger in branch mode instead; where the run prints `review: not run (<reason>)`, so does the challenger. This replaces the Landing section's "plan challenger" review.
+Once the steps are done, `check` is green and the head is pushed with a draft pull request open, review the branch by `efiongs-fomo`'s [review run](https://github.com/efi0ng/efiongs-fomo/blob/main/docs/review-run.md), with this repository's `review.toml` as `--config` (one `gotest` test entry, catch folder `catch`, where the review writes Go tests). The prose test is that recipe's `review needed` with this repository's excludes: `--exclude 'docs/,*.md,changes/,LICENSE' --min-lines 1 --count-deleted`. `skills/` is not excluded whole: `*.md` covers skill text, and a change to any other file there (the pin, the report templates) is code. A prose-only branch gets the plan challenger in branch mode instead; where the run prints `review: not run (<reason>)`, so does the challenger. This replaces the Landing section's "plan challenger" review.
 
 ## Closing
 

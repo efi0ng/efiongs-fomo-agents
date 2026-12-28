@@ -1,7 +1,7 @@
 package pkgtests
 
 // No Python in this repository, by the same rule as efiongs-fomo's internal/nopython (which no other module can
-// import). Only tracked files count: a review's catching tests in tests/catch are never committed.
+// import). Only tracked files count: an untracked file is not part of the repository.
 
 import (
 	"bytes"
@@ -95,7 +95,7 @@ func TestNoPythonRuleNamesEachTrackedPythonFile(t *testing.T) {
 		write(name, text)
 	}
 	gitOutput(t, dir, "add", "-A")
-	write("tests/catch/test_untracked.py", "")
+	write("untracked/test_untracked.py", "")
 
 	got := trackedPython(t, dir)
 	slices.Sort(got)
