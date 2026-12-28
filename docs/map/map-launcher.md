@@ -2,7 +2,7 @@
 paths:
   - skills/efiongs-fomo-map/scripts
   - .github/scripts/fetch-fomo.sh
-  - tests/pkgtests/firstdownload_test.go
+  - tests/pkgtests/fetchfomo_test.go
   - .github/scripts/setup-fomo.sh
   - .github/scripts/pin-stop.sh
   - .github/workflows/pin.yml
@@ -16,8 +16,7 @@ How a project runs the Factory's own tools, such as `map-check`, at a version it
 * `.fomo-bin/fomo <tool> [args]` (the Go launcher `fomo` of `efiongs-fomo`, placed in a checkout by `fomo-agents install`): runs the tool the pin names, downloading its binary for this platform from the `efiongs-fomo` release on first use. The map skill and the card format call it as `.fomo-bin/fomo map-check ...`.
 * `scripts/tools-manifest.json`: the pin, a release's `manifest.json` copied verbatim: the suite tag and, per tool and platform, the file name and sha256. `fomo` reads it from the `.fomo/` beside its own folder.
 * `fomo pin --manifest <file> latest|<tag>`: rewrites the pin and prints the version changes, a major one marked. `fomo --version` prints the launcher's version and the pinned suite.
-* `scripts/tools.py` (Python, `run`, `pin`, `--version`) stays for the landing's callers (`pinned_tool.py` and its users) and as the fallback of a checkout with no `.fomo-bin/fomo` yet; nothing new calls it, and none of this repository's workflows does.
-* First download: a clone with no `.fomo/` takes one line of [the joining guide](https://github.com/efi0ng/efiongs-fomo-agents/blob/main/docs/joining.md) (`sh`, PowerShell) that fetches the newest suite's `fomo`, checks its sha256 against that release's manifest and runs `fomo fomo-agents install`. `.github/scripts/fetch-fomo.sh` does the same for a tag; `tests/pkgtests/firstdownload_test.go` runs the `sh` line and the script against a local stub (the PowerShell line is run on Windows by hand).
+* First download: a clone with no launcher runs the script each suite release publishes (`first-download.sh`, `first-download.ps1` of `efiongs-fomo`), saved to a file first, as [the joining guide](https://github.com/efi0ng/efiongs-fomo-agents/blob/main/docs/joining.md) shows. `.github/scripts/fetch-fomo.sh` fetches the `fomo` of a given suite for the workflows; `tests/pkgtests/fetchfomo_test.go` runs it against a local stub.
 
 * `.github/scripts/setup-fomo.sh CHECKOUT`: how each workflow gets `fomo`. It fetches the `fomo` of the suite CHECKOUT's pin names (`fetch-fomo.sh`, checked against that release's manifest), puts it at `$RUNNER_TEMP/x/.fomo-bin/fomo`, links `$RUNNER_TEMP/x/.fomo` to CHECKOUT (the pin is read only from the `.fomo/` beside the program's folder) and adds the folder to the PATH. `check.yml` uses the pull request's checkout (its own pin tests it); `pin.yml`, `automerge.yml` and `release.yml` use `main`'s.
 * The pin PR: a suite release dispatches `suite-released` with its tag (or a person runs `pin.yml` with a tag, which is also how a revert is made). `.github/workflows/pin.yml` runs `main`'s pinned `fomo` (not the suite being pinned) as `fomo pin --manifest ... --change-dir changes --message ... <tag>` as the release App, which writes the pin, `changes/pin-suite-<tag>.md` and the commit message, then pushes `pin/suite-<tag>`, opens the PR and closes older open pin PRs with a comment naming it. A pin already at that suite stops quietly.
@@ -27,7 +26,7 @@ How a project runs the Factory's own tools, such as `map-check`, at a version it
 * The kinds of change that merge without the owner are listed once, on `efiongs-fomo`'s [quality profile](https://github.com/efi0ng/efiongs-fomo/blob/main/docs/map/quality-profile.md); this card says only what makes a pin pure.
 
 ## Runs on
-Windows, Mac and Linux; `fomo` is a Go binary of the suite, `tools.py` needs Python 3 (standard library only). The `check` workflow runs on `ubuntu-latest`.
+Windows, Mac and Linux; `fomo` is a Go binary of the suite. The `check` workflow runs on `ubuntu-latest`.
 
 ## Used by
 The `check` workflow's map steps ([quality profile](quality-profile.md)) and any session checking a map.
@@ -50,11 +49,10 @@ The `efiongs-fomo` releases on GitHub; a per-user cache (`AFT_CACHE` replaces it
 
 ## Avoid
 * Editing `tools-manifest.json` by hand: `pin` replaces it whole.
-* Moving a caller onto `tools.py` again: it stays only for the callers named above.
 * A workflow step that runs the pull request's own code on the merge path: automerge runs only `main`'s `fomo`.
 
 ## Removed
-None known.
+`scripts/tools.py` (the Python form of the launcher) and its tests, `tests/map`: `fomo` replaced them (VRL-1359).
 
 ## Quality
 * **Invariants:**

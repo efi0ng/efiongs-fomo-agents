@@ -22,7 +22,7 @@ Run it from the project root, with the launcher `fomo-agents install` placed in 
 .fomo-bin/fomo map-check queue [--count N] [--json]
 ```
 
-A checkout that has no `.fomo-bin/fomo` yet (a `fomo-agents` older than the release that places it, or a suite whose pin has no `fomo`) runs the same tool through the package's Python launcher, which stays as the fallback: `python <this skill's folder>/scripts/tools.py run map-check check`, and so on.
+A checkout that has no `.fomo-bin/fomo` yet gets it from the Factory's published first-download script, which the [joining guide](https://github.com/efi0ng/efiongs-fomo-agents/blob/main/docs/joining.md) shows how to run.
 
 * `check`: every card is in the index and every index link is a card; every card has its front
   matter, its six sections in order (with the optional sections `docs/map/map.toml` switches on, e.g.
@@ -61,15 +61,13 @@ sha256 and keeps it in a per-user cache, `<suite>` in `suites` of the Factory's 
 on a Mac, `efiongs-fomo/suites/<suite>/` in `$XDG_CACHE_HOME` or `~/.cache` elsewhere; the environment variable
 `AFT_CACHE` replaces the cache root (the folder that holds `<suite>`). The
 tool's output and exit code pass through. A platform the release has no binary for, a bad sha256 or a failed
-download stops with a message and exit 2. `fomo-agents install` places `.fomo-bin/fomo`; the joining guide's
-first-download line places both in a clone that has neither.
+download stops with a message and exit 2. `fomo-agents install` places `.fomo-bin/fomo`; the first-download
+script places `.fomo/` and the launcher in a clone that has neither.
 
 * `.fomo-bin/fomo --version` prints the launcher's version and the pinned suite.
 * `.fomo-bin/fomo pin --manifest scripts/tools-manifest.json latest` (or a `<tag>`) moves the pin: it rewrites
   `tools-manifest.json` from the release and prints each tool's old and new version, marking a MAJOR change.
   Moving the pin is a change in this repository, made by its pin workflow or by a session on command.
-* `scripts/tools.py` (standard library Python) is the same launcher as before: `tools.py run <tool>`, `pin`,
-  `--version`. It stays for the landing's callers and as the fallback above; nothing new uses it.
 
 ## A project's own checks
 
@@ -81,8 +79,8 @@ a card) stay in that project. Run them after the shared check, and read the card
 
 The checker's source, tests and releases are in `efi0ng/efiongs-fomo` (`cmd/map-check/`);
 change it there, through that repository's pull requests and release. To use a new release, run
-`fomo pin --manifest skills/efiongs-fomo-map/scripts/tools-manifest.json latest` in a worktree of `efi0ng/efiongs-fomo-agents` (never in an installed copy), run the
-tests (`tests/map`) and open a pull request that changes
+`fomo pin --manifest skills/efiongs-fomo-map/scripts/tools-manifest.json latest` in a worktree of `efi0ng/efiongs-fomo-agents` (never in an installed copy)
+and open a pull request that changes
 `skills/efiongs-fomo-map/scripts/tools-manifest.json` with a change file (`changes/<name>.md`). Each project
 picks up the new pin when it installs the next package tag.
 
