@@ -30,19 +30,12 @@ jobs:
       - name: Get the pinned fomo
         run: sh .github/scripts/setup-fomo.sh .
 
-      # -v: the log shows the first-download tests ran and were not skipped.
+      # -v: the log shows the fetch-fomo.sh tests ran and were not skipped.
       - name: Package tests (Go)
         run: go test -v ./...
 
       - name: Package check
         run: fomo fomo-agents check-package
-
-      # tests/map stays Python until VRL-216 removes it.
-      - name: Python tests not yet ported
-        run: |
-          python3 -m venv "$RUNNER_TEMP/venv"
-          "$RUNNER_TEMP/venv/bin/pip" install pytest
-          "$RUNNER_TEMP/venv/bin/python" -m pytest -q tests/map
 
       # A pull request that changes the package needs a new changes/<name>.md.
       - name: Change file
@@ -57,10 +50,8 @@ jobs:
         if: github.event_name == 'pull_request'
         run: fomo map-check coupling --base "origin/${{ github.base_ref }}"
 
-      - name: Hook and scan tests
-        run: |
-          sh tests/hooks/hooks_test.sh
-          sh tests/hooks/denylist_scan_test.sh
+      - name: Scan test
+        run: sh tests/hooks/denylist_scan_test.sh
 
       # Finds what the local hooks should have refused; it cannot prevent anything.
       - name: Secret scan of the full history

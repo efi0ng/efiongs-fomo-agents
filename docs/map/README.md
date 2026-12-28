@@ -12,7 +12,7 @@ One card per mechanism this repository owns beyond the skills' own text, each li
 ## Build and release
 
 * [release](release.md): change files, the change check and the release workflow.
-* [commit-hooks](commit-hooks.md): the commit hooks, the denylist and the workflows' scans.
+* [commit-hooks](commit-hooks.md): what keeps secrets and private terms out of this repository: its hook settings, the denylist and the workflows' scans.
 
 ## Standing rules
 

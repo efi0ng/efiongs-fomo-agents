@@ -39,7 +39,7 @@ command = '''"$REVIEW_ROOT/venv/bin/python" -m pytest "$REVIEW_CATCH_DIR" -rfE''
 format = "pytest"
 
 [commands]
-# setup: makes the work user, adds curl, xz-utils and python3-venv when the pod lacks them (ensurepip is the test: `venv --help` works without it), builds a venv with pytest (as check.yml does),
+# setup: makes the work user, adds curl, xz-utils and python3-venv when the pod lacks them (ensurepip is the test: `venv --help` works without it), builds a venv with pytest,
 # hands the run folder to the work user and makes the folders above it traversable.
 setup = '''{ id agent >/dev/null 2>&1 || useradd -m -s /bin/bash agent; } && { { command -v curl && command -v xz && python3 -c "import ensurepip"; } >/dev/null 2>&1 || { apt-get update -qq && apt-get install -y -qq --no-install-recommends curl xz-utils python3 python3-venv >/dev/null; }; } && python3 -m venv "$REVIEW_ROOT/venv" && "$REVIEW_ROOT/venv/bin/pip" install -q pytest && chown -R agent:agent "$REVIEW_ROOT" && p="$(dirname "$REVIEW_ROOT")" && while [ "$p" != / ]; do chmod o+x "$p" || exit 1; p="$(dirname "$p")"; done'''
 # install: root installs fd and ripgrep, Node 24 (the image's, else the pinned archive checked before it is unpacked) and OpenCode at the Factory's pinned version (efiongs-fomo's internal/devpod/pins/pins.toml); the work user needs nothing else.
