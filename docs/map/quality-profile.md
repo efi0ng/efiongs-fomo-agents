@@ -1,6 +1,7 @@
 ---
 paths:
   - .github/workflows/check.yml
+  - tests/pkgtests/nopython_test.go
 ---
 # The quality profile
 
@@ -12,6 +13,7 @@ This repository's test level and check steps. The ranking, the principles and wh
 * The changes that merge without the owner's approval are listed on `efiongs-fomo`'s quality profile (linked above); [map launcher](map-launcher.md) says what makes a pin pure and how it merges.
 * **The review run at Shipping** is not a `check` step: `review.toml` at the root is its config (one `pytest` entry, catch folder `tests/catch`), and `AGENTS.md` ("Review run at Shipping") gives the recipe link and this repository's prose excludes.
 * The change, map and package steps run through `fomo` ([map-launcher](map-launcher.md)), so they use the pinned `release`, `map-check` and `fomo-agents`. `check` runs no Python.
+* **No Python**: `tests/pkgtests/nopython_test.go` fails `check` for a tracked Python file (a source, notebook or project file, or a first line that runs python), with no exception list; the rule is the one of `efiongs-fomo`'s `internal/nopython`. The review run's catching tests in `tests/catch` are pytest files but are never committed, so the rule does not meet them.
 
 ## Runs on
 GitHub Actions (`ubuntu-latest`).

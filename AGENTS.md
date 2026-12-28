@@ -14,6 +14,10 @@ Team `FOMO`: lists and creates use `--team FOMO` and no `--label`. A plan's slug
 
 One branch per plan, `wip/<plan>`, made from the clone with `<starting checkout>/.fomo-bin/fomo plan new <plan> --settings-from <starting checkout>`: it makes `../efiongs-fomo-agents-worktrees/<plan>` from `origin/main` and sets the worktree's push to go as the App, so a plain `git push` works. On a dev pod the clone and its worktrees sit whole under `/home/agent` (not `/tmp`, `/work`, a symlink or a dot-folder), where the idle guard sees unpushed work. Turn the hooks on in the clone (`.fomo-bin/fomo hooks on`, with the launcher and a denylist as `CONTRIBUTING.md` says) and never bypass them. There is no rule to push after every commit.
 
+## Language
+
+This repository holds no Python file (its `check` refuses a tracked one), so a plan never proposes Python here. The review run's catching tests are pytest files, never committed.
+
 ## Commits
 
 * Identity: `efi0ng-agent-eva[bot] <364180860+efi0ng-agent-eva[bot]@users.noreply.github.com>`, set in the worktree's own configuration: `git config extensions.worktreeConfig true` in the clone, then `git config --worktree user.name ...` and `git config --worktree user.email ...` in the worktree. A plain `git config` would make every commit in the clone agent-eva's.
