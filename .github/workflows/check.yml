@@ -50,10 +50,8 @@ jobs:
         if: github.event_name == 'pull_request'
         run: fomo map-check coupling --base "origin/${{ github.base_ref }}"
 
-      - name: Hook and scan tests
-        run: |
-          sh tests/hooks/hooks_test.sh
-          sh tests/hooks/denylist_scan_test.sh
+      - name: Scan test
+        run: sh tests/hooks/denylist_scan_test.sh
 
       # Finds what the local hooks should have refused; it cannot prevent anything.
       - name: Secret scan of the full history

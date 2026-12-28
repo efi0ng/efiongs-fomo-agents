@@ -12,7 +12,7 @@ Team `FOMO`: lists and creates use `--team FOMO` and no `--label`. A plan's slug
 
 ## Branch and worktree
 
-One branch per plan, `wip/<plan>`, made from the clone with `<starting checkout>/.fomo-bin/fomo plan new <plan> --settings-from <starting checkout>`: it makes `../efiongs-fomo-agents-worktrees/<plan>` from `origin/main` and sets the worktree's push to go as the App, so a plain `git push` works. On a dev pod the clone and its worktrees sit whole under `/home/agent` (not `/tmp`, `/work`, a symlink or a dot-folder), where the idle guard sees unpushed work. Turn the hooks on in the clone (`git config core.hooksPath .githooks`, with a denylist as `CONTRIBUTING.md` says) and never bypass them. There is no rule to push after every commit.
+One branch per plan, `wip/<plan>`, made from the clone with `<starting checkout>/.fomo-bin/fomo plan new <plan> --settings-from <starting checkout>`: it makes `../efiongs-fomo-agents-worktrees/<plan>` from `origin/main` and sets the worktree's push to go as the App, so a plain `git push` works. On a dev pod the clone and its worktrees sit whole under `/home/agent` (not `/tmp`, `/work`, a symlink or a dot-folder), where the idle guard sees unpushed work. Turn the hooks on in the clone (`.fomo-bin/fomo hooks on`, with the launcher and a denylist as `CONTRIBUTING.md` says) and never bypass them. There is no rule to push after every commit.
 
 ## Commits
 
@@ -28,7 +28,7 @@ The log goes where the skills say, never on the branch. Where they name the proj
 
 ## Verification
 
-The checks, the test level and what only the owner checks are on the [quality profile](docs/map/quality-profile.md). A change to `skills/`, `agents/`, `docs/templates/` or a manifest carries a change file, as `CONTRIBUTING.md` says. Commit `.gitignore` entries for build output (and for `__pycache__` while `tests/map` is Python) before the first test run.
+The checks, the test level and what only the owner checks are on the [quality profile](docs/map/quality-profile.md). A change to `skills/`, `agents/`, `docs/templates/` or a manifest carries a change file, as `CONTRIBUTING.md` says. Commit `.gitignore` entries for build output before the first test run.
 
 ## Review run at Shipping
 

@@ -30,18 +30,22 @@ A skill names its own files relative to its folder and a sibling skill's files b
 
 ## Commit checks
 
-Every commit is checked by two Git hooks in `.githooks/`, written in POSIX `sh`. A commit is refused when:
+Every commit and push here is checked by the Factory's git hooks ([cmd/hooks](https://github.com/efi0ng/efiongs-fomo/blob/main/cmd/hooks/README.md)), which `factory.toml` asks for. A commit or a push is refused when:
 
-* [gitleaks](https://github.com/gitleaks/gitleaks) finds a secret in the staged changes;
-* a staged file's name or content, the commit message, or the author or committer identity contains a term from a denylist;
-* the author or committer email is not a `users.noreply.github.com` address;
+* [gitleaks](https://github.com/gitleaks/gitleaks) (8.30.1 or newer, on `PATH`) finds a secret;
+* a file's name or content, a commit or tag message, or an author, committer or tagger identity contains a term from a denylist;
+* an author, committer or tagger email is not a `users.noreply.github.com` address;
 * the denylist file is missing or empty.
 
-The denylist is a plain text file kept outside this repository: one term per line, matched case-insensitively as plain text, `#` starts a comment. Turn the hooks on in each checkout before the first commit:
+The denylist is a plain text file kept outside this repository: one term per line, matched case-insensitively as plain text, `#` starts a comment. Its path is never committed.
+
+Turn the hooks on once in each clone, before the first commit; its worktrees share them. The hooks run the clone's launcher, so place that first: `fomo-agents install`, which a clone with no launcher gets by the first-download script ([joining guide](docs/joining.md), "Get the launcher"). Then:
 
 ```
-git config core.hooksPath .githooks
 git config aft.denylist /path/to/denylist.txt
+.fomo-bin/fomo hooks on
 ```
 
-(`AFT_DENYLIST` in the environment works instead of `aft.denylist`.) `gitleaks` must be on `PATH`.
+The hooks need git 2.36 or newer. (`AFT_DENYLIST` in the environment works instead of `aft.denylist`.) A clone that still has `core.hooksPath` set runs `git config --unset core.hooksPath` first.
+
+Do not bypass the hooks with `--no-verify`.

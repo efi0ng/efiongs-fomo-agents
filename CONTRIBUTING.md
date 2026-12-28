@@ -1,11 +1,13 @@
 # Contributing
 
-Turn the commit hooks on in every checkout before the first commit (see the README, "Commit checks"):
+Turn the git hooks on in every clone before the first commit. Place the launcher first (see the README, "Commit checks"), then:
 
 ```
-git config core.hooksPath .githooks
 git config aft.denylist /path/to/denylist.txt
+.fomo-bin/fomo hooks on
 ```
+
+A clone that still has `core.hooksPath` set runs `git config --unset core.hooksPath` first.
 
 Do not bypass them with `--no-verify`.
 
@@ -21,7 +23,7 @@ A pull request that changes `skills/`, `agents/`, `docs/templates/` or `package.
 
 ## Tests
 
-To run the map check as `check` does, with the `fomo` of this checkout's own pin: `sh .github/scripts/setup-fomo.sh .`, then (with the `PATH` it prints) `fomo map-check check` and `fomo map-check coupling --base origin/main`. `go test ./...` runs the package's own content tests (`tests/pkgtests`, a test-only module); `python -m pytest -q tests/map` runs the Python tests not yet ported. `fomo fomo-agents check-package` checks the agent headers, `package.json` and bundled paths. `sh tests/hooks/hooks_test.sh` and `sh tests/hooks/denylist_scan_test.sh` try the hooks and the denylist scan with made-up terms.
+To run the map check as `check` does, with the `fomo` of this checkout's own pin: `sh .github/scripts/setup-fomo.sh .`, then (with the `PATH` it prints) `fomo map-check check` and `fomo map-check coupling --base origin/main`. `go test ./...` runs the package's own content tests (`tests/pkgtests`, a test-only module). `fomo fomo-agents check-package` checks the agent headers, `package.json` and bundled paths. `sh tests/hooks/denylist_scan_test.sh` tries the workflows' denylist scan with a made-up term.
 
 ## Agents
 
