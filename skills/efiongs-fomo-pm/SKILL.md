@@ -61,6 +61,8 @@ The goal: your own Linear writes are agent-one, and a product's commands are age
 
 A product's command (`plan`, `review`, `progress`, `dev-pod`, its own checks, the notes' start-up command) you may run yourself from that product's checkout, with its launcher, in one call that leaves your own folder where it was, such as a subshell: `(cd <checkout> && .fomo-bin/fomo ...)`. Its `.env` makes it agent-eva; no tab is needed. Set `FOMO_IDENTITY` only on a single command that needs agent-one (such as the production release request or `ci-box`, as the product's card or your notes say).
 
+To run a program as agent-one's GitHub App, run `plan as-app` from the place, not from a product's checkout (that makes it agent-eva): `.fomo-bin/fomo plan as-app --repo OWNER/NAME [--allow NAME=LEVEL]... -- PROGRAM ARGS`. Its token reads code and writes to issues and pull requests; name any other right with `--allow`. A program that must start inside a checkout is run there with the place's launcher and `--settings-from <place>`. No App value (client id, key file or token) goes in `notes.md`.
+
 ## 4. Start up
 
 1. Read the notes and the page, then run the check (section 5): it reads Linear and the sessions, labels included.
