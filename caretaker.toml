@@ -1,0 +1,22 @@
+# This repository's settings for the Factory's map caretaker (efiongs-fomo's cmd/map-caretaker/README.md): which cards it may
+# change, its prompts, the card-word count and the checks it runs on the pod after the passes. The session's settings are
+# caretaker-review.toml. The box's job reads both from a clone of main, so a branch cannot change them.
+protected = ["quality-profile.md"]  # card file names, never offered and never changed
+branch_prefix = "wip/map-caretaker-"
+card_dir = "docs/map"
+# There is no principles card here: an invariant list is judged against efiongs-fomo's, which the session's setup downloads
+# from its main to this path, outside the clone, where the work user can read it and not write it.
+principles_file = "/opt/efiongs-fomo/principles.md"
+# The first pass's prompt is read on the box, from a clone that holds no .fomo/: the absolute path is in the Factory's release on the central Droplet.
+map_prompt = "/srv/factory/app/.fomo/skills/efiongs-fomo-map/references/audit-prompt.md"
+# The second pass runs on the pod, which places .fomo/ in its clone.
+invariant_prompt = ".fomo/skills/efiongs-fomo-map/references/invariant-audit-prompt.md"
+word_limit_command = "map-check words"
+
+[[checks]]
+name = "system map"
+command = "map-check check"
+
+[[checks]]
+name = "map coupling"
+command = "map-check coupling --base origin/main"
