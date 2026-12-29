@@ -85,7 +85,8 @@ The Purpose is the measure for every decision below.
    change to the proposal or a note for the steps.
 5. **Trial.** Run trials only where discussion cannot settle it, within a spend cap the owner
    names. Attach the results to the issue. A program that must act as an identity's GitHub App is
-   run with `plan as-app`, and never takes a client id, key file or token as a flag.
+   run with `.fomo-bin/fomo plan as-app`, and never takes a client id, key file or token as a flag
+   (the Factory's own commands and `git push` sign in by themselves).
 6. **Setup jobs.** List what only the owner can set up (keys, accounts, buckets, installs). They
    are done before the plan is ready, or the step that needs them carries `needs owner`. Before
    listing a job (remove a key from an `.env`, delete a bucket, install something), check its

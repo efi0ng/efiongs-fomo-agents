@@ -124,8 +124,9 @@ Repeat for each remaining step:
    - the interpreter and tooling in use, the relevant prior verification, the focused checks this
      change needs and the branch's final gate (no fresh environment or repeated installation for
      an ordinary step or repair), and the relevant `AGENTS.md` conventions excerpt;
-   - this rule: a program that must act as an identity's GitHub App is run with `plan as-app`, and
-     never takes a client id, key file or token as a flag;
+   - this rule: a program that must act as an identity's GitHub App is run with
+     `.fomo-bin/fomo plan as-app`, and never takes a client id, key file or token as a flag (the
+     Factory's own commands and `git push` sign in by themselves);
    - for a structural check (file size, complexity), never a stopgap: name the seam to split
      along or leave the design to the executor's own rule ("its own module" or "never raise a
      limit" alone steers it to the stopgap);
