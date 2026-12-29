@@ -51,3 +51,18 @@ efiongs-fomo-step-remediator-high = "openai/gpt-6.3-astra"
 efiongs-fomo-report-writer = "openai/gpt-6-luna"
 explore = "openai/gpt-6-luna"
 general = "openai/gpt-6-luna"
+
+# The map caretaker's schedule reads this: there is no landing queue here, so `[daemon]` holds no more. The daemon that runs
+# it names this repository in a `[[caretaker]]` table of its own file. With `land`, it approves the caretaker's pull request
+# and GitHub merges it. The audit runs once a week
+# (`days = 7` in its `[[caretaker]]` entry of the Factory's box file), so the "no good run" issue waits 15 days.
+[daemon]
+owner = "efi0ng"
+
+[[daemon.caretaker]]
+name = "map"
+settings = "caretaker.toml"
+land = true
+author = "efi0ng-agent-eva[bot]"
+priority = "medium"
+days_without_ok = 15
