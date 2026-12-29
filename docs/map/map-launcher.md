@@ -7,6 +7,9 @@ paths:
   - .github/scripts/pin-stop.sh
   - .github/workflows/pin.yml
   - .github/workflows/automerge.yml
+  - caretaker.toml
+  - caretaker-review.toml
+  - review.toml
 ---
 # The map launcher and its pin
 
@@ -17,6 +20,7 @@ How a project runs the Factory's own tools, such as `map-check`, at a version it
 * `scripts/tools-manifest.json`: the pin, a release's `manifest.json` copied verbatim: the suite tag and, per tool and platform, the file name and sha256. `fomo` reads it from the `.fomo/` beside its own folder.
 * `fomo pin --manifest <file> latest|<tag>`: rewrites the pin and prints the version changes, a major one marked. `fomo --version` prints the launcher's version and the pinned suite.
 * First download: a clone with no launcher runs the script each suite release publishes (`first-download.sh`, `first-download.ps1` of `efiongs-fomo`), saved to a file first, as [the joining guide](https://github.com/efi0ng/efiongs-fomo-agents/blob/main/docs/joining.md) shows. `.github/scripts/fetch-fomo.sh` fetches the `fomo` of a given suite for the workflows; `tests/pkgtests/fetchfomo_test.go` runs it against a local stub.
+* The map caretaker's settings for this repository (the tool is `efiongs-fomo`'s [map-caretaker](https://github.com/efi0ng/efiongs-fomo/blob/main/docs/map/map-caretaker.md)): its schedule in `factory.toml` `[[daemon.caretaker]]`, what it may change in `caretaker.toml`, its pod session in `caretaker-review.toml`.
 
 * `.github/scripts/setup-fomo.sh CHECKOUT`: how each workflow gets `fomo`. It fetches the `fomo` of the suite CHECKOUT's pin names (`fetch-fomo.sh`, checked against that release's manifest), puts it at `$RUNNER_TEMP/x/.fomo-bin/fomo`, links `$RUNNER_TEMP/x/.fomo` to CHECKOUT (the pin is read only from the `.fomo/` beside the program's folder) and adds the folder to the PATH. `check.yml` uses the pull request's checkout (its own pin tests it); `pin.yml`, `automerge.yml` and `release.yml` use `main`'s.
 * The pin PR: a suite release dispatches `suite-released` with its tag (or a person runs `pin.yml` with a tag, which is also how a revert is made). `.github/workflows/pin.yml` runs `main`'s pinned `fomo` (not the suite being pinned) as `fomo pin --manifest ... --change-dir changes --message ... <tag>` as the release App, which writes the pin, `changes/pin-suite-<tag>.md` and the commit message, then pushes `pin/suite-<tag>`, opens the PR and closes older open pin PRs with a comment naming it. A pin already at that suite stops quietly.
@@ -46,6 +50,8 @@ The `efiongs-fomo` releases on GitHub; a per-user cache (`AFT_CACHE` replaces it
 * The merge workflow stops quietly on a PR it does not own (a hand-made pin, a fork); only a pin PR it owns gets a comment and a stop issue.
 * A pin merge pushes a change file to `main`, so [release](release.md) releases the package once; the release commit's own push finds no change files.
 * The launcher exits 2 with a message on any refusal; the tool's own exit code otherwise. `fetch-fomo.sh` exits 4 for a suite with no `fomo` for the platform, 2 for a refusal; either fails the workflow.
+* `caretaker-review.toml`'s `install` and `check` are adapted copies of `review.toml`'s, and no test compares them: change both files together.
+* The caretaker pod's setup downloads `docs/map/principles.md` from `efiongs-fomo`'s `main`: without that file there, every audit here stops.
 
 ## Avoid
 * Editing `tools-manifest.json` by hand: `pin` replaces it whole.
