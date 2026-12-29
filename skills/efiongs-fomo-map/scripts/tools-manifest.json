@@ -1,21 +1,21 @@
 {
-  "suite": "v0.20261229.1",
+  "suite": "v0.20261229.2",
   "tools": {
     "ci-box": {
-      "version": "1.9.0",
-      "source_sha256": "774c0ef4082aeda567a8a99e9a34f313204fdb86c0d0b5a22480803e72af7958",
+      "version": "1.10.0",
+      "source_sha256": "6dc0eecc5646be9b49ae50308801f511e70130e78fc4c5ed29d5fea33903d271",
       "files": {
         "darwin-arm64": {
           "name": "ci-box-darwin-arm64",
-          "sha256": "4e27333e1cfc0ea06a89494dfa552f20a5fa1e80865bcd797402422e4331668f"
+          "sha256": "2ccc802687e354f3ced0ef1026b9e8d5b009aef3ecee62470f17d5404ce9f0e0"
         },
         "linux-amd64": {
           "name": "ci-box-linux-amd64",
-          "sha256": "2e13f289e3913416d6de8cdc5fec999955c75eedfc229becb4d3edbd851f533d"
+          "sha256": "9bc843016149e0459f9d841eba84d56c350061731ba6914301fe3cb69143765e"
         },
         "windows-amd64": {
           "name": "ci-box-windows-amd64.exe",
-          "sha256": "9794bd32507b1ea24552736e55922fb133150eed6d2e4bb2cf5ae3169a64eeb7"
+          "sha256": "d22a7773ff78d136431bf334f7557b988c81be0ca626eff0b61dde468c58d755"
         }
       }
     },
@@ -25,15 +25,15 @@
       "files": {
         "darwin-arm64": {
           "name": "cistore-darwin-arm64",
-          "sha256": "3fa3aed58b4e309e1d9f68c85e123128bc59d10b0c7f5d88c9b153e556431688"
+          "sha256": "77c9c0fa6825255edaa8a351fac9a5429bda9e48d1db9716f2e4f3b009e3234a"
         },
         "linux-amd64": {
           "name": "cistore-linux-amd64",
-          "sha256": "c7af97c18a26242d4311c91b88da4d427a7548925fef4666d1983a7f607b590c"
+          "sha256": "b3d5d018023c283286adafab382f1657a603435ad7adf9bd46e68de65fd7f143"
         },
         "windows-amd64": {
           "name": "cistore-windows-amd64.exe",
-          "sha256": "9011deadaeec486a824a31e273eb26e37e0463f428479a76e1af5b08ac859fb7"
+          "sha256": "8b46f9ccd706ad275f61ad1d7c0bca80dba7882ff0aa8bb41d8b1049026ca372"
         }
       }
     },
@@ -43,15 +43,15 @@
       "files": {
         "darwin-arm64": {
           "name": "dev-pod-darwin-arm64",
-          "sha256": "55c6efe8b4d77a2d272b4a4aecfe7a2c338fc93370514de7ec8d071812e0cb0c"
+          "sha256": "b73db5fabd77319c6076de8996683c731748c390c1066e72afc1c6c2462da5bf"
         },
         "linux-amd64": {
           "name": "dev-pod-linux-amd64",
-          "sha256": "e006b212d661ef5c7bde6bcb64c945055b0c53fda8e50ded3bd334f28443e38d"
+          "sha256": "a6801cfa7c1f600ca6b0798b9f23cf975abdd1c61d588c0c7b116d5cc3e14897"
         },
         "windows-amd64": {
           "name": "dev-pod-windows-amd64.exe",
-          "sha256": "0ad5cde83c586babd80840abd7cf08e4917bbf78baf3e8333a1e48a88c1d6f04"
+          "sha256": "663d09d6ef65d125336ab7e1de086fa1d5ba7cc1624d5f20896b6ea908e1fcf0"
         }
       }
     },
@@ -61,15 +61,15 @@
       "files": {
         "darwin-arm64": {
           "name": "fomo-darwin-arm64",
-          "sha256": "e239c4498bf236370c5ea2cba7774a0cc84c6f33884c7e7fa6875628da59d047"
+          "sha256": "e4570034d0d54ac24b34ca820a363f395d4af3479877236d7f8fb2271863a59e"
         },
         "linux-amd64": {
           "name": "fomo-linux-amd64",
-          "sha256": "1302401da49c403f3eed4ef805a5a9866657690227b3a2b55356b807308acc47"
+          "sha256": "9eb810240025a83a0d163a6c443e818cbaa3995835a9fc83d939f94080678b2b"
         },
         "windows-amd64": {
           "name": "fomo-windows-amd64.exe",
-          "sha256": "63afc84680e3ef7a2a3847c98d683c04c5e31cf5e1ca2d1ea24c585fd896e191"
+          "sha256": "dfac98fc2389790ccb371caed83f78d42a6a40cdcbed07d6e51554e0f98aea2c"
         }
       }
     },
@@ -79,15 +79,15 @@
       "files": {
         "darwin-arm64": {
           "name": "fomo-agents-darwin-arm64",
-          "sha256": "18a3a649ced4fc1e59e9158b8bdff14c297deb1e8f017dd4f47850dc34351ff7"
+          "sha256": "01cb448a881034e83cbe1aa0150a63171e50df91f2724adc660875dfb114a20a"
         },
         "linux-amd64": {
           "name": "fomo-agents-linux-amd64",
-          "sha256": "ce850f805d86dfda8693bdfd60058b39cf2d5a4e3f9d30cb421ae5bd18574ee5"
+          "sha256": "c5fc7cd0d8d025f2b22535727120b9418e4bcac391b84dc032d00332ecbcf5ca"
         },
         "windows-amd64": {
           "name": "fomo-agents-windows-amd64.exe",
-          "sha256": "6721412393837b53b3a2a5268f512f46a777c38caf7a277ed0cfba17084b486a"
+          "sha256": "e2d1c027b02be484d8f4c2dbe61dc338671a96c8011ff832f08417fee4d70dc9"
         }
       }
     },
@@ -97,15 +97,15 @@
       "files": {
         "darwin-arm64": {
           "name": "go-starts-darwin-arm64",
-          "sha256": "e6144e07a3dc8bc2dfa379b801ca87dd033e8d5a2455da6f7aca7ad11a1f62df"
+          "sha256": "f4b86aaf0475349252ea6ca7fd49a5cf8243e073c0bdb9ed82fb982d80f9af98"
         },
         "linux-amd64": {
           "name": "go-starts-linux-amd64",
-          "sha256": "c04c06b45ee7d714a863a48ff2da3639ffb0a5976d9bcf05e4a579a1eb5c28d4"
+          "sha256": "3eb4b82e071bbdd36aea898df8512486d6ed6f279abf6304855c93b4d539b5ae"
         },
         "windows-amd64": {
           "name": "go-starts-windows-amd64.exe",
-          "sha256": "ded7079ae79bdbc59857ed95f32161b4874fde06b0f5952518a02a489e6af8eb"
+          "sha256": "d9cf8506cf8c0ad776fc72af7e5ca90143c1e2d4a5d1672c60f7a85287a01316"
         }
       }
     },
@@ -115,15 +115,15 @@
       "files": {
         "darwin-arm64": {
           "name": "hooks-darwin-arm64",
-          "sha256": "10bd96a8fc6f6f930d50e7abab6b351537fbc1534cf47b748803c9ebf13fbeb7"
+          "sha256": "e2b6b4b2487017290caa331182eb6daba78f7905e1270134e6d9421ccd9e62ee"
         },
         "linux-amd64": {
           "name": "hooks-linux-amd64",
-          "sha256": "b21d17568abc7eb039000d99009ef555d13b1e6e6ae39aefdcde7f4b60f57b9d"
+          "sha256": "99c6362376146b758e59c3aba1283eed77653413b14b8820cb5f90443cbbfbe1"
         },
         "windows-amd64": {
           "name": "hooks-windows-amd64.exe",
-          "sha256": "13349f4262d7415512279e2f0a21165bf746a6d4b14ab6389f655af0fdea2723"
+          "sha256": "cf2b93f1d5b52e35e0bb28ebc4dea483bf9cbb23ad51c7e34bc1740949aa829f"
         }
       }
     },
@@ -133,33 +133,33 @@
       "files": {
         "darwin-arm64": {
           "name": "job-runner-darwin-arm64",
-          "sha256": "9159ebf84ac06128924291d80fad2254ff95770388052e7efcd01fee65ef1321"
+          "sha256": "f9cbbaa6c076b14f1b2bc46b8324a55a1db72dfda3302fb1d931d47c7010548c"
         },
         "linux-amd64": {
           "name": "job-runner-linux-amd64",
-          "sha256": "d8192671de367cd8dcf38b826dd0f5569408311db51d7d5e0f2dd6751a6737ea"
+          "sha256": "5ba646df139159c12dbb5e51935d26e5e3006b8de7559971f843c173f27f8487"
         },
         "windows-amd64": {
           "name": "job-runner-windows-amd64.exe",
-          "sha256": "c7a963bf85ce82e778178a9f8aa96b4fa437bffcfdc5c0b68ab708e6893f1c69"
+          "sha256": "5d01cef6fa009bbafe371604b90bf9b4bbbb65286158bfb2d51b37e931e78352"
         }
       }
     },
     "landing": {
-      "version": "1.7.0",
-      "source_sha256": "5b882804e72ddba2e5d8f5436d2995283bc22a8ba74bfac1cd681700033fbbd7",
+      "version": "1.8.0",
+      "source_sha256": "4ffa3840b0d485eb17884c41298c96a51bec71bd49b82216f5a509f85c4f907b",
       "files": {
         "darwin-arm64": {
           "name": "landing-darwin-arm64",
-          "sha256": "1e30d8af1023235b529d961692b7e591caa14aa5cce62fae5cd1f0ee7fa586b8"
+          "sha256": "1b4117bfd0cd56e14309c8b4efba9ce3f0ffb499bd79c6963a31ac43d9cf1843"
         },
         "linux-amd64": {
           "name": "landing-linux-amd64",
-          "sha256": "31d0bd5220a706fb3937c61af00390abfe5fea235f01e974b4f56294d20d2f0f"
+          "sha256": "38fa0441a6883bedef37b78fa456d13d04e39630dd3e3abb834e19e6c3a60dfb"
         },
         "windows-amd64": {
           "name": "landing-windows-amd64.exe",
-          "sha256": "98801d3bf5050d7b56d44c019988591c9de57d65bc23741490e357be76b49baa"
+          "sha256": "ce692e43b3d6a6dbc308dd5f8b56ea534e25c3f16a26e4dc15031317bcd182d5"
         }
       }
     },
@@ -169,33 +169,33 @@
       "files": {
         "darwin-arm64": {
           "name": "linear-darwin-arm64",
-          "sha256": "26b90d36ffca13ebfdc7d2a06d07196583daddf3e11277fffb58ce74dd7a0608"
+          "sha256": "e4785639fc8df6bb06febddc706e817e0868388543db8033946bb1f95aa59f69"
         },
         "linux-amd64": {
           "name": "linear-linux-amd64",
-          "sha256": "5374639312693488570031fa47a8aae5e2b11993814ca858d3f4aa4efe578fcc"
+          "sha256": "3220f6720eb1942363322e3fde48e331e6043a3580864c83996c3da1d77b99da"
         },
         "windows-amd64": {
           "name": "linear-windows-amd64.exe",
-          "sha256": "3c92966cbd3ad1662bb7c1ccc7d5ccc76d53c0102bf0fe39203f153fb64c90a8"
+          "sha256": "94166d5ce7554e7ca778550293a4ce75521e41a3fed1a758c01d9c3863503c86"
         }
       }
     },
     "map-caretaker": {
-      "version": "0.5.0",
-      "source_sha256": "ad1df4683ae5cce1c287d04faa3b3ffecbd9c6da279e3a0eecd487c6a9aa9aab",
+      "version": "0.5.1",
+      "source_sha256": "6c5dd016a92743dee593844cc2e4f8732130921acbd593765bc15cd8dc31496b",
       "files": {
         "darwin-arm64": {
           "name": "map-caretaker-darwin-arm64",
-          "sha256": "329526cdf3e406007a5c85697bbf84f1820297ed140a90e4cbcf39dcf80f6ad5"
+          "sha256": "5f1b4a75dafeb98974b05ea8dbcca09787468fcc179c3615cd31b3c59e890f9f"
         },
         "linux-amd64": {
           "name": "map-caretaker-linux-amd64",
-          "sha256": "4168b0d503abd0be5e374fbac63e6ad977b05b76e2438b9ecd9af98d405b4784"
+          "sha256": "38df69c881216ea4568f84ece5a90e1c2eed6fed8b71346a7541e1feca846b58"
         },
         "windows-amd64": {
           "name": "map-caretaker-windows-amd64.exe",
-          "sha256": "befb697e419acc0ef097412730a3d2c552105241804a296b01f05f674d2d21fc"
+          "sha256": "58058484cecf560a3015041da1a673a0c27f1c0feb2d0ce4093df46f369527b6"
         }
       }
     },
@@ -205,15 +205,15 @@
       "files": {
         "darwin-arm64": {
           "name": "map-check-darwin-arm64",
-          "sha256": "fdad4e73d6b6ae987e8bf35791d9280cfa40023c394c2a34aef93d531e1830c0"
+          "sha256": "24c437c6d6af503f6380f3f026d663277f9c9439d78b481ef12b00a957ec5c72"
         },
         "linux-amd64": {
           "name": "map-check-linux-amd64",
-          "sha256": "3b3b23c18a79114bdf1dfaab22ee6baf2bfd320c9dd3eb72cefaa8bee838a7df"
+          "sha256": "6b04b6dcb93411f1256db279d8f87e65d7cc984a44e8a08f7e676d61a7e7dd58"
         },
         "windows-amd64": {
           "name": "map-check-windows-amd64.exe",
-          "sha256": "e2fccda9fdb305ee0cff7629cc21032eb0b8bf6164fcef5305af51b8828ac439"
+          "sha256": "751f9837f4eee462c9b3e5ba41b91f433dfea920a5f85fdeed63674af3f4bb01"
         }
       }
     },
@@ -223,33 +223,33 @@
       "files": {
         "darwin-arm64": {
           "name": "model-use-darwin-arm64",
-          "sha256": "f7bc0f4e101fee247ceb965e62f27e81528dca9fc29c12429e086a028f2e8005"
+          "sha256": "3b61104d6c87975df2e5fd891d6a122e82382eda447b59ed7dd78728d7f63523"
         },
         "linux-amd64": {
           "name": "model-use-linux-amd64",
-          "sha256": "b7303ffa0864f85a841eeb9448015092edd8fbf5c386ae86904dc10caf014a44"
+          "sha256": "19f3e8a541de5cd8466d95ef5972e9dc1030028552357a0dd00a19af19bc53aa"
         },
         "windows-amd64": {
           "name": "model-use-windows-amd64.exe",
-          "sha256": "1c06b72e492e6ac2abb5e536e8b2a54c1ff380fa421f109db5fee245613c99e6"
+          "sha256": "5b3236220a609c1fa053e13a3f4b3fc86619bbcaa67005c4a1743f5dfddd00a1"
         }
       }
     },
     "monitor": {
-      "version": "0.12.1",
-      "source_sha256": "0bbea401f34d7df359a8abc57d8896221b204172d7b27c3c580b7f4c8a2c1b5a",
+      "version": "0.12.2",
+      "source_sha256": "6f1e4613bbcede8909881a04297990503ff2e0f566c164671d9100bcd58dbb36",
       "files": {
         "darwin-arm64": {
           "name": "monitor-darwin-arm64",
-          "sha256": "2236c3d2cbd9885defde31fc790249c51ef1db5bc93c83fef61c5ade80601b0f"
+          "sha256": "a08cced7258070c6b74724ba83dede292ce7a5850db7fec48725718616cea20d"
         },
         "linux-amd64": {
           "name": "monitor-linux-amd64",
-          "sha256": "ecacc1f9152bee3243fa22376c299fa32f57ae3a547e41d7432b0315e7bc3cc0"
+          "sha256": "44dcc3ea33bf612093bb7356b731ea12141fcba5b6ccab89c37c7a46aec8709c"
         },
         "windows-amd64": {
           "name": "monitor-windows-amd64.exe",
-          "sha256": "8d6b41b9069b3b5952f62ed35ef664567ca4d3e427ff2063c1c103fee3b56bb1"
+          "sha256": "1127d905100d1ce2b679b35783420d237bc213fd7461d3f0abefea0510e9e22f"
         }
       }
     },
@@ -259,15 +259,15 @@
       "files": {
         "darwin-arm64": {
           "name": "needs-you-darwin-arm64",
-          "sha256": "06cca7952071abe518d85213f94def50d35dd6642ea976db35556e32de66855b"
+          "sha256": "a205a94c3366765afe10dc2642efee0984a621e3c03a127a2ca235695f678708"
         },
         "linux-amd64": {
           "name": "needs-you-linux-amd64",
-          "sha256": "5e00b8dbe11d1960975107bc65543c80a5986a6473efc6ad1c7f5127d0da9cd9"
+          "sha256": "8b49a119105a1907b1239b32a5219e9408232596c10bbb95b836bbf435171a5d"
         },
         "windows-amd64": {
           "name": "needs-you-windows-amd64.exe",
-          "sha256": "6229b8f3269fbce9fac7726fc5dbbcb2f151bdac11f095837751c289d1182101"
+          "sha256": "33ace85dd1865e54ddda60ef4bddea2651ec2b687fb99dd2a6ead5cc5e72a176"
         }
       }
     },
@@ -277,15 +277,15 @@
       "files": {
         "darwin-arm64": {
           "name": "pages-darwin-arm64",
-          "sha256": "6e1036169adb8cb27eed68288e61091c69cec585c1c14d9713e97df9849b31fa"
+          "sha256": "ee2fc35b6a529be2d4c579a545c7514bcea66ed351437e23310e1cb095cd34e8"
         },
         "linux-amd64": {
           "name": "pages-linux-amd64",
-          "sha256": "be3d9335c10bc75fe487be5f10b48c33c2fcfb642cf4b5c633d0c2cf64abf88c"
+          "sha256": "d6a6a5b55d4912f6ff8739f2f3daf593905fdc74d458d428f4c78ebbb756b05b"
         },
         "windows-amd64": {
           "name": "pages-windows-amd64.exe",
-          "sha256": "32cc0eefc4b03f19939580c529918e0a35376a46b2a999fa72c8e26dae16624c"
+          "sha256": "e34921c48a93f251576e6c1cc14f3b7c3c71d5560581a217c3a5f9af29a7b3f4"
         }
       }
     },
@@ -295,15 +295,15 @@
       "files": {
         "darwin-arm64": {
           "name": "plan-darwin-arm64",
-          "sha256": "2d647fd953877b39bba75d6d36b2000ea8536a65b5b9aaf615bdb66226cc8fc8"
+          "sha256": "628e396b1b425311b0266498ef4eefa02a5bf3829fb949b329797012c7956d6a"
         },
         "linux-amd64": {
           "name": "plan-linux-amd64",
-          "sha256": "f0b520bac72daba05d911c323faccba40df5ac5a267f05339e37d4da33f6be8e"
+          "sha256": "ff4b7fa0d340d2d57d1d0dbb1d03b1ed528c670d5ae706617ddd374d5c40d307"
         },
         "windows-amd64": {
           "name": "plan-windows-amd64.exe",
-          "sha256": "4736d12ff58e879437940aa8519305d2ffdcc5b616d294bc0cb8883a9a82b0b8"
+          "sha256": "bd3d4d9559658561e9d00446e11c7cf4d25499efda5618b111237c35aace1087"
         }
       }
     },
@@ -313,15 +313,15 @@
       "files": {
         "darwin-arm64": {
           "name": "pm-check-darwin-arm64",
-          "sha256": "f89bcfac1342ba3aaa3f767fe3a966245a8d272b6310095972b84d5d706836c1"
+          "sha256": "4a637dbcde14ecd896f2270f2fb78ad1333939cd987aeb04291bc948554a2bea"
         },
         "linux-amd64": {
           "name": "pm-check-linux-amd64",
-          "sha256": "65450e9dd0cbac3cc77bc0460c67a16e850882d874cea65a08f9b4a5599567aa"
+          "sha256": "8d2aab425ff73ead4de0befecd3fe361e053840a3007b148044b07704fae4d0a"
         },
         "windows-amd64": {
           "name": "pm-check-windows-amd64.exe",
-          "sha256": "c347753bc3d33317acc353169858978e89f38a88f3e6cae9437037ee29edc594"
+          "sha256": "5dfaa91bf5e9bb42726cdc55ab5a3ab9ab6eb7f8343f3cd71a82271faad68d2c"
         }
       }
     },
@@ -331,15 +331,15 @@
       "files": {
         "darwin-arm64": {
           "name": "pod-check-darwin-arm64",
-          "sha256": "813f24923e4110aa04d1674bff61ace89a1ffd134aa339b09b3d9e997f406686"
+          "sha256": "f01d746f1fdd3e390800a46b851ed24c15d2f7afad4a678655bc1f4cb53c3a44"
         },
         "linux-amd64": {
           "name": "pod-check-linux-amd64",
-          "sha256": "61df272327d33dc7a33b64f88a30b98dbda02326d10fc8d98bfa6cc72e0b749c"
+          "sha256": "8c4e3131b1248ba679007d287d5f2969e6e92c1d4e488d81abf96f7adc86875f"
         },
         "windows-amd64": {
           "name": "pod-check-windows-amd64.exe",
-          "sha256": "f711aae1a4a8d2b1ad5d4846ae46e66450a20cb86eaf89ca72a924b7206ba6e2"
+          "sha256": "8bb99832afd76a0a7760279c02108a777dc13485047fc1242a3daab59d8c8af0"
         }
       }
     },
@@ -349,15 +349,15 @@
       "files": {
         "darwin-arm64": {
           "name": "pod-login-darwin-arm64",
-          "sha256": "b2de9183d4c40dd9a00c99737312ca23f194179e808a9975e7c360789965fffc"
+          "sha256": "752a938d8bb8bf5a7a5ef88a0dedaa010ee419aea8dd004387d3578aac3e616c"
         },
         "linux-amd64": {
           "name": "pod-login-linux-amd64",
-          "sha256": "5bf9e3c73b3ca7c18152ac6ae780c2a7cb9a2a817dab8a1b743edad56f99efdb"
+          "sha256": "ff9f01e597569ba1ff4c75919313b6e7b3095d9d3cc36e521cde21324effe942"
         },
         "windows-amd64": {
           "name": "pod-login-windows-amd64.exe",
-          "sha256": "5d25b3e10eb134beddbfa6d6c417022080e937ca2b4496bd1628b883dead8526"
+          "sha256": "da05b9c747550424a57997b1ba54e5ab4dfd2ffd9810f5a59da6173ad1a6778b"
         }
       }
     },
@@ -367,15 +367,15 @@
       "files": {
         "darwin-arm64": {
           "name": "pod-pool-darwin-arm64",
-          "sha256": "1d4774fe315ae2f4777a2e60516b94f7d144322b056d62e106b5001f1a46b8bc"
+          "sha256": "b7b40294ba02c8c7597b68c51ebf751035527b07b220ad882f6e7a854bfcd4a2"
         },
         "linux-amd64": {
           "name": "pod-pool-linux-amd64",
-          "sha256": "ed8765de1190a94438556ffe0e62ca531ad248cca9e90790d2d099c8f0a21350"
+          "sha256": "800c0f4aea098d1e72654bf55f8aede502901d1ff0ef5f211cb1d4a3c252697c"
         },
         "windows-amd64": {
           "name": "pod-pool-windows-amd64.exe",
-          "sha256": "906f8ab1ed4aaf15b5b32ecd4c7dd5ac4ef55500deb19ebd157c945416dd2f7c"
+          "sha256": "10bf3f91f26de1b3b5b32fa7d86fc50444d1376ce70a683adcbe83c5dcccd406"
         }
       }
     },
@@ -385,15 +385,15 @@
       "files": {
         "darwin-arm64": {
           "name": "progress-darwin-arm64",
-          "sha256": "818a9bf6bc9e33565b31f27c92295a819778eb3b755e600cdeb77c4545a83dbd"
+          "sha256": "9c00e0c9e8e303901848a28f4daea2a96bb06d6b16f4dda1181d52f3b6d743e8"
         },
         "linux-amd64": {
           "name": "progress-linux-amd64",
-          "sha256": "6047a2a4295937a216a5d3d89c594898ab5e093ccb2f1ec34d99c48f4c7412fc"
+          "sha256": "46d34c13913e6be08483be47b0a3f9c83df00679d787cc792d894ae6d32f83ba"
         },
         "windows-amd64": {
           "name": "progress-windows-amd64.exe",
-          "sha256": "914de3b5a10e9367b3c9f72f1c4a0913b83fc3d1987564df5102f354f453875d"
+          "sha256": "ac32f5c513639a08d807dc001893777d05d601ab6bc3ac2e9743ca95f978bc11"
         }
       }
     },
@@ -403,15 +403,15 @@
       "files": {
         "darwin-arm64": {
           "name": "quality-darwin-arm64",
-          "sha256": "c045096f84574a204892b6bf9498e80ff5bf397beb90a17bb237e766702a7647"
+          "sha256": "13430805cf367bec50b39548f9596cec092d4e21cb0f2ed724a053752cfc991d"
         },
         "linux-amd64": {
           "name": "quality-linux-amd64",
-          "sha256": "c961ff86d1074b8bf074db9ba4e770353ddb4746d1ff2cafccecb1670432bf9f"
+          "sha256": "1b89b157a038e207aea4ef44a7c53cccbf7e3d80fcf3b4a233d63a31cb89ea01"
         },
         "windows-amd64": {
           "name": "quality-windows-amd64.exe",
-          "sha256": "a9db1d7840266d1d83bbd750a7f2d0c55432e9cc4dab0b0faa5431eb83defc1a"
+          "sha256": "0217ec446b4f81710f28cd57e4132dc3d6c583762b8932c6cf5e45fd7332cbe1"
         }
       }
     },
@@ -421,33 +421,33 @@
       "files": {
         "darwin-arm64": {
           "name": "release-darwin-arm64",
-          "sha256": "8598569adb25d3003150ae214599b2a9fade4d198501208905991462b3942d52"
+          "sha256": "13b99a17cdc97d1b1d886c8dae704d9ade3c620f1f73c3a629f1723f1655a9b9"
         },
         "linux-amd64": {
           "name": "release-linux-amd64",
-          "sha256": "dde9964b6dd6e06ad708d20849b96f8e6e3de4ef217a55a4ce97fd23209885ad"
+          "sha256": "74d072a74e61c371ce180a88e56eb6e1c66e711f478215bbb320865701b9511f"
         },
         "windows-amd64": {
           "name": "release-windows-amd64.exe",
-          "sha256": "3afcfbcdf15843d14a0c5f28d088648759d37a488e52e5af51eec6f2d34f5e1e"
+          "sha256": "1132efd1cc6483cfebc60ac799368eaa29e90e4ce7d057c28289b49a4d95a9de"
         }
       }
     },
     "review": {
-      "version": "1.5.0",
-      "source_sha256": "c85f89e27cc3513963cb223cdca1301c27e74e688a9ee44989573dfd880dcf88",
+      "version": "1.5.1",
+      "source_sha256": "0417a18a9af783e81f397fa897bb03c8ed70cf27e55c795895130e464712bbdc",
       "files": {
         "darwin-arm64": {
           "name": "review-darwin-arm64",
-          "sha256": "ffaf4e52781f75ff64a4c181d06fe70cb495b982d0218de1220cbaec62f4a080"
+          "sha256": "9865036f8087f360b48bdfb67855a5632b8da98e63e04c566bf8d3064eda7d40"
         },
         "linux-amd64": {
           "name": "review-linux-amd64",
-          "sha256": "6f76efcbd0358902e8ab9cd195ad34fe27d73765be49a9fd9844f5048b16e86e"
+          "sha256": "b84a4852db4ec29aa8943b86be6eb6a11e907ede5f9e92f318edd03484004465"
         },
         "windows-amd64": {
           "name": "review-windows-amd64.exe",
-          "sha256": "6e995361cbe32bbc7a9b3b87675e008f0609ef9da093fc579b70fe8ea37652df"
+          "sha256": "c6504793e9c2a89057d428b3a80f75b73644744631d40609427809a3dc53ad16"
         }
       }
     }
