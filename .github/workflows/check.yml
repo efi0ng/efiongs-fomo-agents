@@ -1,7 +1,9 @@
 name: Check
 
 on:
+  # The default types and ready_for_review: a draft skips map coupling, so marking it ready runs the check again.
   pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
   push:
     branches: [main]
 
@@ -10,6 +12,9 @@ permissions:
 
 jobs:
   check:
+    # Named otherwise on a draft: its run skipped map coupling, so its green must not count as the required `check` once the pull
+    # request is ready and its new run has not finished.
+    name: ${{ github.event.pull_request.draft && 'check (draft)' || 'check' }}
     runs-on: ubuntu-latest
     env:
       GITLEAKS_VERSION: 8.30.1
@@ -46,8 +51,9 @@ jobs:
         run: fomo map-check check
 
       # A change under a card's paths comes with its card or a Card-checked: line; needs the full history.
+      # A draft skips it: its cards may still be on the way.
       - name: Map coupling
-        if: github.event_name == 'pull_request'
+        if: github.event_name == 'pull_request' && !github.event.pull_request.draft
         run: fomo map-check coupling --base "origin/${{ github.base_ref }}"
 
       - name: Scan test
