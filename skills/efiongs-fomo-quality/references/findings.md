@@ -39,7 +39,7 @@ A finding passes when its ratings pass the line for its kind and its proof holds
 
 * **Incidental:** impact High, and likelihood Medium or High.
 * **The plan's own work**, for reviewers and challengers too: neither impact nor likelihood Low.
-* A defect that stops a requirement being met passes whatever its ratings.
+* A defect that stops a requirement being met is rated like any other: one that does so only in unusual conditions does not pass.
 
 A failing check is always fixed, whatever its ratings.
 
@@ -71,7 +71,7 @@ With no proof, or proof that fails, do not act on the finding or report it, and 
 
 ## The line
 
-Every finding gets one line, incidental or in the plan's own work, whether it passes or not:
+Every finding gets one line, incidental or in the plan's own work, whether it passes or not. So does a fault that a log, comment or document claims and that you checked and found unproven (`proof: failed: <why>`, `done: left`):
 
 `Finding: <what> | impact <level>: <why> | likelihood <level>: <why> | proof: <reference, none, or failed: why> | done: <fixed in commit, reported, asked, or left>`
 
