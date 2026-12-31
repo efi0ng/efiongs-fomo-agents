@@ -36,7 +36,7 @@ Shipping record for [ABC-764](https://linear.app/sample-team/issue/ABC-764) Impo
 * Review: pod review at `e8c37da`: 1 confirmed bug, 2 unconfirmed findings, 2 push-back points. Fixed in `4c278623` and `a9701808`. The fixes were not reviewed again.
 * Map: `docs/map/import-queue.md` and `docs/map/importer.md` (steward commits `da6f2ab9`, `7969f91f`).
 * Not run: none.
-* Follow-ups: none.
+* Findings not fixed: none.
 
 # Landed (a comment on the plan)
 

@@ -3,7 +3,7 @@
 Read this in full on reaching Shipping, and again after a compaction at or past it: it is a
 procedure, not a reference to search.
 
-After the last step, fix any open defect in the plan's own work (loop step 3) as one bounded
+After the last step, fix any open defect in the plan's own work that passes (loop step 3) as one bounded
 executor task, then ship in this order. What could not run is written "not run (<reason>)" in
 the description, never left out.
 
@@ -21,8 +21,8 @@ catching test or reported unconfirmed; push-back points), once per plan, never b
 of it on this machine. With none, or when it could not run (step 2), the local review runs
 instead, so push-back is never missing: the whole-branch quality checker in the background beside
 the steward, non-blocking (told to finish in about 5 minutes, never waited on before the
-steward), and the plan challenger in branch mode (a real defect is fixed before the steward, as
-one bounded remediation). Save the challenger's whole return as `branch-challenger-return.md`, publish it with
+steward), and the plan challenger in branch mode (a defect of the plan's own work that passes is
+fixed before the steward, as one bounded remediation). Save the challenger's whole return as `branch-challenger-return.md`, publish it with
 `efiongs-fomo-pages` (`<plan>/branch-challenger-return.md`) and put its link on the plan issue once
 (`linear link <plan> <url> --title "Branch challenger return"`; when nothing was published or `linear link` fails, `linear attach` the file); the pod review's points
 are in its run record (`findings.json`). The full text of every point is kept there. The project's instructions name the review run's commands and prompt
@@ -41,16 +41,21 @@ push-back point, any behaviour change that list leaves out.
    never start that box yourself. If no machine is granted within 20 minutes, none fits the
    price cap or the run fails, the PR says "review: not run (<reason>)" and the local review runs (the challenger now). Wait at most 60 minutes for a running review. A
    paid run is never repeated for the same head without the owner's word.
-   **When the result is in:** a confirmed bug in the plan's own work (a catching test failed and
-   was judged a code bug, or a real defect the challenger found) goes back as one bounded
-   remediation (`references/remediation.md`). Sort the findings by the project's edge-case rules,
-   in the reviewer's order (most serious and likely first): rule 1, a kept test; rule 2, fixed by
-   design or without a new test, the red-then-green recorded, the catch test not brought in; rule
-   3, accepted, one line on the card. Read each unconfirmed finding and decide. An evidence gap
-   (the checker's) is a row of the description's Quality "Not shown" table (the claim, and what was done about it in a few words), push-back points (the
-   challenger's or the review run's) go into "Where to push back" as the point's summary line, copied as written,
-   with the session's reply beside it, and become follow-ups when worth it. Each `Without evidence:` line of
-   the challenger's return is listed there too, after the open points, one line as written, marked Not checked, with a one-sentence reply only when you checked it. Record the counts, fixes and run cost in the
+   **When the result is in:** its confirmed, unconfirmed and push-back findings, or the
+   challenger's points, follow `efiongs-fomo-quality/references/findings.md`. Findings from a review
+   that could not read the guide are unrated: rate them and check their proof first. Before you act
+   on an unconfirmed finding or a push-back point that passes, check its proof by rerunning or
+   opening it (a confirmed bug's failed test is its proof; a finding of your own goes to the
+   `efiongs-fomo-fact-checker` subagent, as in loop step 3). A confirmed bug in the plan's own work
+   (a catching test failed and was judged a code bug, or a defect the challenger found) that passes
+   goes back as one bounded remediation (`references/remediation.md`). Sort those you fix by the
+   project's edge-case rules, in the reviewer's order (most serious and likely first): rule 1, a kept
+   test; rule 2, fixed by design or without a new test, the red-then-green recorded, the catch test
+   not brought in; rule 3, accepted, one line on the card. An evidence gap (the checker's) is a row
+   of the description's Quality "Not shown" table (the claim, and what was done about it in a few
+   words). Push-back points that pass (the challenger's or the review run's) go into "Where to push
+   back" as the point's summary line, copied as written, with the session's reply beside it. Record
+   the counts, fixes, run cost and every finding's `Finding:` line, those left out included, in the
    progress log. Prose-only commits after the reviewed head (the steward's, the default branch's
    merge) do not run it again. A remediation or small fix committed after the steward has run gets
    one more short steward pass over its Map handoff (the lookup over that fix's paths), before the
@@ -67,9 +72,9 @@ push-back point, any behaviour change that list leaves out.
    comment, the shipping record, not a file.
    Shipping record (a comment on the plan). Reader uses (the owner; a later session that needs
    what the progress log held): each step's commit and what it changed; the review's outcome and
-   the fixes; what the steward folded; what was not run; the follow-ups.
+   the fixes; what the steward folded; what was not run; the findings that pass and were not fixed.
    Shape: one list for each of Steps (key, title, link, commit, one line), Review, Map, Not run,
-   Follow-ups; an empty one says "None". Example: `references/examples/linear-comments.md`.
+   Findings not fixed; an empty one says "None". Example: `references/examples/linear-comments.md`.
    With no map, append the closing entry to the log and keep what is durable in the plan's
    Linear issue. Nothing is written in the worktree after the merge.
 4. **Merge the default branch into the plan branch** (merge, never rebase a pushed branch), then
@@ -88,7 +93,7 @@ push-back point, any behaviour change that list leaves out.
    - each card invariant added or changed, as written on the card, with its risk lines;
    - each assumed decision with its effect;
    - the owner's checks and any preview; the screenshots, by name;
-   - the push-back points and their state;
+   - the push-back points that pass, and their state;
    - the review's counts, the claims not shown, the net tests.
 
    Shape, in order. After `Closes`, the built-at line (`Built at <head>`, and what came after the
@@ -120,14 +125,12 @@ push-back point, any behaviour change that list leaves out.
    - Assumed decisions: each with its effect.
    - Cost and your checks: the owner's checks and the preview; the screenshots, by name, when
      there are any. No spend line: the Landed comment gives the total. Only what the owner still has to do: a check, approval or setup job already done is not listed or recounted. With nothing left, `Your checks: None further.` (and `Your setup: None further.` where that line exists); with nothing ever needed, `None`.
-   - Where to push back: every point, fixed or not, none left out, as its number and the point's summary
+   - Where to push back: every point that passes, fixed or not, as its number and the point's summary
      line, copied as written (the session writes one only when a return has none, and says so in
      the section's line), then the session's reply. The full text stays in the review's run record
      (`findings.json`) or the plan issue's "Branch challenger return"; the report does not say so. The
      reply starts with its state and is one or two sentences: what was done or why not, and the commit, with no
-     retelling of the point; the fixed points in a `<details>` with their count. After the open points, outside the
-     fold, each `Without evidence:` line, one line as written, marked Not checked (a one-sentence reply only when
-     checked); the section's line counts them ("7 points · 2 without evidence").
+     retelling of the point; the fixed points in a `<details>` with their count.
    - Quality, what the owner acts on and no more:
      - one line with the review's counts and the head it ran at, or "Review: not run (<reason>)";
      - "Not shown (n)", then a Markdown table of two columns, `Claim` and `What was done`: one row
@@ -197,8 +200,8 @@ is nothing to clean up and no landing watch to start (owner, 2026-12-10).
    landing script, record who authorised it, quoted, in the progress log and finish through its
    accept option; with pull requests the owner applies the accept label. If it fails on
    something the branch caused, fix it on the branch and submit again. A red that merging the default
-   branch clears is the branch's to fix, not an issue: file one only for a failure that would remain
-   after the merge. If submit refuses on
+   branch clears is the branch's to fix; a failure that would remain after the merge is a finding.
+   If submit refuses on
    static-check findings, fix them in one short bounded executor task and submit again: fix the
    code, never silence a finding; baselines and suppressions stay the owner's. If the landing's
    comment says the cause is unclassified, the fixing commit also adds the label line to the

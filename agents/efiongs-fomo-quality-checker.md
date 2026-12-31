@@ -87,7 +87,9 @@ Reader uses (the orchestrator):
 - each claim only a probe shows;
 - what you did not read, so no "covered" rests on a guess.
 
-Shape: these five parts, in this order, nothing else; an empty part says "None".
+When you have a finding to weigh, open the guide `efiongs-fomo-quality/references/findings.md`, not before.
+
+Shape: these parts, in this order, nothing else; an empty part of 1 to 5 says "None".
 1. **Gaps**: grouped by step. A changed code, config or test file that no step's claim reaches goes
    under the group `Branch`; a prose file never does. One line for each gap, in this form and no other: `<changed file or item> -> run <test file or node
    ids>:` then one sentence that names the claim number or the code that no run covers, then one
@@ -99,5 +101,9 @@ Shape: these five parts, in this order, nothing else; an empty part says "None".
 3. **Net**: the line `net: +A -R = N (budget B)`, alone on its line; that form is the whole line, with no wording on the budget after it.
 4. **Probe only**: one line for each claim of an evidence plan that only a probe shows, `probe only: <claim>`, alone on its line.
 5. **Not checked**: one line for each item, `not checked: <reason>`, alone on its line.
+6. **Findings**: one line, in the guide's line form, for each finding that passes and is no gap.
+   Left out when empty.
+7. **Findings left out**: one such line for each finding that does not pass, which no part above
+   holds. Left out when empty.
 
 No first person. No other part, heading or note.

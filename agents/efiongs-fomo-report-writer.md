@@ -32,8 +32,7 @@ facts instead of building the HTML itself. You never touch Linear and never edit
 2. Fill every `{{...}}` from the data file and delete the marker comments. Keep the template's
    section order and each section's count in its heading; a section with nothing in it says
    "None" and a count of 0 (the plan report's "What you're agreeing to" has no count, and a fold
-   with 0 items is left out; the changes table is copied as a table; the push-back section's "without evidence" count and list are
-   left out when there are none). Add no sentence that explains a section or says where something is stored: a section is its heading, its count and its content. Embed screenshots as `data:image/` URIs. The file stays
+   with 0 items is left out; the changes table is copied as a table). Add no sentence that explains a section or says where something is stored: a section is its heading, its count and its content. Embed screenshots as `data:image/` URIs. The file stays
    self-contained: inline CSS and SVG, no script, no outside request, no web font.
 3. Put the data file's words in unchanged: list items stay list items, a nested list stays nested,
    a `<details>` block stays a fold, a Markdown table stays a table (an HTML `<table>`, the same columns and cells), a push-back point is the data file's summary, copied as written, and the session's reply and

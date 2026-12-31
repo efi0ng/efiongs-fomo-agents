@@ -101,7 +101,7 @@ and a bookkeeping commit swept up its staged files. Bookkeeping waits for the re
 
 Keep delegation proportional: send the current step (or exact repair), the constraints, the known
 environment and commands and the evidence so far, not a request to redo earlier acceptance; no
-unrelated investigation for a small fix. A new suggestion becomes a Linear issue, never a wider executor scope. Unresolved required criteria stay
+unrelated investigation for a small fix. A finding never widens an executor's scope. Unresolved required criteria stay
 pending, never waived.
 
 Repeat for each remaining step:
@@ -149,15 +149,18 @@ Repeat for each remaining step:
    its size", a wrapper made only to lower a complexity count) is listed for the owner as a
    deviation, even when unrecorded. Do not rerun successful commands: check their output and the
    tree they tested, and ask only for missing or invalidated evidence.
-   - **A defect in the plan's own work fails the check**, even when every criterion is met and
-     the executor lists it only as an observation or a follow-up: anything its verification (a run, screenshot,
-     log or test) shows going wrong in code this plan added or changed. Send it back as a
-     remediation before the step is Done.
-   - **A small defect outside the plan is fixed in the run**, by the rule of
-     `efiongs-fomo-linear/references/conventions.md` ("Small faults"). Each is its own
-     bounded executor task after the plan's steps and before closing, with its own commit and a
-     kept test only where the edge-case rules keep one; the end-of-run summary lists them and
-     each issue filed.
+   - **Read the report's `Findings` lines before you accept the step**, by the guide
+     `efiongs-fomo-quality/references/findings.md` (open it when there is a finding to weigh). You may
+     overrule a rating. Give the second opinion on the proof of each finding that passes: rerun or
+     open it yourself. For findings of your own, call the `efiongs-fomo-fact-checker` subagent, once
+     for the batch.
+   - **A defect in the plan's own work that passes the guide fails the check**, even when every
+     criterion is met: anything the step's verification (a run, screenshot, log or test) shows going
+     wrong in code this plan added or changed. Send it back as a remediation before the step is Done.
+     One that does not pass does not go back.
+   - **Any other finding that passes** is handled as the guide says. A fix outside the plan's steps
+     is its own bounded executor task before closing, with its own commit and a kept test only where
+     the edge-case rules keep one.
 4. **Branch on the result.** Blocked, or the check fails: read `references/remediation.md` and
    follow it (an accepted remediation returns here as a success; it sets the attempt limit
    and the one reserved `efiongs-fomo-step-remediator-high` pass; an ineligible, exhausted or
@@ -165,7 +168,9 @@ Repeat for each remaining step:
 5. **Bookkeeping yourself**, after the report and not before: push the branch when a step is complete, before setting
    it Done; append the step's progress-log
    entry (`efiongs-fomo-linear/references/conventions.md`, "The progress log") with the project's
-   progress command; in Linear set the step Done with the step-done comment. A step that
+   progress command, holding every `Finding:` line of the report, with your rating where you overruled
+   one. Lines you get outside a step (the steward's, a review's, your own) go in the log too.
+   Then in Linear set the step Done with the step-done comment. A step that
    needs the owner stays In Progress
    with the `needs owner` label, a comment in its shape (conventions, "Labels") and the owner as
    assignee (`linear assign`); the run halts.
@@ -199,7 +204,7 @@ read the review before declaring the plan done.
 Completed or halted, finish with one consolidated summary of the whole run.
 End-of-run summary. Reader uses (the owner): whether the run completed or halted, and where it
 stopped; each step with its commit and net tests; every deviation; what was fixed in the run;
-what waits on the owner; the state of the plan, the branch and the worktree.
+the findings left for the owner to file or not; what waits on the owner; the state of the plan, the branch and the worktree.
 Shape, in order, each part bold, an empty one says "None":
 1. **Result**: completed or halted. Halted: the blocking step, why, and any unaccepted partial
    commits. Completed: the landing commit, or the plan In Review.
@@ -208,11 +213,13 @@ Shape, in order, each part bold, an empty one says "None":
    its `probe only:` claims.
 3. **Deviations**: every one across every step, verbatim enough to audit (assumed, true,
    changed); never smoothed over.
-4. **Fixed in the run**: each small defect fixed outside the steps and the review's fixes, with
-   its commit; each Backlog issue filed, and why it was not fixed.
-5. **Waiting on you**: each issue labelled `needs owner` and assigned to the owner, and what it
+4. **Fixed in the run**: each finding fixed outside the steps and the review's fixes, with
+   its commit.
+5. **Findings not fixed**: each finding that passes and was not fixed, one line, for the owner to
+   file or not.
+6. **Waiting on you**: each issue labelled `needs owner` and assigned to the owner, and what it
    needs; any landed plan left In Review for the owner's checks.
-6. **Closed**: the steward's closing commit; the worktree and branch removed, or why they stay.
+7. **Closed**: the steward's closing commit; the worktree and branch removed, or why they stay.
 
 Last line: that this is the point to review the whole run. Example:
 `references/examples/end-of-run-summary.md`.

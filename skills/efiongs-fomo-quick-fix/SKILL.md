@@ -25,15 +25,17 @@ If one fails, say which; full refinement.
 
 ## Scope
 
-The fix, plus what the conventions' "Small faults" rule adds: what the change leaves behind and
-the small faults met on the way, in the same pull request. A file the issue does not name is no
+The fix, plus what the conventions' "Findings" rule adds: what the change leaves behind and what the
+guide it names says to fix, in the same pull request. A file the issue does not name is no
 reason to stop. Stop only for an owner decision, a new mechanism or a job much bigger than the
 issue says: pushed commits stay; comment why; the issue goes back to Todo, unlabelled; keep the
 worktree.
 
 ## Exception to the conventions
 
-Worked without being Refined; no steps, no progress log. The pull request description is the
+Worked without being Refined; no steps. The progress log holds only the fix's `Finding:` lines
+(`progress append --plan <slug> --step <issue key> --role orchestrator`, the project's progress command). The `efiongs-fomo-fact-checker`
+subagent checks the proof of those that pass, called once for the batch. The pull request description is the
 PR description in its ordinary shape (`efiongs-fomo-orchestration/references/shipping.md`, "The
 PR description"), nothing added: no record, deviations, commits, commands or conditions. Its
 Quality part carries the proof and "Review: not run (quick fix)". It is passed at submit as
@@ -43,7 +45,7 @@ Example: `references/examples/quick-fix-description.md`.
 The proof is whatever suits the change: a behaviour change gets a test on inputs it builds; a
 removal or a wording change needs none beyond the checks the project runs at submit.
 
-The record is that description plus the start comment. A deviation from the issue's stated fix
+The record is that description, the start comment and the `Finding:` lines. A deviation from the issue's stated fix
 that changes what the owner gets or must do is one default comment on the issue (`efiongs-fomo-prose/references/issue-writing.md`), when it happens; one
 that changes nothing that matters is written nowhere.
 

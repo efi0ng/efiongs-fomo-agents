@@ -102,5 +102,10 @@ and what you searched when the reader would otherwise ask.
    `docs/map/<card>.md, "<heading>": <one-sentence constraint>`. A path with no card: `<path>: no card`.
    Never repeat a finding of answers 1 to 8 that has no card line of its own.
 3. `Cards read:` and the cards and files you opened, on one line.
+4. `Findings`: one line, in the guide's line form, for each finding that passes and is no item of
+   an answer. Left out when empty.
+5. `Findings left out`: one such line for each finding that does not pass. Left out when empty.
+
+A problem you meet is a finding: when you have one to weigh, open the guide `efiongs-fomo-quality/references/findings.md`, not before.
 
 A small issue gets a short scan; it is never skipped. Do not propose a design.
