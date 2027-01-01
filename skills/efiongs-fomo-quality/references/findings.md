@@ -27,7 +27,7 @@ Weigh it against the project's quality profile, its principles and the purpose o
 * **Medium:** it has happened, and could again now and then or in a plausible setup.
 * **Low:** it has not happened, or would need unusual conditions to happen again.
 
-**Work not yet released** is the exception: a reviewer's or challenger's findings, and any defect in the plan's own new work. "It has not happened" does not make these Low. Ask how often it would happen once released: in routine use (High), now and then or in a plausible setup that you name (Medium), or only in unusual conditions (Low).
+**Work not yet released** is the exception: a reviewer's or challenger's findings, and any defect in the plan's own new work. "It has not happened" does not make these Low. Ask how often it would happen once released: in routine use (High), now and then (Medium), or only in unusual conditions (Low). A fault that needs something to go wrong first is Medium only when that is known to happen in normal use: a setup that you can only imagine is not enough.
 
 **What must already have gone wrong** limits the likelihood, in released and unreleased work alike. List it, counting one cause once. Leave out anything the code is there to handle.
 

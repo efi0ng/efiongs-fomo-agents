@@ -24,7 +24,7 @@
    - Evidence:
      - `tools/static_checks/runner.py:1-3`
      - decision 17
-   - Ratings: impact High: a red base breaks the reliability of every run | likelihood Medium: pilot code on the base is what could turn a run red.
+   - Ratings: impact High: a red base breaks the reliability of every run | likelihood Medium: one thing, pilot code that fails a static check, which is known to happen in normal use.
 
 Not checked: none.
 
