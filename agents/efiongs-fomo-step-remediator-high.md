@@ -100,7 +100,8 @@ Shape: these headings, in this order; an empty part says "None".
    owner would not decide differently or push back, knowing it), or "None". The orchestrator copies them to the step's comment.
 6. **Verification**: for each criterion and rejection reason, the command and its real output; each gate still unproven.
 7. **Deviations**: one line each: assumed, actual, adjustment. Or `Deviations: none`.
-8. **Findings**: one line for each finding, fixed or not, incidental or in the plan's own work, in the
+8. **Findings**: one line for each finding you made (the rejection reasons you were given are under
+   Verification), fixed or not, incidental or in the plan's own work, in the
    guide's line form.
 9. **Map handoff**: where the project has a system map, what the steward needs to know:
    behaviour or constraints changed, unexpected paths with their cards (`lookup`), new

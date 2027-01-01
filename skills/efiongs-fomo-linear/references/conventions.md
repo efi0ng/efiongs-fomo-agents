@@ -48,8 +48,8 @@ and the commit magic words.
   uses: the commit of each step; what was done, by its effect; how it was verified (command,
   result); the net tests; each deviation; each decision made for the owner; each constraint a later
   step must meet; each `Finding:` line ("Findings"). One entry for each step, in the form of `references/examples/progress-log-entry.md`.
-  Name the commit; do not copy the executor's report or its file list. Refinement does not start
-  it; orchestration does. No log is ever a file on a branch, so there is nothing to delete at
+  Name the commit; do not copy the executor's report or its file list. Refinement writes
+  only `Finding:` lines to it; orchestration writes the rest. No log is ever a file on a branch, so there is nothing to delete at
   closing: what is durable is folded into the project's system map (`efiongs-fomo-map-steward`) or,
   in a project with no map, kept in the plan's Linear issue.
 - **Plan, backlog and `NEXT-SESSION.md` files are not used.** To

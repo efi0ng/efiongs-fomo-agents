@@ -44,8 +44,8 @@ push-back point, any behaviour change that list leaves out.
    **When the result is in:** its confirmed, unconfirmed and push-back findings, or the
    challenger's points, follow `efiongs-fomo-quality/references/findings.md`. Findings from a review
    that could not read the guide are unrated: rate them and check their proof first. Before you act
-   on an unconfirmed finding or a push-back point that passes, check its proof by rerunning or
-   opening it (a confirmed bug's failed test is its proof; a finding of your own goes to the
+   on a finding or a push-back point that passes, check that its proof shows the claim, by rerunning or
+   opening it (for a confirmed bug, read its failed test; a finding of your own goes to the
    `efiongs-fomo-fact-checker` subagent, as in loop step 3). A confirmed bug in the plan's own work
    (a catching test failed and was judged a code bug, or a defect the challenger found) that passes
    goes back as one bounded remediation (`references/remediation.md`). Sort those you fix by the

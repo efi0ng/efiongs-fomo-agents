@@ -56,7 +56,7 @@ Unproven gates: none.
 
 ## Findings
 
-* Finding: a retry that reuses a moved ledger pin could count a stale result | impact High: breaks the reliability priority | likelihood Medium: it happened in review 5, and recurs when the ledger moves during a retry | proof: c52, red with its fix reverted | done: fixed in 58a16a0f
+* Finding: a retry that reuses a moved ledger pin could count a stale result | impact High: breaks the reliability priority | likelihood Medium: it happened in review 5, and recurs when the ledger moves during a retry | proof: c53, red with its fix reverted | done: fixed in 58a16a0f
 
 ## Map handoff
 

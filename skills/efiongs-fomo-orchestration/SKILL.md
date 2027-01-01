@@ -55,8 +55,8 @@ pod's `plan new` likewise carries on from the pushed `wip/<plan>` and reads what
 A fetched branch is neither merged nor verified: reconcile its plan and handoff with the progress log before resuming,
 and never copy a live `.git` or uncommitted work in place of a reviewed handoff.
 
-First move: make the plan's branch and worktree from the default branch, append the progress
-log's first entry (issue, slug, branch, worktree) with the project's progress command (the log is
+First move: make the plan's branch and worktree from the default branch, append the run's
+first entry to the progress log (issue, slug, branch, worktree) with the project's progress command (the log is
 never a file on the branch), and push the branch. Where the project's Git
 automation moves the plan to In Progress on that push, leave it; otherwise set it. Comment on
 the plan that orchestration started. Give the owner a short progress
