@@ -79,7 +79,7 @@ Read the project's system map: its quality profile card and the Quality sections
 
 Checks run before any test: lint; types; house rules as lint bans (list each written rule a linter could ban; one kept only by prose or a one-off test is a gap); secrets in history; vulnerable dependencies; risky code patterns; script lint (shell, PowerShell); front-end lint; complexity; file size; unused code; import boundaries; test files that are never collected.
 
-For each, find whether the repository has it and when it runs: commit, submit or landing. Raise what is missing and what it would have caught. Never add a check yourself: a new check is an issue for the owner.
+For each, find whether the repository has it and when it runs: commit, submit or landing. Raise what is missing and what it would have caught. Never add a check yourself: a new check is a finding for the owner (`references/findings.md`).
 
 For each check ask: does it see the same installed packages and the same platform everywhere it runs? A result that depends on what is installed can pass in one place and fail in another.
 

@@ -17,12 +17,8 @@ None.
 ## Cost and your checks
 * Your checks: none. Preview: none.
 
-## Where to push back (3 points, 1 not fully answered, 2 fixed, 1 without evidence)
+## Where to push back (3 points, 1 not fully answered, 2 fixed)
 3. A log line after a hold names a retry that does not exist. **Not fixed:** the line is only shown in the import detail view, and the next step rewrites it.
-
-Without evidence:
-
-- [Not checked] A hold may be reported twice when two imports meet.
 
 <details><summary>2 fixed points</summary>
 

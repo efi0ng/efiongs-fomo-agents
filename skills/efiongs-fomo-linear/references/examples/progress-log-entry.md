@@ -13,5 +13,6 @@
   * Python: the new tests fail against the old `import_sequence.py` (4 failed) and pass with the fix. Two files, 28 passed in 8.19 s. The time check (report only) passed.
 * Tests: +5 -0 = net 5 (budget: 3 Go functions, about 8 rows, 2 pytest cases). Over by one Go test for the switch (claim 7) and one for decision 9's words (claim 12). Each is a claim of the evidence plan.
 * Deviations: none from the step. Choices the plan left open: `Decide` takes `tried`; `autoImporter.offers` returns the ids and the held id from one decision; Python marks holds with a `Held(str)` reason.
+* Finding: the page can for a moment say it could not import by itself while the import starts | impact Low: momentary words, no priority broken | likelihood Low: one thing, a machine slow enough to show it, not known in normal use | proof: none | done: left
 * Decision for the owner: between an automatic start and the reading that shows it running, the page can for a moment say "it could not import this one by itself: press Import to try again". Left as it is: it is momentary, and a fix needs the words to know a command is starting.
 * For later steps: None.

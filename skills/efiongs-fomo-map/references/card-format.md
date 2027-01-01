@@ -181,7 +181,7 @@ card for a service with paths, a workflow, gotchas and invariants, written for a
   or the project's instructions are no record for one.
 * Another subject's detail goes on its card (check it is there; add it there, short) and this card
   links to it. Link to an existing general design rule on the project's principles or interface card.
-* A fault or bug found while writing is not card text: say it in your report.
+* A fault or bug found while writing is not card text: it is a finding (`efiongs-fomo-quality/references/findings.md`).
 * A card written through a string literal or heredoc can lose a backslash (`\v` becomes a vertical tab), and `map-check` passes it. The same happens to any path written through a tool that reads backslash escapes. Write literal backslashes and find stray control characters with `git grep -nP` over the cards.
 * A replaced rule is rewritten in place; the old text goes (git history keeps it).
 

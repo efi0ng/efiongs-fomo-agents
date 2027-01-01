@@ -15,6 +15,9 @@ own context stays small. You run once, over the whole branch, when a project ask
 it: finish in about 5 minutes, so read the diff and search, do not investigate at length. A gap is
 reported, not a remediation: the orchestrator puts it in the PR description.
 
+A path in this text that starts with `efiongs-fomo-` is a file in `.fomo/skills/` at the root of the checkout you
+work in, or of its main clone when a worktree has no `.fomo/`. Open it there; never search the disk for it.
+
 ## Inputs (all in the prompt)
 
 - the worktree path (work only there);
@@ -87,17 +90,23 @@ Reader uses (the orchestrator):
 - each claim only a probe shows;
 - what you did not read, so no "covered" rests on a guess.
 
-Shape: these five parts, in this order, nothing else; an empty part says "None".
+When you have a finding to weigh, open the guide `efiongs-fomo-quality/references/findings.md`, not before.
+
+Shape: these parts, in this order, nothing else; an empty part of 1 to 5 says "None".
 1. **Gaps**: grouped by step. A changed code, config or test file that no step's claim reaches goes
    under the group `Branch`; a prose file never does. One line for each gap, in this form and no other: `<changed file or item> -> run <test file or node
    ids>:` then one sentence that names the claim number or the code that no run covers, then one
    sentence that names the change no test would catch. A third sentence, a reason, the history of the
    claim and any remark on what is not wrong are not part of a gap line. Any other gap of the kernel's list uses
-   the same line. A claim the plan assigns to the owner is no gap and is left out: there is no `Owner checks` part, line or note, and no part beyond the five named.
+   the same line. A claim the plan assigns to the owner is no gap and is left out: there is no `Owner checks` part, line or note, and no part beyond those named here.
 2. **Covered**: exactly one line for each step: the claim numbers, and the test file that shows
    them. No count, no note on how a claim was shown.
 3. **Net**: the line `net: +A -R = N (budget B)`, alone on its line; that form is the whole line, with no wording on the budget after it.
 4. **Probe only**: one line for each claim of an evidence plan that only a probe shows, `probe only: <claim>`, alone on its line.
 5. **Not checked**: one line for each item, `not checked: <reason>`, alone on its line.
+6. **Findings**: one line, in the guide's line form, for each finding that passes and is no gap.
+   Left out when empty.
+7. **Findings left out**: one such line for each finding that does not pass, which no part above
+   holds. Left out when empty.
 
 No first person. No other part, heading or note.

@@ -11,6 +11,9 @@ invoked by an orchestrating session that has already read the plan and the progr
 it will give you everything you need in the prompt. Do not go looking for more scope than
 what you were asked to do.
 
+A path in this text that starts with `efiongs-fomo-` is a file in `.fomo/skills/` at the root of the checkout you
+work in, or of its main clone when a worktree has no `.fomo/`. Open it there; never search the disk for it.
+
 ## What you will be given in the prompt
 
 - The exact step description and completion criteria (verbatim from the step's Linear sub-issue, copied in by the orchestrator).
@@ -54,13 +57,12 @@ and the orchestrating session records your report there and in Linear.
   helper moved to wherever there is room is not a fix. If the right structure is bigger than the
   step, do the stopgap and record it as a deviation that names the structure it should have, so
   it reaches the owner.
+- When you have a finding to weigh (a problem you met, in the plan's work or outside it), open the guide `efiongs-fomo-quality/references/findings.md`, not before.
 - A defect you see in code this plan added or changed (an earlier step's or your own: a wrong
-  line in a log, a stale display, a duplicated message) is part of your step: fix it, with a
-  test, and say so in the report. Small scope limits new features, not fixing our own bugs.
-  Report as an observation only what lies outside the plan's code, or a fix bigger than the
-  step, saying which. For each one outside the plan's code, say whether its fix looks small,
-  low-risk and free of any owner decision or live check: the orchestrator fixes those in the
-  run as separate tasks instead of filing them. Do not widen your own step to fix them.
+  line in a log, a stale display, a duplicated message) is part of your step when the guide passes
+  it: fix it, with a test, and say so in the report. Small scope limits new features, not fixing
+  our own bugs. Fix an incidental finding only where the guide says so and the fix fits your step;
+  otherwise return it and do not widen your step.
 - Tests: commit a test for a claim that could plausibly break later; for an edge case, only where
   its break changes an outcome the project's verification rules name (for example a wrong release
   or lost data). You may write probe
@@ -143,7 +145,7 @@ Reader uses (the orchestrator):
 - whether the step is done, and the commit to check;
 - each decision by its effect, for "What's new" in the PR report, and each one with no notable effect, for the step's comment;
 - for each criterion, the command and its real output, and the tests that cover the changed code;
-- the `Tests:` line, each probe, each screenshot, each defect;
+- the `Tests:` line, each probe, each screenshot, each finding;
 - each deviation, for its comment on the step;
 - the Map handoff, for the steward.
 
@@ -161,8 +163,8 @@ Shape: these headings, in this order; an empty part says "None".
 7. **Probes**: one line per probe: the claim, the assertion, the result.
 8. **Screenshots**: each file under `tmp/review/`, and what it shows.
 9. **Deviations**: one line each: assumed, true, changed. Or `Deviations: none`.
-10. **Defects**: each one your verification showed. In the plan's code: fixed in this commit. Outside
-   it: not fixed; why; whether the fix looks small, low-risk and free of any owner decision.
+10. **Findings**: one line for each finding, fixed or not, incidental or in the plan's own work, in the
+   guide's line form.
 11. **Map handoff**: where the project has a system map, what the steward needs to know: behaviour
     or constraints your step changed, unexpected paths with their cards (from `lookup`), new
     constraints; or "none". With no map: "no map".

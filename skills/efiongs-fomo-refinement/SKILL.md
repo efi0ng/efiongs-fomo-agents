@@ -6,8 +6,8 @@ description: "Use when the user wants an issue turned into a plan an agent can r
 # efiongs-fomo: refinement
 
 Refinement turns an issue into a plan an agent can run alone. It is a discussion with the owner,
-and every decision lands in the issue as it is made. It stays in Linear: no branch, worktree or
-progress log (orchestration makes those). Shared conventions (statuses, labels, the client,
+and every decision lands in the issue as it is made. It stays in Linear: no branch or worktree
+(orchestration makes those), and the progress log holds only `Finding:` lines ("Findings"). Shared conventions (statuses, labels, the client,
 slugs) are in `efiongs-fomo-linear/references/conventions.md`; read it first. `linear` below
 is the client, as there.
 
@@ -51,7 +51,7 @@ The Purpose is the measure for every decision below.
    rulings and existing interface patterns the change touches; which of the project's principles apply and what they rule out. Check anything surprising
    against the code yourself. Paste its return unchanged into the plan description as a
    collapsible section above Agent notes (`linear edit --description-file`): a line `+++ Impact scan`,
-   the return, then a line `+++`. It is not visible text and not a comment. Anything in the scan
+   the return without its `Findings` and `Findings left out` parts, then a line `+++`. It is not visible text and not a comment. Anything in the scan
    that changes the plan goes in Decisions, where the owner sees it. Use the answers in
    the proposal and the workshop: reuse what exists before designing something new, and keep the
    invariants and Avoid rules. It always runs, small items included (a small item gets a short scan).
@@ -135,8 +135,8 @@ The Purpose is the measure for every decision below.
    On every plan, small ones included, run the read-only `efiongs-fomo-plan-challenger` subagent
    (fresh) after the evidence plans: give it the worktree path, the plan, the plan's `Purpose:` line
    and the project's principles, the steps with their evidence plans, the cards, the draft "What you're agreeing to" lines and the high/medium/low-impact split of the changes and decisions. It argues against them (and names, as a point, any row placed too low (a low one that is medium or high, a medium one that is high, an other decision that is not low), and a first line that understates the plan's size) and returns up to
-   about seven points, each a claim, its cost, its change and its evidence as references (the form is in its agent file); "none" is a valid answer. Fix what is wrong in
-   the plan and steps before the report is shown. Save its whole return as `challenger-return.md` in the disposable
+   about seven points, each a claim, its cost, its change, its evidence as references and its ratings (the form is in its agent file); "none" is a valid answer. Check the proof of each point
+   that passes, then fix what is wrong in the plan and steps before the report is shown. Save its whole return as `challenger-return.md` in the disposable
    area and publish it with `efiongs-fomo-pages` (`<plan>/challenger-return.md`), then put its link on the plan issue once
    (`linear link <plan> <url> --title "Challenger return"`), so the full text can be read later. When it is not published or `linear link` fails, attach the file (`linear attach`). A project that does not install the challenger
    uses a fresh read-only general agent with the challenger's brief (its agent file).
@@ -153,7 +153,18 @@ and records. So ask the owner now, and write each answer into the plan.
 
 Keep sentences short and terms the same throughout, so the owner can read the issue later.
 Fold related work into the issue in hand; open a new issue only for work that does not belong to
-this plan, and write that issue by `efiongs-fomo-prose/references/issue-writing.md`.
+this plan and only on the owner's word, and write that issue by
+`efiongs-fomo-prose/references/issue-writing.md`.
+
+## Findings
+
+Findings met while refining, the agents' included, follow the guide
+`efiongs-fomo-quality/references/findings.md`; open it when there is one to weigh. Check the proof
+of each that passes (the challenger's points included) by rerunning or opening it; for one of your
+own, call the `efiongs-fomo-fact-checker` subagent, once for the batch. Put each one's `Finding:`
+line, those the agents left out included, in the plan's progress log
+(`progress append --plan <slug> --step <plan key> --role orchestrator`, the project's progress
+command).
 
 ## Plan and step descriptions
 
@@ -219,7 +230,7 @@ path adds only the catching tests (and the draft PR where the project's shipping
 its cost); the challenger and the report are not part of it. An owner check alone no longer
 sets it: the checks are a comment and a preview, which cost nothing. Agent decisions do not trigger it either; they go in the PR description on either path.
 
-1. Run the plan challenger (part 8). The report shows each point as the `Summary:` the challenger wrote,
+1. Run the plan challenger (part 8). The report shows each point that passes as the `Summary:` the challenger wrote,
    copied as written, and your reply to it; the rest of the point (cost, change, evidence) stays in the
    the plan issue's "Challenger return", which the report does not mention.
 2. Before writing the data file, read `references/plan-report-shape.md` in full: what the owner

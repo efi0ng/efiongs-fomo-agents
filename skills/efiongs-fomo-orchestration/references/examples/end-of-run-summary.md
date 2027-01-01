@@ -9,7 +9,8 @@
 **Fixed in the run**
 * The review's confirmed bug and its push-back points: `4c278623`, `a9701808`.
 * `5fd2e320`: `start_import` split for the complexity check.
-* Issues filed for what lies outside the plan: none.
+
+**Findings not fixed:** none.
 
 **Waiting on you:** nothing. The plan is Done.
 
