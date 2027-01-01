@@ -31,6 +31,7 @@ Weigh it against the project's quality profile, its principles and the purpose o
 
 * Rate each fault of a group alone.
 * Rate a standing condition by the harm it does, not by its being there.
+* A cost in speed or tidiness is Low impact unless the finding gives a figure that the quality profile would notice.
 * A fault shown only on purpose has not happened.
 
 ## What passes
