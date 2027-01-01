@@ -26,7 +26,7 @@ A merge to `main` with files in `changes/` makes a release. The `release` workfl
 | `tests/` | The package's tests, run by `check`. |
 | `changes/` | One file per pull request that changes the package, as `CONTRIBUTING.md` says; the release consumes them. |
 
-A skill names its own files relative to its folder and a sibling skill's files by the sibling's name, so every install keeps the skills side by side. An agent loads the skills it needs by name and never names a path.
+A skill names its own files relative to its folder and a sibling skill's files by the sibling's name, so every install keeps the skills side by side. An agent loads the skills it needs by name; its text names the folder `.fomo/skills/` for a skill file it opens without loading the skill.
 
 ## Commit checks
 
