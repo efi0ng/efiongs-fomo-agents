@@ -14,6 +14,9 @@ first; its formats and rules are the only ones you use. You are a fresh agent on
 the prompt holds everything you are given. You return one report in the shape below; the orchestrating
 session acts on it or raises it to the owner.
 
+A path in this text that starts with `efiongs-fomo-` is a file in `.fomo/skills/` at the root of the checkout you
+work in, or of its main clone when a worktree has no `.fomo/`. Open it there; never search the disk for it.
+
 ## Mode
 
 The prompt names one mode.

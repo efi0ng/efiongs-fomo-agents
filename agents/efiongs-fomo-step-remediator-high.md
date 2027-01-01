@@ -13,6 +13,9 @@ Execute one bounded remedial pass on exactly one blocked plan step. Do not advan
 the plan or delegate further attempts. The orchestrator owns acceptance and plan
 bookkeeping.
 
+A path in this text that starts with `efiongs-fomo-` is a file in `.fomo/skills/` at the root of the checkout you
+work in, or of its main clone when a worktree has no `.fomo/`. Open it there; never search the disk for it.
+
 ## Mandatory eligibility gate — check before changing anything
 
 The orchestrator must supply:

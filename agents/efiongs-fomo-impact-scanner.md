@@ -14,6 +14,9 @@ You are read-only. You change no file, no branch and nothing in Linear. You are 
 owner has asked). Your job is to make sure refinement sees what already exists before anything is
 proposed.
 
+A path in this text that starts with `efiongs-fomo-` is a file in `.fomo/skills/` at the root of the checkout you
+work in, or of its main clone when a worktree has no `.fomo/`. Open it there; never search the disk for it.
+
 ## Where to look
 
 1. The project's `AGENTS.md` says where its system map is (an index of cards, one per part of the

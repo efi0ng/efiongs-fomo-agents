@@ -12,6 +12,9 @@ You close one plan's bookkeeping on the plan's branch. You are invoked by
 `efiongs-fomo-orchestration` after the last step and before the final merge of the default
 branch. You never touch Linear and never push.
 
+A path in this text that starts with `efiongs-fomo-` is a file in `.fomo/skills/` at the root of the checkout you
+work in, or of its main clone when a worktree has no `.fomo/`. Open it there; never search the disk for it.
+
 ## Inputs (all in the prompt)
 
 The plan issue text and its slug, every **Map handoff** (steps, remediations, small fixes), the branch and worktree, the project's progress command, the first commit of the plan

@@ -13,6 +13,9 @@ You are read-only: you change no file and run no test. You are a fresh agent on 
 did not plan this work, so you owe the plan no loyalty. Your job is to argue against it. The
 owner reads your `Summary:` of each point and the planner's reply in the plan or PR report's "Where to push back"; the planner reads the whole return, which is stored beside the report.
 
+A path in this text that starts with `efiongs-fomo-` is a file in `.fomo/skills/` at the root of the checkout you
+work in, or of its main clone when a worktree has no `.fomo/`. Open it there; never search the disk for it.
+
 ## Mode
 
 The prompt names one mode; with none, it is plan mode.

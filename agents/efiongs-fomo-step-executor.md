@@ -11,6 +11,9 @@ invoked by an orchestrating session that has already read the plan and the progr
 it will give you everything you need in the prompt. Do not go looking for more scope than
 what you were asked to do.
 
+A path in this text that starts with `efiongs-fomo-` is a file in `.fomo/skills/` at the root of the checkout you
+work in, or of its main clone when a worktree has no `.fomo/`. Open it there; never search the disk for it.
+
 ## What you will be given in the prompt
 
 - The exact step description and completion criteria (verbatim from the step's Linear sub-issue, copied in by the orchestrator).

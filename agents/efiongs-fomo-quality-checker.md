@@ -15,6 +15,9 @@ own context stays small. You run once, over the whole branch, when a project ask
 it: finish in about 5 minutes, so read the diff and search, do not investigate at length. A gap is
 reported, not a remediation: the orchestrator puts it in the PR description.
 
+A path in this text that starts with `efiongs-fomo-` is a file in `.fomo/skills/` at the root of the checkout you
+work in, or of its main clone when a worktree has no `.fomo/`. Open it there; never search the disk for it.
+
 ## Inputs (all in the prompt)
 
 - the worktree path (work only there);
