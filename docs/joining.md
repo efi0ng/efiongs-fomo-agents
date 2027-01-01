@@ -2,6 +2,8 @@
 
 A project adopts the model by placing the workflow package, nine skills and eight agents plus the optional PM skill, in its own git-ignored `.fomo/` folder with `fomo-agents`. Read the model and what you supply first, then install.
 
+This page is for a project. To give one more computer the settings, secrets and server logins of a Factory that already runs, follow [Add another computer](another-computer.md).
+
 Last tried on 2026-12-29 in a fresh Linux container (Debian 12, x86-64), with no login, up to `plan new`. The lines for Windows and for a Mac are not tried; each is marked so.
 
 ## The model in five lines
