@@ -15,7 +15,7 @@ Not incidental:
 
 Weigh it against the project's quality profile, its principles and the purpose of the work.
 
-**Impact:**
+**Impact:** First ask what the thing is for, and whether it still does that. Not doing its job counts the same as doing it wrong: an error in place of the result is a failure, however clear the error. Refusing what it is meant to refuse is doing its job.
 
 * **High:** breaks a quality profile priority or a principle outright, or stops the work.
 * **Medium:** works against one, with a cost the owner would notice.
