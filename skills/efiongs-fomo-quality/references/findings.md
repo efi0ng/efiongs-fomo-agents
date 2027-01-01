@@ -29,6 +29,14 @@ Weigh it against the project's quality profile, its principles and the purpose o
 
 **Work not yet released** is the exception: a reviewer's or challenger's findings, and any defect in the plan's own new work. "It has not happened" does not make these Low. Ask how often it would happen once released: in routine use (High), now and then or in a plausible setup that you name (Medium), or only in unusual conditions (Low).
 
+**What must already have gone wrong** limits the likelihood, in released and unreleased work alike. List it, counting one cause once. Leave out anything the code is there to handle.
+
+* **Nothing:** rate it by how often that path is used.
+* **One thing:** Medium at most, and only if it is known to happen in normal use. Otherwise Low.
+* **Two or more:** Low.
+
+The likelihood's reason names what you counted. This does not apply to a security fault: an attacker can cause the failures on purpose.
+
 * Rate each fault of a group alone.
 * Rate a standing condition by the harm it does, not by its being there.
 * A cost in speed or tidiness is Low impact unless the finding gives a figure that the quality profile would notice.
@@ -74,7 +82,7 @@ With no proof, or proof that fails, do not act on the finding or report it, and 
 
 Every finding gets one line, incidental or in the plan's own work, whether it passes or not. So does a fault that a log, comment or document claims and that you checked and found unproven (`proof: failed: <why>`, `done: left`):
 
-`Finding: <what> | impact <level>: <why> | likelihood <level>: <why> | proof: <reference, none, or failed: why> | done: <fixed in commit, reported, asked, or left>`
+`Finding: <what> | impact <level>: <why> | likelihood <level>: <what you counted, and why> | proof: <reference, none, or failed: why> | done: <fixed in commit, reported, asked, or left>`
 
 * A level is High, Medium or Low. The whole finding stays on one line.
 * `done:` is `fixed in <commit>`; `reported` (passed on to the session or the owner); `asked` (the owner is asked whether to file it); or `left`.
