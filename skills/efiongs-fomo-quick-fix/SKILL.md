@@ -21,7 +21,8 @@ All must hold:
 * the cause and the cure are known, and the fix is clear and low-risk;
 * the issue has the project's label (`AGENTS.md`) and no sub-issues;
 * no owner decision is open (money, significant product change, compatibility);
-* no new mechanism, and no UI change needing judgement by screenshot.
+* no new mechanism (such as a new command, tool, service or stored format), and no UI change
+  needing judgement by screenshot.
 
 The owner's word covers one paid branch review for each of the fix's pull requests, within the
 project's caps. A second review of the same pull request needs the owner's word.
@@ -36,8 +37,8 @@ There is one way to ask, at the start or part-way:
   holds. One more file, or a small related fix, is no reason to stop.
 
 Put the issue back to Todo with `needs owner` and assign the owner. Write the comment in its shape
-(conventions, "Labels") with the reason and the choice: carry on, or make it a plan. For a real
-try, the choice is: try it with the owner, spend, or go on untried. Report, and stop: pushed
+(conventions, "Labels") with every reason at once and the choice: carry on, or make it a plan. For a real
+try, carrying on means one of: try it with the owner, spend, or go on untried. Report, and stop: pushed
 commits and the worktree stay. The owner's answer settles that reason; do not ask it again.
 
 ## Order
