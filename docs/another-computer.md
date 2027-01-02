@@ -18,6 +18,7 @@ Words in `<...>` are yours to fill in. `<ops>` is the folder of the ops reposito
 
 * A supported system: macOS arm64, Windows x86-64 or Linux x86-64.
 * The programs in [Joining, "What each machine supplies"](joining.md#what-each-machine-supplies): `git`, `curl`, `ssh`, `rg`, `fd` and [gitleaks](https://github.com/gitleaks/gitleaks/releases) 8.30.1 or newer.
+  * On a Mac that already has Homebrew, a second user account does not find the programs Homebrew installed. Run this once in that account, then open a new Terminal window: `echo 'eval "$(/opt/homebrew/bin/brew shellenv)"' >> ~/.zprofile`. To check, `command -v gh` prints `/opt/homebrew/bin/gh` when Homebrew installed `gh`.
 * [Tailscale](https://tailscale.com/download), signed in to the same tailnet as the server. It belongs to the computer, so a second user account shares it.
 * Your own GitHub login, which git can use to read the ops repository: with [GitHub's `gh`](https://cli.github.com) installed, `gh auth login` and then `gh auth setup-git`; or your SSH key. The computer cannot use an agent's GitHub App yet, since that key is one of the secrets it is about to get.
 
