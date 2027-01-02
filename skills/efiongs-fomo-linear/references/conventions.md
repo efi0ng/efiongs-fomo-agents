@@ -44,12 +44,13 @@ and the commit magic words.
   id, scans for secrets before uploading and caps an entry at 16 KB. Roles: orchestrator, executor,
   reviewer, steward. Only the orchestrator, the reviewers and the steward read it; an executor only
   appends. Linear stays short: the step-done comment is the summary, and the log is not copied into
-  it. The log holds no plan text and no step pointer. Its reader (a later session, the steward)
+  it. The log holds no plan text (except a quick fix's short plan) and no step pointer. Its reader (a later session, the steward)
   uses: the commit of each step; what was done, by its effect; how it was verified (command,
   result); the net tests; each deviation; each decision made for the owner; each constraint a later
   step must meet; each `Finding:` line ("Findings"). One entry for each step, in the form of `references/examples/progress-log-entry.md`.
   Name the commit; do not copy the executor's report or its file list. Refinement writes
-  only `Finding:` lines to it; orchestration writes the rest. No log is ever a file on a branch, so there is nothing to delete at
+  only `Finding:` lines to it; orchestration writes the rest. A quick fix writes its own log, which
+  starts with its short plan (`efiongs-fomo-quick-fix`). No log is ever a file on a branch, so there is nothing to delete at
   closing: what is durable is folded into the project's system map (`efiongs-fomo-map-steward`) or,
   in a project with no map, kept in the plan's Linear issue.
 - **Plan, backlog and `NEXT-SESSION.md` files are not used.** To
@@ -101,7 +102,8 @@ The client's app login cannot create a label: the owner does.
   ("Findings") goes in Backlog. The amount is set at refinement: a step that rents a machine or spends money names
   its cap in the step text, and the owner agrees it with the breakdown. Orchestration spends
   within those caps and no further. A paid run that fails still needs the owner's go-ahead
-  before the next one.
+  before the next one. The owner's word for a quick fix covers one branch review for each of its pull
+  requests, within the project's caps; a second review of the same pull request needs the owner's word.
 
 ## Projects and milestones
 
