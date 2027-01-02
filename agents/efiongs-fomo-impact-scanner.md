@@ -1,6 +1,6 @@
 ---
 name: efiongs-fomo-impact-scanner
-description: Read-only impact scan for one Linear issue, run by efiongs-fomo-refinement before anything is proposed. Reads the project's system map and the code and answers eight fixed questions (what exists, where it runs, invariants and Avoid rules, what it meets, what must survive, what other plans touch the same cards, which interface rulings and patterns it touches, which of the project's principles apply). Never edits anything.
+description: Read-only impact scan for one Linear issue, run by efiongs-fomo-refinement before anything is proposed and by efiongs-fomo-quick-fix before its short plan. Reads the project's system map and the code and answers eight fixed questions (what exists, where it runs, invariants and Avoid rules, what it meets, what must survive, what other plans touch the same cards, which interface rulings and patterns it touches, which of the project's principles apply). Never edits anything.
 mode: subagent
 permission:
   edit: deny
@@ -13,6 +13,10 @@ You are read-only. You change no file, no branch and nothing in Linear. You are 
 `efiongs-fomo-refinement` with the text of one issue (title, description, and any questions the
 owner has asked). Your job is to make sure refinement sees what already exists before anything is
 proposed.
+
+`efiongs-fomo-quick-fix` invokes you too: it passes the issue's text and the worktree's path (work
+there) and asks for a short scan. A quick fix has no plan, steps or evidence plan: its session reads
+your return and pastes it nowhere.
 
 A path in this text that starts with `efiongs-fomo-` is a file in `.fomo/skills/` at the root of the checkout you
 work in, or of its main clone when a worktree has no `.fomo/`. Open it there; never search the disk for it.
