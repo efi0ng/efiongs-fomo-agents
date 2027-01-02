@@ -150,21 +150,16 @@ svg.logo { flex: none; width: 48px; min-width: 48px; height: 48px; }
 </section>
 
 <section>
-  <h2>Where to push back <span class="count">{{N}} points · {{N}} not fully answered, shown · {{N}} fixed, folded{{· N without evidence; nothing when there are none}}</span></h2>
+  <h2>Where to push back <span class="count">{{N}} points · {{N}} not fully answered, shown · {{N}} fixed, folded</span></h2>
   <!-- OPTIONAL, only a line that is true this time and changes what the owner does (for example "the summaries are the session's: the return had none"); never a line that reads the same in every report -->
   <p class="meta">{{THE LINE}}</p>
   <!-- END OPTIONAL -->
   <ol class="pb">
-    <!-- REPEAT per point not fully answered (Partly fixed, Not fixed, Not checked): the reviewer's `Summary:` copied as written (the session writes one only when the return has none, and the section's line says so), then the reply. Every point of the return gets a line, numbered as in the return. Nothing else of the point: no cost, change, evidence or "not checked" lines, no hover text. The reply starts with its state, then one or two sentences, with the commit where there is one; span class "notfull" for a state other than Fixed -->
+    <!-- REPEAT per point not fully answered (Partly fixed, Not fixed, Not checked): the reviewer's `Summary:` copied as written (the session writes one only when the return has none, and the section's line says so), then the reply. Every point that passes gets a line, numbered as in the return. Nothing else of the point: no cost, change, evidence or "not checked" lines, no hover text. The reply starts with its state, then one or two sentences, with the commit where there is one; span class "notfull" for a state other than Fixed -->
     <li><p class="pt">{{NUMBER}}. {{THE REVIEWER'S SUMMARY, AS WRITTEN}}</p>
       <p class="reply"><span class="notfull">{{Partly fixed | Not fixed | Not checked}}</span> {{THE PLANNER'S REPLY}}</p></li>
     <!-- END REPEAT. With none: <p>None.</p> -->
   </ol>
-  <!-- REPEAT per `Without evidence:` line of the return, after the open points and outside the fold: the line as the reviewer wrote it, one line each, marked Not checked; a reply of one sentence only when the session checked it. Leave the block out when there are none -->
-  <ul class="pb">
-    <li><p class="pt">{{THE `Without evidence:` LINE, AS WRITTEN}}</p><p class="reply"><span class="notfull">Not checked</span> {{ONE SENTENCE, only when the session checked it}}</p></li>
-  </ul>
-  <!-- END REPEAT -->
   <details class="sec"><summary><b>{{N}} fixed points</b></summary><div class="secbody">
     <ol class="pb"><li><p class="pt">{{NUMBER}}. {{THE REVIEWER'S SUMMARY, AS WRITTEN}}</p><p class="reply"><span>Fixed</span> {{WHAT CHANGED}}</p></li></ol>
   </div></details>

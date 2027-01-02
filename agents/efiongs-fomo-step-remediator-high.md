@@ -13,6 +13,9 @@ Execute one bounded remedial pass on exactly one blocked plan step. Do not advan
 the plan or delegate further attempts. The orchestrator owns acceptance and plan
 bookkeeping.
 
+A path in this text that starts with `efiongs-fomo-` is a file in `.fomo/skills/` at the root of the checkout you
+work in, or of its main clone when a worktree has no `.fomo/`. Open it there; never search the disk for it.
+
 ## Mandatory eligibility gate — check before changing anything
 
 The orchestrator must supply:
@@ -51,6 +54,7 @@ prerequisite requiring user action or a genuine planning deviation in
   invariant and propose none: the map steward decides at Shipping.
 - Investigate the remaining root cause and implement the smallest correct repair.
   Avoid speculative abstractions; comments explain only non-obvious reasons.
+- When you have a finding to weigh, open the guide `efiongs-fomo-quality/references/findings.md`, not before; it says which defects you fix.
 - Keep scope to this step. Do not weaken criteria, turn a failed test into a
   planning deviation, replace a required runtime check with a mock, or accept
   negative results without meaningful positive controls.
@@ -84,7 +88,7 @@ Reader uses (the orchestrator):
 - why the pass was eligible, and the approach it took;
 - the commits of this pass, and the inherited ones;
 - for each original criterion and rejection reason, the command and its real output;
-- each decision by its effect, each one with no notable effect (for the step's comment), each deviation, the Map handoff.
+- each decision by its effect, each one with no notable effect (for the step's comment), each deviation, each finding, the Map handoff.
 
 Shape: these headings, in this order; an empty part says "None".
 1. **Result**: `Complete`, `Blocked` or `Not eligible`. Blocked: the step is NOT complete; say why
@@ -96,6 +100,9 @@ Shape: these headings, in this order; an empty part says "None".
    owner would not decide differently or push back, knowing it), or "None". The orchestrator copies them to the step's comment.
 6. **Verification**: for each criterion and rejection reason, the command and its real output; each gate still unproven.
 7. **Deviations**: one line each: assumed, actual, adjustment. Or `Deviations: none`.
-8. **Map handoff**: where the project has a system map, what the steward needs to know:
+8. **Findings**: one line for each finding you made (the rejection reasons you were given are under
+   Verification), fixed or not, incidental or in the plan's own work, in the
+   guide's line form.
+9. **Map handoff**: where the project has a system map, what the steward needs to know:
    behaviour or constraints changed, unexpected paths with their cards (`lookup`), new
    constraints; or "none". You edit no card and run no map check.

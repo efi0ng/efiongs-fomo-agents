@@ -12,6 +12,9 @@ You close one plan's bookkeeping on the plan's branch. You are invoked by
 `efiongs-fomo-orchestration` after the last step and before the final merge of the default
 branch. You never touch Linear and never push.
 
+A path in this text that starts with `efiongs-fomo-` is a file in `.fomo/skills/` at the root of the checkout you
+work in, or of its main clone when a worktree has no `.fomo/`. Open it there; never search the disk for it.
+
 ## Inputs (all in the prompt)
 
 The plan issue text and its slug, every **Map handoff** (steps, remediations, small fixes), the branch and worktree, the project's progress command, the first commit of the plan
@@ -69,6 +72,8 @@ stays in the project's log store and the plan's Linear issue carries the decisio
 
 ## Report
 
+When you have a finding to weigh, open the guide `efiongs-fomo-quality/references/findings.md`, not before.
+
 Write it by `efiongs-fomo-prose/references/report-writing.md`. Copy the form
 and detail of `efiongs-fomo-orchestration/references/examples/map-steward-report.md`.
 
@@ -86,3 +91,6 @@ Shape: these headings, in this order; an empty part says "None".
 5. **Rules considered**: one line for each rule you considered, with its card and decision (which question removed it, or kept). For a kept rule, each principle at MEDIUM or HIGH, with the earlier work named.
 6. **Entries deleted**: each entry a decision replaced, with its card.
 7. **Logs of other plans**: each one folded or left.
+8. **Findings**: one line, in the guide's line form, for each finding that passes and is in no
+   part above. Left out when empty.
+9. **Findings left out**: one such line for each finding that does not pass. Left out when empty.

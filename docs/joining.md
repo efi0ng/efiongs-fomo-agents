@@ -1,6 +1,6 @@
 # Joining
 
-A project adopts the model by placing the workflow package, nine skills and eight agents plus the optional PM skill, in its own git-ignored `.fomo/` folder with `fomo-agents`. Read the model and what you supply first, then install.
+A project adopts the model by placing the workflow package, nine skills and nine agents plus the optional PM skill, in its own git-ignored `.fomo/` folder with `fomo-agents`. Read the model and what you supply first, then install.
 
 This page is for a project. To give one more computer the settings, secrets and server logins of a Factory that already runs, follow [Add another computer](another-computer.md).
 
@@ -144,4 +144,4 @@ A skill names its own files relative to its folder, and an agent loads a skill b
 
 ### Read-only agents
 
-The impact scanner, the plan challenger, the quality checker and the quality engineer change nothing. Outside a pod, their own text, `edit: deny` and, in Claude Code, `disallowedTools` hold them. On a pod, Claude Code and OpenCode also forbid their edits by the pod's settings, and only OpenCode limits their shell commands: Claude Code cannot limit an agent's shell commands.
+The impact scanner, the plan challenger, the quality checker, the quality engineer and the fact-checker change nothing. Outside a pod, their own text, `edit: deny` and, in Claude Code, `disallowedTools` hold them. On a pod, Claude Code and OpenCode also forbid their edits by the pod's settings, and only OpenCode limits their shell commands: Claude Code cannot limit an agent's shell commands.

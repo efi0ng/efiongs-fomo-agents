@@ -44,12 +44,13 @@ and the commit magic words.
   id, scans for secrets before uploading and caps an entry at 16 KB. Roles: orchestrator, executor,
   reviewer, steward. Only the orchestrator, the reviewers and the steward read it; an executor only
   appends. Linear stays short: the step-done comment is the summary, and the log is not copied into
-  it. The log holds no plan text and no step pointer. Its reader (a later session, the steward)
+  it. The log holds no plan text (except a quick fix's short plan) and no step pointer. Its reader (a later session, the steward)
   uses: the commit of each step; what was done, by its effect; how it was verified (command,
   result); the net tests; each deviation; each decision made for the owner; each constraint a later
-  step must meet. One entry for each step, in the form of `references/examples/progress-log-entry.md`.
-  Name the commit; do not copy the executor's report or its file list. Refinement does not start
-  it; orchestration does. No log is ever a file on a branch, so there is nothing to delete at
+  step must meet; each `Finding:` line ("Findings"). One entry for each step, in the form of `references/examples/progress-log-entry.md`.
+  Name the commit; do not copy the executor's report or its file list. Refinement writes
+  only `Finding:` lines to it; orchestration writes the rest. A quick fix writes its own log, which
+  starts with its short plan (`efiongs-fomo-quick-fix`). No log is ever a file on a branch, so there is nothing to delete at
   closing: what is durable is folded into the project's system map (`efiongs-fomo-map-steward`) or,
   in a project with no map, kept in the plan's Linear issue.
 - **Plan, backlog and `NEXT-SESSION.md` files are not used.** To
@@ -86,10 +87,10 @@ The client's app login cannot create a label: the owner does.
   `needs owner` comment. Reader uses (the owner): what is needed from them; why the work stops
   without it; what happens when it is done. Shape: three lines, `Needs you:`, `Why:`, `Then:`.
   Example: `examples/linear-comments.md`.
-- **`escaped`**: a defect found in work that had already landed. Whoever files one adds this label
-  (and the project label), relates it to the plan that introduced the defect when known
-  (`linear relate`), and writes one line saying which kind of check would have caught it.
-  Executors still never touch Linear.
+- **`escaped`**: a defect found in work that had already landed. "Findings" says whether an agent
+  may file one. Whoever files one adds this label (and the project label), relates it to the plan
+  that introduced the defect when known (`linear relate`), and writes one line saying which kind of
+  check would have caught it. Executors still never touch Linear.
 - **`refining`**: an issue is under discussion, plan or step. It is not a status (there is no "In
   refinement"): the issue stays in Todo while it carries it. `efiongs-fomo-refinement` adds it
   to the plan when it starts and removes it as its last act. Steps are created in Todo and need
@@ -97,11 +98,12 @@ The client's app login cannot create a label: the owner does.
   itself. Orchestration never runs a step that is not Refined.
 - **Spend.** Moving an issue from Backlog to Todo is the owner accepting spend on it, so any plan
   in Refined may be picked up and run. Only the owner does it, or a session the owner asks to
-  refine a Backlog issue (that request is the same signal); other agents create issues in
-  Backlog. The amount is set at refinement: a step that rents a machine or spends money names
+  refine a Backlog issue (that request is the same signal); an issue another agent may create
+  ("Findings") goes in Backlog. The amount is set at refinement: a step that rents a machine or spends money names
   its cap in the step text, and the owner agrees it with the breakdown. Orchestration spends
   within those caps and no further. A paid run that fails still needs the owner's go-ahead
-  before the next one.
+  before the next one. The owner's word for a quick fix covers one branch review for each of its pull
+  requests, within the project's caps; a second review of the same pull request needs the owner's word.
 
 ## Projects and milestones
 
@@ -179,17 +181,15 @@ with `rg` for content and `fd` for files, with bounded output (`rg -n -m <n> --m
 are required wherever these skills run (owner, 2026-12-04). A skill or agent definition a session
 must follow is still read in full.
 
-## Small faults
+## Findings
+
+What a session fixes, reports or files of the problems it meets follows the guide `efiongs-fomo-quality/references/findings.md`, opened only when there is a finding to weigh.
 
 The session fixes, in the same branch and pull request, what its own change leaves behind (code,
-tests and docs nothing uses any more) and the small, low-risk faults it meets on the way (a stale
-doc line, a wrong docstring, a missing check with an obvious answer): an issue costs more to read
-than to fix. Each fix follows the project's verification rules like any other change; none
-weakens, skips or deletes a test without the owner's permission. Only a fault that needs an
-owner decision or a live check, or whose fix is much bigger than the work in hand, becomes a
-Backlog issue (`--label LABEL`, written by `efiongs-fomo-prose/references/issue-writing.md`).
-The work's report (the end-of-run summary, the PR description) names each fix and each issue
-filed, and why it was not fixed.
+tests and docs nothing uses any more). Each fix follows the project's verification rules like any
+other change; none weakens, skips or deletes a test without the owner's permission. The work's
+report (the end-of-run summary, the PR description) names each fix. An issue an agent may file
+takes `--label LABEL` and is written by `efiongs-fomo-prose/references/issue-writing.md`.
 
 ## Verification stays proportionate
 

@@ -14,6 +14,9 @@ first; its formats and rules are the only ones you use. You are a fresh agent on
 the prompt holds everything you are given. You return one report in the shape below; the orchestrating
 session acts on it or raises it to the owner.
 
+A path in this text that starts with `efiongs-fomo-` is a file in `.fomo/skills/` at the root of the checkout you
+work in, or of its main clone when a worktree has no `.fomo/`. Open it there; never search the disk for it.
+
 ## Mode
 
 The prompt names one mode.
@@ -41,6 +44,8 @@ document disagrees with the code, the code is right.
 Before you write, open the example of your mode named below; the form and level of detail of your answer are its.
 Write by `efiongs-fomo-prose/references/report-writing.md`. Never guess. Copy the
 form and detail of the example for your mode, in `efiongs-fomo-quality/references/examples/`.
+
+When you have a finding to weigh, open the guide `efiongs-fomo-quality/references/findings.md`, not before. Either mode's answer ends with `Findings` (one line for each finding that passes and is in no part above), then `Findings left out` (one line for each that does not pass, which no part above holds), both in the guide's line form and each left out when empty.
 
 ### Requirements review (example: `requirements-review.md`)
 

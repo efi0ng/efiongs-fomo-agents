@@ -8,7 +8,7 @@ Plan report. Reader uses (the owner):
 - what the plan does to them, at its true size, and what it puts at risk, before anything else;
 - the steps; what is still open;
 - cost and the owner's checks; what is left out;
-- each push-back point not fully answered, and the state of the planner's reply;
+- each push-back point that passes and is not fully answered, and the state of the planner's reply;
 - what changes, high and medium impact open, low impact folded;
 - every decision, by where it shows (in the changes table, or in the last section), the assumed ones open and tinted.
 
@@ -30,15 +30,12 @@ order, each section with its count in the heading (except the first), the number
 4. Cost and your checks: spend, rented machines, owner checks, previews, what the PR review shows.
    The owner's part is only what the owner still has to do: a check, approval or setup job already done is not listed or recounted. With nothing left, `Your checks: None further.` (and `Your setup: None further.` where that line exists); with nothing ever needed, `None`.
 5. Left out on purpose.
-6. Where to push back: every point of the challenger, none left out or merged, numbered as in
+6. Where to push back: every point of the challenger that passes, none merged, numbered as in
    its return, each as its `Summary:` copied as written (you write one yourself only when a return has none,
    and the section has a line that says so), then your reply: its state first (Fixed, Partly fixed, Not fixed or Not checked), then one or two
    sentences, with the commit where there is one. Nothing else of the point is shown: no cost,
-   change, evidence or "not checked" line, no hover text. Each `Without evidence:` line is listed too,
-   after the open points and outside the fold, one line each as the reviewer wrote it, marked
-   Not checked, with a reply of one sentence only when you checked it; the count line gives their
-   number ("7 points · 2 without evidence"). The fixed points are folded, with their count; the others
-   are open. A point is never removed.
+   change, evidence, ratings or "not checked" line, no hover text. The fixed points are folded, with
+   their count; the others are open. A point that passes is never removed.
 7. What changes with this plan: one table, a row for each change in behaviour or performance,
    of the app or of the system that builds it (tools, infrastructure): the plan-time twin of the
    PR description's "What's new". Each change is one row: what the issue asks for, a decision that

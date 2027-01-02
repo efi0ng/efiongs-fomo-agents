@@ -1,5 +1,113 @@
 # Changelog
 
+## 5.5.1
+
+suite v0.20270101.6 -> v0.20270102.0
+ci-box 1.19.0 -> 1.19.0
+cistore 0.14.0 -> 0.14.1
+dev-pod 2.9.0 -> 2.9.0
+fomo 0.3.4 -> 0.3.4
+fomo-agents 2.4.1 -> 2.4.1
+go-starts 0.1.1 -> 0.1.1
+hooks 0.1.3 -> 0.1.3
+job-runner 0.6.0 -> 0.6.0
+landing 1.14.1 -> 1.14.1
+linear 0.6.1 -> 0.6.1
+map-caretaker 0.7.1 -> 0.7.1
+map-check 1.10.2 -> 1.10.2
+model-use 0.6.0 -> 0.6.0
+monitor 0.17.0 -> 0.17.0
+needs-you 0.8.0 -> 0.8.0
+pages 0.3.1 -> 0.3.1
+plan 0.6.1 -> 0.6.1
+pm-check 0.3.1 -> 0.3.1
+pod-check 0.1.8 -> 0.1.8
+pod-login 0.3.2 -> 0.3.2
+pod-pool 0.23.0 -> 0.23.0
+progress 0.4.1 -> 0.4.1
+quality 0.5.1 -> 0.5.1
+release 0.2.2 -> 0.2.2
+review 1.10.0 -> 1.10.0
+
+## 5.5.0
+
+A quick fix skips refinement and nothing else.
+
+* It starts with a short impact scan and a short plan, and asks the owner when a condition does not hold or its only real try needs the owner or money.
+* It is tried for real, gets the branch review a plan of the same kind gets (so a code change now costs one paid review run), and keeps a progress log.
+
+## 5.4.1
+
+suite v0.20270101.5 -> v0.20270101.6
+ci-box 1.19.0 -> 1.19.0
+cistore 0.14.0 -> 0.14.0
+dev-pod 2.9.0 -> 2.9.0
+fomo 0.3.4 -> 0.3.4
+fomo-agents 2.4.1 -> 2.4.1
+go-starts 0.1.1 -> 0.1.1
+hooks 0.1.3 -> 0.1.3
+job-runner 0.6.0 -> 0.6.0
+landing 1.14.0 -> 1.14.1
+linear 0.6.1 -> 0.6.1
+map-caretaker 0.7.0 -> 0.7.1
+map-check 1.10.2 -> 1.10.2
+model-use 0.6.0 -> 0.6.0
+monitor 0.17.0 -> 0.17.0
+needs-you 0.8.0 -> 0.8.0
+pages 0.3.1 -> 0.3.1
+plan 0.6.1 -> 0.6.1
+pm-check 0.3.1 -> 0.3.1
+pod-check 0.1.8 -> 0.1.8
+pod-login 0.3.2 -> 0.3.2
+pod-pool 0.23.0 -> 0.23.0
+progress 0.4.1 -> 0.4.1
+quality 0.5.1 -> 0.5.1
+release 0.2.2 -> 0.2.2
+review 1.9.0 -> 1.10.0
+
+## 5.4.0
+
+Agents act on, report and file only the findings that matter. One guide, `skills/efiongs-fomo-quality/references/findings.md`, holds the impact and likelihood scales, what passes, the proof rules and the `Finding:` line. They replace the old rule for small faults: no agent files an issue for an incidental finding on its own.
+
+A new read-only agent, `efiongs-fomo-fact-checker`, checks the proof of a session's own findings. Add its two model lines to your project's own `factory.toml`, else it runs on each harness's default model:
+
+```toml
+[agents.claude.models]
+efiongs-fomo-fact-checker = "haiku"
+
+[agents.opencode.models]
+efiongs-fomo-fact-checker = "openai/gpt-6-luna"
+```
+
+## 5.3.18
+
+suite v0.20270101.4 -> v0.20270101.5
+ci-box 1.18.0 -> 1.19.0
+cistore 0.13.0 -> 0.14.0
+dev-pod 2.8.0 -> 2.9.0
+fomo 0.3.4 -> 0.3.4
+fomo-agents 2.4.1 -> 2.4.1
+go-starts 0.1.1 -> 0.1.1
+hooks 0.1.3 -> 0.1.3
+job-runner 0.5.0 -> 0.6.0
+landing 1.13.0 -> 1.14.0
+linear 0.6.1 -> 0.6.1
+map-caretaker 0.6.0 -> 0.7.0
+map-check 1.10.2 -> 1.10.2
+model-use 0.5.0 -> 0.6.0
+monitor 0.16.0 -> 0.17.0
+needs-you 0.7.0 -> 0.8.0
+pages 0.3.1 -> 0.3.1
+plan 0.6.1 -> 0.6.1
+pm-check 0.3.1 -> 0.3.1
+pod-check 0.1.8 -> 0.1.8
+pod-login 0.3.2 -> 0.3.2
+pod-pool 0.22.0 -> 0.23.0
+progress 0.4.1 -> 0.4.1
+quality 0.5.1 -> 0.5.1
+release 0.2.2 -> 0.2.2
+review 1.8.0 -> 1.9.0
+
 ## 5.3.17
 
 suite v0.20270101.3 -> v0.20270101.4

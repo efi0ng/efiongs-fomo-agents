@@ -67,7 +67,7 @@ Do not replay the full conversation, previous prompts, or unrelated plan section
 
 1. Delegate using the classification above.
 2. Mechanically check the returned evidence against every original completion criterion and every
-   rejection reason. Do not substitute a design re-review.
+   rejection reason, and its `Findings` lines as loop step 3 does. Do not substitute a design re-review.
 3. If accepted, record all commits and deviations for the step, do the loop's step 5 bookkeeping
    (progress-log entry, step-done comment, step Done), and return to the outer orchestration loop.
 4. If rejected and attempts remain, create a new rejection summary from the latest evidence and
@@ -110,7 +110,8 @@ executor has stopped. This is a separate agent definition, not concurrent work o
 It must independently check eligibility before editing. Do not reset the normal retry count or
 nest another remediation loop around its result.
 
-Mechanically check its evidence against the original criteria. If accepted, record the
+Mechanically check its evidence against the original criteria, and its `Findings` lines as loop step 3
+does. If accepted, record the
 agent/model, eligibility rationale, commands/results, commits, and deviations; return to the outer
 loop unless the user limited the run to this pass. Otherwise preserve partial work, record all
 unresolved criteria, leave the step's sub-issue open (In Progress, with a default comment), and halt for

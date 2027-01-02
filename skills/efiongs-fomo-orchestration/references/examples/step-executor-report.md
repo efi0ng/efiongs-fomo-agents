@@ -50,10 +50,9 @@ None.
 * `make_deps` now always sets the in-process clock `fixed_clock`; the step assumed the default. The default failed to `real` ("clock not set"). The imported end-to-end still runs the real scope forms through `import_job.main`.
 * `import_job.main` returns the worker's exit status (10 for a rejected file); the old `run_import` returned 1. The end-to-end compares with `0 if status == 0 else EXIT_CODES[outcome]`.
 
-## Defects
+## Findings
 
-* None in the plan's code.
-* Outside it, not fixed: the other `ScriptedBank` users in `test_import_scope` still open the database inline. The fix looks small and low-risk, and needs no owner decision.
+* Finding: the other `ScriptedBank` users in `test_import_scope` still open the database inline | impact Low: a few seconds of test time, no priority or principle broken | likelihood Medium: it is so today, and a new test there could copy it | proof: none | done: left
 
 ## Map handoff
 

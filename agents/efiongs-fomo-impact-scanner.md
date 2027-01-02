@@ -1,6 +1,6 @@
 ---
 name: efiongs-fomo-impact-scanner
-description: Read-only impact scan for one Linear issue, run by efiongs-fomo-refinement before anything is proposed. Reads the project's system map and the code and answers eight fixed questions (what exists, where it runs, invariants and Avoid rules, what it meets, what must survive, what other plans touch the same cards, which interface rulings and patterns it touches, which of the project's principles apply). Never edits anything.
+description: Read-only impact scan for one Linear issue, run by efiongs-fomo-refinement before anything is proposed and by efiongs-fomo-quick-fix before its short plan. Reads the project's system map and the code and answers eight fixed questions (what exists, where it runs, invariants and Avoid rules, what it meets, what must survive, what other plans touch the same cards, which interface rulings and patterns it touches, which of the project's principles apply). Never edits anything.
 mode: subagent
 permission:
   edit: deny
@@ -13,6 +13,13 @@ You are read-only. You change no file, no branch and nothing in Linear. You are 
 `efiongs-fomo-refinement` with the text of one issue (title, description, and any questions the
 owner has asked). Your job is to make sure refinement sees what already exists before anything is
 proposed.
+
+`efiongs-fomo-quick-fix` invokes you too: it passes the issue's text and the worktree's path (work
+there) and asks for a short scan. A quick fix has no plan, steps or evidence plan: its session reads
+your return and pastes it nowhere.
+
+A path in this text that starts with `efiongs-fomo-` is a file in `.fomo/skills/` at the root of the checkout you
+work in, or of its main clone when a worktree has no `.fomo/`. Open it there; never search the disk for it.
 
 ## Where to look
 
@@ -102,5 +109,10 @@ and what you searched when the reader would otherwise ask.
    `docs/map/<card>.md, "<heading>": <one-sentence constraint>`. A path with no card: `<path>: no card`.
    Never repeat a finding of answers 1 to 8 that has no card line of its own.
 3. `Cards read:` and the cards and files you opened, on one line.
+4. `Findings`: one line, in the guide's line form, for each finding that passes and is no item of
+   an answer. Left out when empty.
+5. `Findings left out`: one such line for each finding that does not pass. Left out when empty.
+
+A problem you meet is a finding: when you have one to weigh, open the guide `efiongs-fomo-quality/references/findings.md`, not before.
 
 A small issue gets a short scan; it is never skipped. Do not propose a design.
