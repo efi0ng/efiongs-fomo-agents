@@ -37,9 +37,9 @@ There is one way to ask, at the start or part-way:
   holds. One more file, or a small related fix, is no reason to stop.
 
 Put the issue back to Todo with `needs owner` and assign the owner. Write the comment in its shape
-(conventions, "Labels") with every reason at once and the choice: carry on, or make it a plan. For a real
-try, carrying on means one of: try it with the owner, spend, or go on untried. Report, and stop: pushed
-commits and the worktree stay. The owner's answer settles that reason; do not ask it again.
+(conventions, "Labels") with every reason at once and the choice: carry on, or make it a plan. For
+a real try, carrying on means one of: try it with the owner, spend, or go on untried. Report, and
+stop: pushed commits and the worktree stay. The owner's answer settles that reason; do not ask it again.
 
 ## Order
 
@@ -87,8 +87,8 @@ of `efiongs-fomo-orchestration/references/shipping.md`, "The branch review": a d
 then the review. Where they hand work to an executor, you do it. For a quick fix:
 
 * The reviewer gets the issue as the plan and your short plan in place of the steps. Where you fill
-  the review prompt yourself (`review run`), put the short plan in its steps blank: the pod cannot
-  open a log path.
+  the review prompt yourself (`review run`), fill its steps blank with `(the plan has no steps)` and then the
+  short plan, named as the one that starts the progress log: the pod cannot open a log path.
 * Where no pod review can run, the challenger alone reviews: no quality checker.
 
 ## The log
