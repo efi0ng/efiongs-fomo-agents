@@ -2,7 +2,9 @@
 
 A project adopts the model by placing the workflow package, nine skills and nine agents plus the optional PM skill, in its own git-ignored `.fomo/` folder with `fomo-agents`. Read the model and what you supply first, then install.
 
-Last tried on 2026-12-29 in a fresh Linux container (Debian 12, x86-64), with no login, up to `plan new`. The lines for Windows and for a Mac are not tried; each is marked so.
+This page is for a project. To give one more computer the settings, secrets and server logins of a Factory that already runs, follow [Add another computer](another-computer.md).
+
+Last tried on 2026-12-29 in a fresh Linux container (Debian 12, x86-64), with no login, up to `plan new`. On a Mac, only the first download (step 1) was run, on 2027-01-01. The other lines for a Mac, and those for Windows, are not tried; each is marked so.
 
 ## The model in five lines
 
@@ -69,7 +71,7 @@ There is one route, the project's own `.fomo/` folder. `fomo-agents` places the 
 
 1. **Get the launcher (a clone with no `.fomo-bin/fomo`).** From the project's git top level, with its `factory.toml` in place (above, and step 2), run the first-download script that every [suite release](https://github.com/efi0ng/efiongs-fomo/releases) publishes. The commands below save it in the temporary folder, run it only when the download worked, and delete it. It fetches `fomo` of the newest release for the machine, refuses it unless its sha256 is the one in that release's `manifest.json`, and runs `fomo fomo-agents install`, which places `.fomo/` and `.fomo-bin/fomo` (step 3). Downloads are kept for the next project in the Factory's cache folder, which is safe to delete: `~/.cache/efiongs-fomo` on Linux, `%LOCALAPPDATA%\efiongs-fomo\cache` on Windows and `~/Library/Caches/efiongs-fomo` on a Mac (the last two not tried). A project keeps no copy of the script, and nothing else of the project downloads a Factory tool.
 
-   `sh` (Linux x86-64; macOS arm64 and Git Bash on Windows, both not tried; needs `curl`, `awk` and `sha256sum` or `shasum`):
+   `sh` (Linux x86-64; macOS arm64, run on 2027-01-01; Git Bash on Windows, not tried; needs `curl`, `awk` and `sha256sum` or `shasum`):
 
 ```sh
 f=$(mktemp) && curl -fsSL https://github.com/efi0ng/efiongs-fomo/releases/latest/download/first-download.sh -o "$f" && sh "$f" && rm "$f"
